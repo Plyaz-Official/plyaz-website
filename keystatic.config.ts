@@ -1,5 +1,18 @@
 import { config, fields, collection } from '@keystatic/core';
 
+const poster = fields.image({
+  label: 'Poster Image',
+  validation: { isRequired: true },
+});
+
+const articlePoster: typeof poster = {
+  ...poster,
+  // Keep the existing asset filename when an editor saves a neighbouring field.
+  serialize(value, args) {
+    return poster.serialize(value, { ...args, suggestedFilenamePrefix: undefined });
+  },
+};
+
 export default config({
   storage: {
     kind: 'local',
@@ -26,11 +39,7 @@ export default config({
           multiline: true,
           validation: { length: { min: 1 } }
         }),
-        poster: fields.image({
-          label: 'Poster Image',
-          publicPath: '',
-          validation: { isRequired: true }
-        }),
+        poster: articlePoster,
         tags: fields.array(fields.text({ label: 'Tag' }), {
           label: 'Tags',
           itemLabel: props => props.value

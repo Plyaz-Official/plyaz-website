@@ -1,29 +1,11 @@
-# build output
-dist/
-# generated types
-.astro/
-
-# dependencies
 node_modules/
-
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-
-# environment variables
-.env
-.env.production
-
-# macOS-specific files
+.next/
+next-env.d.ts
+tsconfig.tsbuildinfo
+dist/
+*.log
+.env*
+!.env.example
 .DS_Store
-
-# jetbrains setting folder
 .idea/
-
-# Vercel adapter build artefacts — these MUST NOT be tracked.
-# When committed, Vercel reads them as prebuilt Build Output and SKIPS the actual build,
-# silently deploying stale output that doesn't reflect source changes.
 .vercel/

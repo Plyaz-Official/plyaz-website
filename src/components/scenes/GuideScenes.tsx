@@ -1,0 +1,38 @@
+"use client";
+
+import {useRef, useState} from "react";
+import {perspectives, ProductSample, samples} from "./samples";
+import {useScene} from "./use-scene";
+import {Arrow} from "../ui/scene-arrow";
+import "./scenes.css";
+
+const loadFlow = () => import("../ui/coverflow-carousel").then(module => module.CoverflowCarousel);
+const slides = samples.map((sample, index) => ({
+  src: perspectives[index].src, alt: perspectives[index].alt, title: sample.name,
+  content: <ProductSample index={index} full/>,
+}));
+
+export function GuideScenes() {
+  const {host, scene: Carousel} = useScene(loadFlow, "(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+  const [index, setIndex] = useState(0);
+  const [swipeIndex, setSwipeIndex] = useState(0);
+  const track = useRef<HTMLDivElement>(null);
+  function selectSwipe(next: number) {
+    const element = track.current;
+    if (element) element.scrollTo({left: element.clientWidth * next, behavior: "instant"});
+  }
+  return <div className="guide-scenes" ref={host}>
+    {Carousel ? <><Carousel slides={slides} loop={false} rotate={18} depth={0.2} gap={0.08} showNavigation
+      cardWidth="clamp(280px, 31vw, 360px)" label="Product examples" onSelect={setIndex}/>
+      <p className="guide-scene-caption" aria-live="polite">{perspectives[index].caption}</p></> :
+      <><div ref={track} className="guide-track" aria-label="Product examples" tabIndex={0}
+        onScroll={() => { const node = track.current; if (node) setSwipeIndex(Math.round(node.scrollLeft / node.clientWidth)); }}>
+        {samples.map((sample, i) => <div key={sample.label}><ProductSample index={i} full/><p>{perspectives[i].caption}</p></div>)}
+      </div>
+      <div className="guide-track-controls">{[-1, 1].map(d => <button key={d} type="button"
+        aria-label={d < 0 ? "Previous product example" : "Next product example"}
+        disabled={swipeIndex + d < 0 || swipeIndex + d >= samples.length} onClick={() => selectSwipe(swipeIndex+d)}>
+        <Arrow direction={d < 0 ? "left" : "right"}/>
+      </button>)}</div><noscript><style>{".guide-track-controls{display:none!important}"}</style></noscript></>}
+  </div>;
+}
