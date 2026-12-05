@@ -2,7 +2,7 @@
 .story-intro {display:flex;align-items:flex-end;justify-content:space-between;padding:clamp(2rem,6vw,6rem) 5vw;gap:1rem}
 .story-intro p,.sample-label {font-size:.78rem;font-weight:650}
 .story-intro h2 {margin:.75rem 0 0;font-size:clamp(2.7rem,6.4vw,7rem);line-height:.94;letter-spacing:-.07em;font-weight:600}
-.story-intro i {font-family:Georgia,serif;font-weight:400}
+.story-intro i {font-family:var(--font-secondary);font-weight:700;font-style:italic;background-image:var(--gradient-mkt);background-clip:text;-webkit-background-clip:text;color:transparent}
 .story-intro a,.chapter-controls a,.club-action {text-decoration:underline;text-underline-offset:5px}
 .story-intro a {flex-shrink:0}
 .saturday-story .word-drum {color:#fff9ed;background:#171915}
