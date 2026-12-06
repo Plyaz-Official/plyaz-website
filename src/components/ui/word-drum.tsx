@@ -37,8 +37,7 @@ type Props = {
   label?: string;
   onChange?: (index: number) => void;
   detail?: import("react").ReactNode;
-  scrollItems?: number;
-  selectedIndex?: number | null;
+  requestedChapter?: {index: number} | null;
   controls?: import("react").ReactNode;
   hint?: string;
   touchHint?: string;
@@ -71,7 +70,7 @@ export function WordDrum({
   stepSvh = 55,
   className = "",
   label = "Titles. Use the arrow keys to turn the drum.",
-  detail, onChange, controls, scrollItems = items.length, selectedIndex = null,
+  detail, onChange, controls, requestedChapter = null,
   hint = "",
   touchHint = "",
 }: Props) {
@@ -97,7 +96,6 @@ export function WordDrum({
     const wrap = run.current;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const bounded = settings.current.mode === "scroll";
-    let manual: number | null = null;
     let pos = 0;
     let target = 0;
     let shown = 0;
@@ -116,6 +114,7 @@ export function WordDrum({
     };
     const measure = () => {
       fs = parseFloat(getComputedStyle(box).fontSize) || 16;
+      topInset = parseFloat(getComputedStyle(el).top) || 0;
       draw();
     };
     let idle = 0;
@@ -138,22 +137,26 @@ export function WordDrum({
     };
 
     // Scroll mode: where in the run each title sits, and what the scroll asks for now.
-    const runSpan = () => (wrap ? Math.max(1, wrap.offsetHeight - window.innerHeight) : 1);
-    const runTop = () => (wrap ? wrap.getBoundingClientRect().top + window.scrollY : 0);
+    const runSpan = () => (wrap ? Math.max(1, wrap.offsetHeight - el.offsetHeight) : 1);
+    let topInset = 0;
+    const runTop = () => (wrap ? wrap.getBoundingClientRect().top + window.scrollY - topInset : 0);
     const fromScroll = () => {
       if (!wrap) return;
-      const p = clamp(-wrap.getBoundingClientRect().top / runSpan(), 0, 1);
-      const want = manual ?? p * (scrollItems - 1);
+      const p = clamp((topInset - wrap.getBoundingClientRect().top) / runSpan(), 0, 1);
+      const want = p * (n - 1);
       moving = Math.sign(want - target) || moving;
       target = want;
       clearTimeout(idle);
       wake();
     };
-    selection.current = (index) => { manual = index; fromScroll(); };
-    const goTo = (i: number) => scrollPageTo(runTop() + (clamp(i, 0, scrollItems - 1) / Math.max(1, scrollItems - 1)) * runSpan() + 2);
+    const goTo = (i: number) => scrollPageTo(runTop() + (clamp(i, 0, n - 1) / Math.max(1, n - 1)) * runSpan() + 2);
+
+    selection.current = (index) => {
+      if (bounded && index !== null) window.scrollTo({top: runTop() + (clamp(index, 0, n - 1) / Math.max(1, n - 1)) * runSpan(), behavior: "instant"});
+    };
 
     nav.current = bounded
-      ? { step: (d) => { if (manual === null) goTo(Math.round(target) + d); }, to: (i) => goTo(i) }
+      ? { step: (d) => goTo(Math.round(target) + d), to: (i) => goTo(i) }
       : {
           step: (d) => {
             moving = d;
@@ -397,7 +400,7 @@ export function WordDrum({
     };
     const onKey = (e: KeyboardEvent) => {
       const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
-      if (!d || (bounded && manual !== null)) return;
+      if (!d || e.target !== el) return;
       e.preventDefault();
       nav.current.step(d);
     };
@@ -436,8 +439,8 @@ export function WordDrum({
       el.removeEventListener("pointercancel", onUp);
       el.removeEventListener("wheel", onWheel);
     };
-  }, [n, scrollItems]);
-  useEffect(() => selection.current(selectedIndex), [selectedIndex, n, scrollItems]);
+  }, [n]);
+  useEffect(() => selection.current(requestedChapter?.index ?? null), [requestedChapter, n]);
 
   const item = items[active];
   const stage = (
@@ -500,7 +503,6 @@ export function WordDrum({
           {controls ?? items.map((chapter, i) => <button type="button" key={chapter.title}
             aria-current={i === active ? "step" : undefined}
             onClick={() => nav.current.to(i)}>{chapter.title}</button>)}
-          {!controls && <a href="#product-walkthrough">Skip story ↓</a>}
         </div>
       </div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-[4px] z-[1000] rounded-[2px] opacity-0 ring-2 ring-current group-focus-visible/slider:opacity-100" />
@@ -509,7 +511,7 @@ export function WordDrum({
 
   if (!scrolled) return stage;
   return (
-    <div ref={run} className={`word-drum-run relative ${className}`} style={{ height: `calc(100svh + ${(scrollItems - 1) * stepSvh}svh)` }}>
+    <div ref={run} className={`word-drum-run relative ${className}`} style={{ height: `calc(var(--drum-height, 100svh) + ${(n - 1) * stepSvh}svh)` }}>
       {stage}
     </div>
   );

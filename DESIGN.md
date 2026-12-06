@@ -4,19 +4,32 @@ The brand reference is [PLYAZ Design System](</Users/bhujoy/Projects/active/PLYA
 
 ## Typography and colour
 
-Use locally served General Sans for marketing headlines, body, navigation and controls. Set the hero in uppercase with −0.03em tracking. The reference calls its display weight 900. The supplied variable font ends at 700, so use its actual bold master. Body copy uses 400–500 and labels use 600–700.
+Use locally served General Sans for marketing headlines, body, navigation and controls. Set the hero in uppercase with −0.03em tracking. The supplied Typography PDF specifies 700 for Bold, 500 for interface copy and 400 for body. Set body copy at 16 px with 1.5 line height. Use the official PNG lockups from the asset pack, dark on white and light on obsidian. The square brand mark is used for the favicon.
 
-Set emotional accents in locally served Playfair Display **700 italic**. Clip the marketing gradient to the letterforms. Use the same gradient for primary actions, with dark text for contrast. The shared token is `--gradient-mkt`, a 135° gradient from amber (#FFA132 at 0%) to orange (#FF4D00 at 100%). Large surfaces use obsidian, white and the established editorial paper (#FBFAF7). Maintain room around typography, square photographic frames and pill-shaped actions.
+Set emotional accents in locally served Playfair Display **700 italic**. Clip the marketing gradient to the letterforms. Use the same gradient for primary actions, with dark text for contrast. The shared token is `--gradient-mkt`, a 135° gradient from amber (#FFA132 at 0%) to orange (#FF4D00 at 100%). Large surfaces use obsidian, white and canvas white (#FFFFFF). Maintain room around typography, square photographic frames and pill-shaped actions.
 
 The product design section of the reference defines Inter, Montserrat, JetBrains Mono and a purple-to-orange gradient for application screens. Marketing components use the marketing palette and type above.
 
 ## Composition and motion
 
 - **Hero.** The complete photograph sits within a frame. A gentle camera push and crop reveal add depth. The phone layout gives the whole athlete and ball room beneath the headline. Text and actions are available from first paint.
-- **Role choice.** The Word Drum previews three match-day perspectives with native scroll. Six visible links let visitors deliberately choose a role. Direct hashes restore the selection. Touch, reduced motion and no-JavaScript visitors use the native photo rail.
+- **Role choice.** The Word Drum advances through Athlete, Scout, Fan, Club, Agent and Ambassador with native scroll in both directions. Six visible links jump to their exact chapter and preserve role hashes. Phone layouts split the title, caption and choice row vertically. Reduced motion, very short screens and no-JavaScript visitors use the native photo rail.
 - **Product walkthrough.** Use the dark photographic filmstrip for profiles, footage, conversations and campaign milestones. Use approved product captures when available and label designed examples. Each frame links into the guide. On phones the rail can be swiped or moved with buttons.
-- **Masthead and transitions.** Use Silva Studio’s centered obsidian capsule with a PLYAZ gradient active marker. Mobile opens a full-height paper menu. The three-panel curtain covers same-origin route changes between Home, Guide and Clubs. Deep links, Back and reduced motion use standard navigation.
+- **Masthead and transitions.** Use the centered official lockup, plainly grouped links and an outlined signup pill. Mobile opens a full-height white menu. The official white wordmark scales forward over an obsidian veil between Home, Guide and Clubs. Deep links, Back and reduced motion use standard navigation.
 - **Floodlights.** Open a cropped window onto the pitch, expanding the photograph through the outlined headline. Keep both closing actions available.
-- **Guide and partners.** Retain the product coverflow and manually controlled club photo strips.
+- **Guide and partners.** Retain the product coverflow and manually controlled club photo strips. Guide section headings translate briefly as they enter the viewport. Club images open through a shallow frame reveal. Both use local, once-only scroll triggers and expose all text at rest.
 
 Before changing or removing an established motion section, review the proposed change with the site owner. Check the hero at desktop and phone widths, direct role links, reverse scroll, keyboard focus and reduced motion. Initial HTML must contain the copy and actions. Animations should clean up on route departure and preference changes.
+
+## Responsive motion and reading order
+
+| Surface | Desktop and tablet | Phone | Reduced motion and short landscape |
+| --- | --- | --- | --- |
+| Home hero | Intact footballer in a framed camera push | Whole athlete and ball beside the headline, copy and actions below | Static photograph and live links |
+| Role story | Six native scroll chapters with an always-visible choice row | The same six chapters, with large title above the caption and a two-row selector below | Native photo rail with the same roles, examples and guide links |
+| Product walkthrough | Scroll drives the filmstrip horizontally | Native swipe or arrow controls | Native rail with still examples |
+| Guide | Section headings move 14 px once when they enter view. The product gallery follows the written features. | The section index stays within reach. Product examples use the native rail. | All sections and pricing remain readable from first paint |
+| Clubs & partners | Intro, pricing and partner headings reveal on entry. The scene frame opens once before the manual photo strips. | Same scene and touch controls, with stacked club plans | Static photos, full text and real links |
+| Navigation | Centered wordmark with thin underline states. Internal page changes use a brief wordmark zoom. | Centered wordmark, menu left, signup right. Menu opens onto a white sheet. | Native menu and immediate route changes |
+
+The main content skip link remains available to keyboard users. Within the role story, regular scrolling advances and releases after Ambassador. Choosing a role jumps to its scroll position so the next gesture continues the sequence.

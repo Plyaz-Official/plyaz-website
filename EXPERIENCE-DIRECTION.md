@@ -1,5 +1,7 @@
 # PLYAZ experience direction
 
+This is the original concept brief. For the current six-chapter drum, official logo assets and route choreography, see [DESIGN.md](DESIGN.md).
+
 ## The idea
 
 **One match, six ways in.** The same match continues after the final whistle. A player shares a clip, a scout follows up and a fan helps fund the trip to a trial. Clubs, agents and ambassadors can see where they fit in that same football ecosystem.

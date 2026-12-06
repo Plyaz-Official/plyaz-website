@@ -1,3 +1,5 @@
+import {RouteReveals} from "@/components/RouteReveals";
+import {BrandLockup} from "@/components/BrandLockup";
 import { PageCurtain } from "@/components/PageCurtain";
 import { Masthead } from "@/components/Masthead";
 import type { ReactNode } from "react";
@@ -23,13 +25,14 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
       </a>
       <Masthead links={navigation} />
       <PageCurtain />
+      <RouteReveals />
 
       <main id="content">{children}</main>
       <footer className="site-end">
         <div className="wrap">
           <div className="footer-links">
             <a href="/" className="logo" aria-label="PLYAZ home">
-              PLYAZ<span>.</span>
+              <BrandLockup light />
             </a>
             <nav aria-label="Explore">
               {menuLinks}

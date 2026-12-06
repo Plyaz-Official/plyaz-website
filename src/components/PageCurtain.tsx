@@ -1,26 +1,23 @@
 "use client";
 
+import {BrandLockup} from "./BrandLockup";
 import {useEffect, useRef} from "react";
 import {usePathname, useRouter} from "next/navigation";
 
-const destinations: Record<string, string> = {
-  "/": "PLYAZ",
-  "/how-it-works": "How PLYAZ works",
-  "/partners": "Clubs & partners",
-};
+const destinations = new Set(["/", "/how-it-works", "/partners"]);
 
 export function PageCurtain() {
   const router = useRouter();
   const path = usePathname();
   const curtain = useRef<HTMLDivElement>(null);
-  const title = useRef<HTMLSpanElement>(null);
+  const mark = useRef<HTMLDivElement>(null);
   const onRoute = useRef<(path: string) => void>(() => {});
   const pending = useRef<{path: string; timer: number} | null>(null);
 
   useEffect(() => {
     const overlay = curtain.current;
-    if (!overlay) return;
-    const layers = Array.from(overlay.querySelectorAll<HTMLElement>("i"));
+    const wordmark = mark.current;
+    if (!overlay || !wordmark) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     let closeTimer = 0;
     let leaving = false;
@@ -33,7 +30,6 @@ export function PageCurtain() {
       animations.forEach(animation => animation.cancel());
       animations = [];
       overlay!.hidden = true;
-      overlay!.removeAttribute("data-ready");
       leaving = false;
     }
 
@@ -44,39 +40,37 @@ export function PageCurtain() {
       if (!anchor || anchor.target || anchor.hasAttribute("download")) return;
       const destination = new URL(anchor.href);
       if (destination.origin !== location.origin || destination.search || destination.hash ||
-        destination.pathname === location.pathname || !destinations[destination.pathname]) return;
-      if (!layers[0]?.animate) return;
+        destination.pathname === location.pathname || !destinations.has(destination.pathname)) return;
+      if (!overlay!.animate) return;
       event.preventDefault();
       if (leaving || pending.current) return;
       leaving = true;
-      if (title.current) title.current.textContent = destinations[destination.pathname];
       overlay!.hidden = false;
-      animations = layers.map((layer, index) => layer.animate(
-        [{transform: "translateY(101%)"}, {transform: "translateY(0)"}],
-        {duration: 190, delay: index * 20, easing: "cubic-bezier(.7,0,.2,1)", fill: "both"},
-      ));
+      const ease = "cubic-bezier(.22,1,.36,1)";
+      animations = [
+        overlay!.animate([{opacity: 0}, {opacity: 1}], {duration: 180, fill: "both", easing: ease}),
+        wordmark!.animate([{transform: "scale(.65)", opacity: 0}, {transform: "scale(1)", opacity: 1}], {duration: 200, fill: "both", easing: ease}),
+      ];
       closeTimer = window.setTimeout(() => {
-        overlay!.setAttribute("data-ready", "");
         pending.current = {path: destination.pathname, timer: window.setTimeout(reset, 540)};
         router.push(destination.pathname);
-      }, 230);
+      }, 205);
     }
 
     function reveal(path: string) {
       if (pending.current?.path !== path) return;
       clearTimeout(pending.current.timer);
-      overlay!.removeAttribute("data-ready");
       animations.forEach(animation => animation.cancel());
-      animations = layers.map((layer, index) => layer.animate(
-        [{transform: "translateY(0)"}, {transform: "translateY(-101%)"}],
-        {duration: 270, delay: index * 24, easing: "cubic-bezier(.75,0,.2,1)", fill: "both"},
-      ));
+      animations = [
+        overlay!.animate([{opacity: 1}, {opacity: 1, offset: .35}, {opacity: 0}], {duration: 310, fill: "both", easing: "ease-in-out"}),
+        wordmark!.animate([{transform: "scale(1)", opacity: 1}, {transform: "scale(2.6)", opacity: 0}], {duration: 310, fill: "both", easing: "cubic-bezier(.6,0,.22,1)"}),
+      ];
       const heading = document.querySelector<HTMLElement>("main h1");
       if (heading) {
         heading.tabIndex = -1;
         heading.focus({preventScroll: true});
       }
-      pending.current.timer = window.setTimeout(reset, 318);
+      pending.current.timer = window.setTimeout(reset, 320);
     }
 
     document.addEventListener("click", click);
@@ -97,6 +91,6 @@ export function PageCurtain() {
   }, [path]);
 
   return <div className="page-curtain" ref={curtain} hidden aria-hidden="true">
-    <i/><i/><i/><span ref={title}/>
+    <div className="curtain-mark" ref={mark}><BrandLockup light /></div>
   </div>;
 }

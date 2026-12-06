@@ -2,13 +2,13 @@
 
 import {useEffect, useRef, useState} from "react";
 import {usePathname, useRouter} from "next/navigation";
+import {BrandLockup} from "./BrandLockup";
 import {urls} from "@/data/launch";
 
 export function Masthead({links}: {links: string[][]}) {
   const path = usePathname();
   const router = useRouter();
   const menu = useRef<HTMLDetailsElement>(null);
-  const nav = useRef<HTMLElement>(null);
   const [fragment, setFragment] = useState("");
 
   useEffect(() => {
@@ -20,24 +20,10 @@ export function Masthead({links}: {links: string[][]}) {
 
   const current = links.some(([, href]) => href === path + fragment) ? path + fragment : path;
   useEffect(() => {
-    const row = nav.current;
-    if (!row) return;
-    function position() {
-      const active = row!.querySelector<HTMLElement>("[aria-current]");
-      row!.style.setProperty("--current-left", `${active?.offsetLeft ?? 0}px`);
-      row!.style.setProperty("--current-width", `${active?.offsetWidth ?? 0}px`);
-    }
-    position();
-    const observer = new ResizeObserver(position);
-    observer.observe(row);
-    return () => observer.disconnect();
-  }, [current]);
-
-  useEffect(() => {
     const details = menu.current;
     if (!details) return;
     const summary = details.querySelector<HTMLElement>("summary")!;
-    const media = matchMedia("(max-width: 1023px)");
+    const media = matchMedia("(max-width: 960px)");
 
     function toggle() {
       document.documentElement.classList.toggle("menu-open", details!.open && media.matches);
@@ -73,11 +59,14 @@ export function Masthead({links}: {links: string[][]}) {
     onPointerEnter={() => {if (!href.includes("#") && href !== "/insights") router.prefetch(href);}}
     >{name}</a>);
 
-  return <header className="mast"><div className="wrap mast-inner">
-    <a className="logo" href="/" aria-label="PLYAZ home" aria-current={path === "/" ? "page" : undefined}>PLYAZ<span>.</span></a>
-    <nav ref={nav} className="desktop-nav" aria-label="Primary">{items}</nav>
-    <div className="mast-actions">
-      <a className="button nav-join" href={urls.signup}>Join PLYAZ</a>
+  return <header className="mast">
+    <div className="wrap mast-inner">
+      <nav className="desktop-nav mast-primary" aria-label="Primary">{items.slice(0, 3)}</nav>
+      <a className="mast-logo" href="/" aria-label="PLYAZ home" aria-current={path === "/" ? "page" : undefined}><BrandLockup /></a>
+      <div className="mast-actions">
+        <nav className="desktop-nav" aria-label="Editorial">{items.slice(3)}</nav>
+        <a className="button nav-join" href={urls.signup}>Join PLYAZ</a>
+      </div>
       <details className="mobile-nav" ref={menu}>
         <summary aria-label="Navigation menu"><i/><i/></summary>
         <nav aria-label="Mobile" onClick={event => {
@@ -85,5 +74,5 @@ export function Masthead({links}: {links: string[][]}) {
         }}>{items}<a href={urls.campaigns}>Back a player</a></nav>
       </details>
     </div>
-  </div></header>;
+  </header>;
 }

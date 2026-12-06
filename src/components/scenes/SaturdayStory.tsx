@@ -33,15 +33,15 @@ function RoleDetail({index}: {index: number}) {
 }
 
 export function SaturdayStory() {
-  const {host, scene: Drum} = useScene(loadDrum, "(min-width: 900px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)");
+  const {host, scene: Drum} = useScene(loadDrum, "(min-height: 540px) and (prefers-reduced-motion: no-preference)");
   const [index, setIndex] = useState(0);
-  const [choice, setChoice] = useState<number | null>(null);
+  const [choice, setChoice] = useState<{ index: number } | null>(null);
   const rail = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function restore() {
       const next = lineup.findIndex(role => location.hash === `#role-${role.slug}`);
-      setChoice(next < 0 ? null : next);
+      setChoice(next < 0 ? null : {index: next});
       if (next >= 0) {
         setIndex(next);
         const track = rail.current;
@@ -59,30 +59,23 @@ export function SaturdayStory() {
     event.preventDefault();
     const hash = `#role-${lineup[next].slug}`;
     if (location.hash !== hash) history.pushState(null, "", hash);
-    setChoice(next);
+    setChoice({index: next});
     setIndex(next);
     const track = rail.current;
     const card = track?.children[next] as HTMLElement | undefined;
     if (track && card) track.scrollLeft = card.offsetLeft;
   };
 
-  function resume() {
-    history.replaceState(null, "", "#roles");
-    setChoice(null);
-  }
-
   const controls = <nav className="lineup-choices" aria-label="Choose your role">
     {lineup.map((role, i) => <a key={role.slug} href={`#role-${role.slug}`}
       aria-current={i === index ? "true" : undefined} onClick={event => choose(event, i)}>{role.name}</a>)}
-    {Drum && choice !== null && <button type="button" onClick={resume}>Resume match story</button>}
   </nav>;
 
   return <section id="roles" ref={host} className="saturday-story" aria-labelledby="saturday-title">
     <header className="story-intro">
-      <div><h2 id="saturday-title">Where do you fit <i>in football?</i></h2><p>Follow one Saturday match through the player, scout and fan, or choose your role.</p></div>
-      <a href="#product-walkthrough">Skip story ↓</a>
+      <div><h2 id="saturday-title">Where do you fit <i>in football?</i></h2><p>Scroll through six roles in football, or go straight to yours.</p></div>
     </header>
-    {Drum ? <>{lineup.map(role => <span className="lineup-anchor" key={role.slug} id={`role-${role.slug}`} />)}<Drum items={lineup} mode="scroll" stepSvh={35} scrollItems={3} selectedIndex={choice} controls={controls}
+    {Drum ? <>{lineup.map(role => <span className="lineup-anchor" key={role.slug} id={`role-${role.slug}`} />)}<Drum items={lineup} mode="scroll" stepSvh={28} requestedChapter={choice} controls={controls}
       onChange={setIndex} label="Choose your role" detail={<RoleDetail index={index}/>} /></> :
       <>{controls}<div className="lineup-rail" ref={rail} tabIndex={0} aria-label="Football roles"
         onScroll={event => { const track = event.currentTarget; setIndex(Math.round(track.scrollLeft / Math.max(1, track.clientWidth))); }}>
