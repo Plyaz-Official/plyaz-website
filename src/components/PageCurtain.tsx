@@ -4,7 +4,7 @@ import {BrandLockup} from "./BrandLockup";
 import {useEffect, useRef} from "react";
 import {usePathname, useRouter} from "next/navigation";
 
-const destinations = new Set(["/", "/how-it-works", "/partners"]);
+const destinations = new Set(["/", "/how-it-works", "/partners", "/plans-and-fees"]);
 
 export function PageCurtain() {
   const router = useRouter();

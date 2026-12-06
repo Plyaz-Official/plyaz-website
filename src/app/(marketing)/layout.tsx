@@ -7,7 +7,7 @@ import { RouteReveals } from "@/components/RouteReveals";
 const navigation = [
   ["How it works", "/how-it-works"],
   ["Clubs & partners", "/partners"],
-  ["Plans & fees", "/how-it-works#plans"],
+  ["Plans & fees", "/plans-and-fees"],
   ["Insights", "/insights"],
 ];
 

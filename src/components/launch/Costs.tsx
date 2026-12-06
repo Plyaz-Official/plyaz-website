@@ -11,6 +11,6 @@ export function Costs() {
   ];
   return <section className={s.costs}><div className="wrap">
     <h2 className={s.heading}>What it costs</h2>
-    <div className={s.costRows}>{comparisons.map(item => <a key={item.href} href={"/how-it-works" + item.href}><span>{item.label}</span><strong>{item.value}</strong><span>{item.text} <i aria-hidden="true">↗</i></span></a>)}</div>
+    <div className={s.costRows}>{comparisons.map(item => <a key={item.href} href={"/plans-and-fees" + item.href}><span>{item.label}</span><strong>{item.value}</strong><span>{item.text} <i aria-hidden="true">↗</i></span></a>)}</div>
   </div></section>;
 }

@@ -45,7 +45,7 @@ export default function Partners() {
           <div><dt>Campaign fee</dt><dd>{plan.campaign.fee}%</dd></div>
           <div><dt>Monthly message credits</dt><dd>{plan.credits ?? "No included credits"}</dd></div>
         </dl>
-        <a className="text-link" href={`/how-it-works#plan-${plan.slug}`}>See {plan.name} details</a>
+        <a className="text-link" href={`/plans-and-fees#plan-${plan.slug}`}>See {plan.name} details</a>
       </article>)}</div>
       <a className="button hot club-start" href={urls.signup}>Start with Club Starter</a>
     </section>

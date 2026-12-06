@@ -23,7 +23,7 @@ export function ClosingFrame({title, accent, primary, secondary}: {
 const linkGroups = [
   { heading: "Explore", links: [
     ["How it works", "/how-it-works"], ["Clubs & partners", "/partners"],
-    ["Plans & fees", "/how-it-works#plans"], ["Browse campaigns", urls.campaigns], ["Insights", "/insights"],
+    ["Plans & fees", "/plans-and-fees"], ["Browse campaigns", urls.campaigns], ["Insights", "/insights"],
   ] },
   { heading: "Support", links: [
     ["Account help", "/how-it-works#faq"], ["Contact PLYAZ", urls.supportEmail],

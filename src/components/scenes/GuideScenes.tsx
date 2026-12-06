@@ -9,9 +9,9 @@ import "./scenes.css";
 const loadFlow = () => import("../ui/coverflow-carousel").then(module => module.CoverflowCarousel);
 const views = ["Feed", "Messages", "Wallet"] as const;
 const descriptions = [
-  "Publish a post to the feed. People can watch, comment and react.",
-  "Send a direct message with a file attachment.",
-  "A funded campaign milestone pays into the creator’s or club’s wallet.",
+  "The player shares Saturday’s match clip. Anyone following can watch, comment or react.",
+  "A scout watches the clip, then sends a training invite with the trial details attached.",
+  "Fans cover the trip to the trial. When the milestone is met, the payout goes to the player’s wallet.",
 ];
 const slides = samples.map((sample, index) => ({
   src: perspectives[index].src, alt: perspectives[index].alt, title: sample.name,

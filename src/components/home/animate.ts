@@ -60,49 +60,18 @@ export function animateHome() {
 
   {
     const hero = document.querySelector<HTMLElement>(".hero")!;
-    onMotion(({ motion, desktop, fine }) => {
+    onMotion(({ motion, desktop }) => {
       if (!motion) return;
       const frame = hero.querySelector(".hero-photo-frame");
       const image = hero.querySelector(".hero-athlete");
-      gsap.fromTo(image, { scale: 1 }, {
-        scale: desktop ? 1.09 : 1.045,
-        ease: "none",
-        scrollTrigger: { trigger: hero, start: "top 8%", end: "bottom 45%", scrub: SCRUB },
+      const trigger = {trigger: hero, start: "top top", end: "bottom 32%", scrub: SCRUB};
+      gsap.fromTo(image, {scale: 1}, {
+        scale: desktop ? 1.04 : 1.025, ease: "none", scrollTrigger: trigger,
       });
-      if (desktop) gsap.fromTo(frame, { clipPath: "inset(2% 3% 0% 3%)" }, {
-        clipPath: "inset(0%)",
-        ease: "none",
-        scrollTrigger: { trigger: hero, start: "top 8%", end: "bottom 45%", scrub: SCRUB },
+      gsap.fromTo(frame, {clipPath: desktop ? "inset(1.5% 2%)" : "inset(1% 0)"}, {
+        clipPath: "inset(0%)", ease: "none", scrollTrigger: trigger,
       });
 
-      /* ── Pointer depth: athlete and ghost drift in opposite directions ── */
-      if (!fine) return;
-      const ax = gsap.quickTo("[data-hero-athlete-depth]", "x", {
-        duration: 0.9,
-        ease: "power3.out",
-      });
-      const ay = gsap.quickTo("[data-hero-athlete-depth]", "y", {
-        duration: 0.9,
-        ease: "power3.out",
-      });
-      const gx = gsap.quickTo("[data-hero-ghost]", "x", {
-        duration: 1.2,
-        ease: "power3.out",
-      });
-      const gy = gsap.quickTo("[data-hero-ghost]", "y", {
-        duration: 1.2,
-        ease: "power3.out",
-      });
-      const move = (e: PointerEvent) => {
-        const nx = e.clientX / window.innerWidth - 0.5;
-        const ny = e.clientY / window.innerHeight - 0.5;
-        ax(nx * DIST.pointer * 1.4);
-        ay(ny * DIST.pointer);
-        gx(nx * -DIST.pointer * 2.4);
-        gy(ny * -DIST.pointer * 1.2);
-      };
-      hero.addEventListener("pointermove", move);
-      return () => hero.removeEventListener("pointermove", move);
     });
   }
   {

@@ -12,7 +12,7 @@ The product design section of the reference defines Inter, Montserrat, JetBrains
 
 ## Composition and motion
 
-- **Hero.** The complete photograph sits within a frame. A gentle camera push and crop reveal add depth. The phone layout gives the whole athlete and ball room beneath the headline. Text and actions are available from first paint.
+- **Hero.** The complete photograph sits within a frame. A gentle camera push and crop reveal add depth. Group the product sentence and actions directly below the headline. The phone crop keeps the face and ball visible alongside the reading block. Text and actions are available from first paint.
 - **Role choice.** The Word Drum advances through Athlete, Scout, Fan, Club, Agent and Ambassador with native scroll in both directions. Six visible links jump to their exact chapter and preserve role hashes. Phone layouts split the title, caption and choice row vertically. Reduced motion, very short screens and no-JavaScript visitors use the native photo rail.
 - **Product walkthrough.** Use the dark photographic filmstrip for profiles, footage, conversations and campaign milestones. Use approved product captures when available and label designed examples. Each frame links into the guide. On phones the rail can be swiped or moved with buttons.
 - **Masthead and transitions.** Use the centered official lockup, plainly grouped links and an outlined signup pill. Mobile opens a full-height white menu. The official white wordmark scales forward over an obsidian veil between Home, Guide and Clubs. Deep links, Back and reduced motion use standard navigation.
@@ -41,3 +41,7 @@ The Guide pairs a framed product example with the opening type on wide screens. 
 Clubs combines one pitch photograph, a three-scene strip reveal and a side-by-side plan comparison. Examples are labelled until approved captures and club stories are supplied.
 
 Home’s existing floodlight scene handles its final action. Guide and Clubs use the shared closing frame with route-specific actions. Every marketing page then ends on the official white lockup above Explore, Support, Community and legal links. The wordmark is a static image with a reserved aspect ratio. See [Secondary pages and footer](SECONDARY-PAGES-AND-FOOTER.md) for the design review and conversion checks.
+
+## Pricing
+
+The main Plans & Fees link goes to /plans-and-fees. Prices and terms render as static text from the launch catalogue. Preserve the Guide’s plan and fee hashes. Group plans by audience, with aligned club facts and a stacked mobile layout. The 1 PLY and 2 PLY fan-message rates lead into the fee disclosures. The pricing route uses the shared masthead, internal logo transition and final frame. See [Hero, Guide and Pricing](HERO-GUIDE-AND-PRICING.md) for the design rationale.
