@@ -7,7 +7,7 @@
 .priceIndex li+li{border-inline-start:1px solid var(--rule)}
 .priceIndex a{display:flex;flex-direction:column;min-height:100%;padding:clamp(.65rem,1.5vw,1.2rem);line-height:1.25}
 .priceIndex a:hover span{text-decoration:underline;text-underline-offset:.2em}
-.priceIndex strong{font-size:clamp(1.06rem,2vw,1.8rem);letter-spacing:-.035em;white-space:nowrap}
+.priceIndex strong{font-size:clamp(1.06rem,2vw,1.8rem);letter-spacing:-.035em;overflow-wrap:anywhere}
 .priceIndex small,.trial{font-size:.82rem;font-weight:500;color:var(--color-graphite);margin-top:.2rem}
 .content{padding-bottom:var(--section-space)}
 .content>section+section{margin-top:var(--section-space)}
@@ -18,9 +18,9 @@
 .planGroup,.feeGroup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(1rem,4vw,4rem);padding-block:clamp(1.5rem,3.4vw,3rem);border-bottom:1px solid var(--rule)}
 .planGroup>div:first-child>h3,.feeGroup h3{font-size:clamp(1.6rem,3vw,2.5rem);line-height:1.08;font-weight:700;letter-spacing:-.035em}
 .planGroup>div:first-child>p,.feeGroup p{margin:.55rem 0;color:var(--color-graphite);max-width:32ch}
-.planCard{background:var(--color-paper-warm);padding:clamp(1rem,3vw,2rem);scroll-margin-top:.85rem}
+.planCard{border:1px solid var(--rule);padding:clamp(1rem,3vw,2rem);scroll-margin-top:.85rem}
 .feeGroup{scroll-margin-top:.8rem}
-.planCard:target,.feeGroup:target{outline:2px solid var(--color-flame-ink);outline-offset:4px}
+.planCard:target,.feeGroup:target{outline:2px solid var(--ink);outline-offset:4px}
 .planCard h3{font-weight:500}
 .planCard strong{display:block;font-size:clamp(1.72rem,3.6vw,3.2rem);font-weight:700;letter-spacing:-.05em;line-height:1.02;margin:.35rem 0}
 .planCard ul{list-style:disc;padding-inline-start:1.1rem;margin-top:1rem}
@@ -42,3 +42,5 @@
  .clubCards{grid-template-columns:1fr}
  .messageRates dt{font-size:.85rem}
 }
+
+.hero h1 em{display:inline-block;padding:.03em .14em .1em;margin-inline:-.14em;line-height:1.1}

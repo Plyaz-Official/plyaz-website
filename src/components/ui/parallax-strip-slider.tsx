@@ -2,13 +2,13 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { PhotoStrips } from "./photo-strips";
 
 export type ParallaxSlide = { src: string; title: string; alt: string };
 
 export function ParallaxStripSlider({slides, selected}: {slides: ParallaxSlide[]; selected: number}) {
   const [settled, setSettled] = useState(selected);
   const frame = useRef<HTMLDivElement>(null);
-  const stripCount = 4;
 
   useLayoutEffect(() => {
     if (selected === settled || !frame.current) return;
@@ -25,9 +25,6 @@ export function ParallaxStripSlider({slides, selected}: {slides: ParallaxSlide[]
 
   return <div className="club-frame" ref={frame}>
     <img className="scene-photo" loading="lazy" src={slides[settled].src} alt={slides[selected].alt} />
-    {selected !== settled && Array.from({length: stripCount}, (_, i) => <div key={i} aria-hidden="true" className="photo-strip"
-      style={{left: (i * 100 / stripCount) + "%", width: (100 / stripCount) + "%"}}>
-      <img alt="" src={slides[selected].src} style={{left: (-i * 100) + "%", width: (100 * stripCount) + "%"}} />
-    </div>)}
+    {selected !== settled && <PhotoStrips renderPhoto={() => <img alt="" src={slides[selected].src} />} />}
   </div>;
 }

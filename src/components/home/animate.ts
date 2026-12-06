@@ -58,29 +58,27 @@ export function animateHome() {
     }
   });
 
-  const hero = document.querySelector<HTMLElement>(".hero");
-  const heroStage = hero?.querySelector<HTMLElement>(".hero-stage");
-  const heroArt = heroStage?.querySelector(".hero-art img");
-  if (hero && heroStage && heroArt) {
-    mm.add({
-      motion: MQ.motion,
-      widescreen: "(min-width: 960px) and (min-height: 650px) and (scripting: enabled)",
-      short: "(max-height: 500px) and (orientation: landscape)",
-    }, ({ conditions }) => {
-      if (!conditions?.motion || conditions.short) return;
-      const { widescreen } = conditions;
-      gsap.to(heroArt, {
-        scale: widescreen ? 1.2 : 1.07,
-        filter: "brightness(1.14)",
-        ease: "none",
+  const film = document.querySelector<HTMLElement>(".hero-film");
+  if (film) {
+    mm.add({ mobile: "(max-width: 699px)", desktop: "(min-width: 700px)", motion: "(prefers-reduced-motion: no-preference) and (min-height: 501px)" }, ({ conditions }) => {
+      if (!conditions?.motion) return;
+      const { mobile } = conditions;
+      const strips = film.querySelectorAll(".photo-strip");
+      const cut = gsap.timeline({
         scrollTrigger: {
-          trigger: hero,
+          trigger: ".hero",
           start: 0,
-          end: () => `+=${widescreen ? hero.offsetHeight - heroStage.offsetHeight : innerHeight * .24}`,
-          scrub: 0.25,
+          end: () => `+=${innerHeight * .28}`,
+          scrub: .22,
           invalidateOnRefresh: true,
         },
       });
+      cut.to(film, { rotateX: mobile ? 0 : 4, scale: mobile ? 1.035 : 1.045, duration: .4 }, 0)
+        .to(film, { rotateX: 0, scale: 1.07, duration: .6 }, .4);
+      if (!mobile) {
+        cut.to(strips, { x: i => (i - 1.5) * 9, duration: .32, stagger: .035 }, 0)
+          .to(strips, { x: 0, duration: .44, stagger: { each: .045, from: "end" } }, .42);
+      }
     });
   }
   {

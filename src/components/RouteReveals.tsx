@@ -26,7 +26,7 @@ export function RouteReveals() {
           observer?.unobserve(target);
           const frame = target.getAttribute("data-route-reveal") === "frame";
           const animation = target.animate(frame
-            ? [{clipPath: "inset(8% 0)"}, {clipPath: "inset(0)"}]
+            ? [{opacity: .84, transform: "translateY(10px)"}, {opacity: 1, transform: "translateY(0)"}]
             : [{transform: "translateY(14px)"}, {transform: "translateY(0)"}],
           {duration: frame ? 650 : 480, easing: "cubic-bezier(.22,1,.36,1)"});
           running.add(animation);

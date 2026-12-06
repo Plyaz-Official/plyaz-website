@@ -1,0 +1,20 @@
+.photo-strip {
+  position: absolute;
+  inset-block: 0;
+  left: var(--strip-left);
+  width: var(--strip-width);
+  overflow: hidden;
+}
+.photo-strip picture {
+  position: absolute;
+  inset: 0;
+}
+.photo-strip img {
+  position: absolute;
+  top: 0;
+  left: var(--image-left);
+  width: var(--image-width);
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}

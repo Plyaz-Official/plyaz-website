@@ -7,7 +7,6 @@
 }
 :root {
   --plyaz-gradient: linear-gradient(135deg, #ffa132 0%, #ff4d00 100%);
-  --plyaz-gradient-strong: linear-gradient(135deg, #ff8a1f 0%, #e62e00 100%);
   --gradient-mkt: var(--plyaz-gradient);
   --tracking-display: -.03em;
 
@@ -45,41 +44,36 @@
   --color-graphite: #4a4a4a;
   --color-stone: #6b6b6b;
   --color-pebble: #a3a3a3;
-  --color-bone: #e6e3dc;
-  --color-paper-warm: #f3efe7;
+  --color-neutral-line: color-mix(in srgb, var(--color-white) 85%, var(--color-charcoal));
   --color-paper: #ffffff;
   --color-white: #ffffff;
 
   --color-flame-1: #ffa132;
   --color-flame-2: #ff4d00;
-  --color-flame-3: #e62e00;
-  /* Small flame labels on paper, WCAG AA */
-  --color-flame-ink: #c43800;
 
   /* Legacy names kept so older pages keep rendering, remapped to system values */
   --color-background: var(--color-paper);
   --color-flame: var(--color-flame-2);
-  --color-chalk: var(--color-paper-warm);
-  --color-primary: var(--color-paper-warm);
+  --color-chalk: var(--paper);
+  --color-primary: var(--paper);
   --color-secondary: var(--color-charcoal);
   --color-tunnel: var(--color-obsidian);
   --color-tertiary: var(--color-pebble);
-  --color-tinted: var(--color-bone);
+  --color-tinted: var(--color-neutral-line);
   --color-brand: var(--color-flame-2);
-  --color-brand-accessible: var(--color-flame-ink);
+  --color-brand-accessible: var(--ink);
 
   --color-foreground: var(--color-white);
   --color-primary-foreground: var(--color-obsidian);
   --color-secondary-foreground: var(--color-graphite);
   --color-muted-foreground: var(--color-stone);
   --color-accent-foreground: var(--color-pebble);
-  --color-border-subtle: var(--color-bone);
+  --color-border-subtle: var(--color-neutral-line);
 }
 
 :root {
   --paper: var(--color-paper);
   --ink: var(--color-obsidian);
-  --orange: var(--color-flame-ink);
   color: var(--ink);
   background: var(--paper);
   font-family: var(--font-primary);
@@ -111,7 +105,8 @@ a {
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #1275bb;
+  outline: 2px solid var(--ink);
+  box-shadow: 0 0 0 2px var(--paper);
   outline-offset: 4px;
 }
 .skip {
@@ -151,7 +146,8 @@ summary:focus-visible {
   filter: brightness(0.9);
 }
 .hot {
-  background: var(--orange);
+  background: var(--gradient-mkt);
+  color: var(--ink);
 }
 .secondary {
   background: var(--paper);
@@ -175,7 +171,7 @@ summary:focus-visible {
   text-transform: none;
   letter-spacing: -0.07em;
   font-style: italic;
-  color: var(--orange);
+  color: var(--ink);
 }
 .partnership p {
   font-size: clamp(1.05rem, 1.43vw, 1.45rem);
@@ -302,19 +298,18 @@ summary:focus-visible {
   --space-lg: 1.5rem;
   --space-xl: 2rem;
   --section-space: clamp(3rem, 7vw, 7rem);
-  --canvas: #fff;
 }
 body {font-size:1rem;line-height:1.5}
 .brand-lockup {display:block;width:100%;height:auto}
-.mast {position:sticky;top:0;z-index:60;height:var(--masthead-h);background:color-mix(in srgb,var(--canvas) 95%,transparent);border-bottom:1px solid var(--rule);backdrop-filter:blur(14px)}
+.mast {position:sticky;top:0;z-index:60;height:var(--masthead-h);background:var(--paper);border-bottom:1px solid var(--rule);backdrop-filter:blur(14px)}
 .mast-inner {height:100%;width:min(92%,100rem);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--space-md)}
 .mast-logo {display:block;width:clamp(6.4rem,8.5vw,8.75rem);padding-block:var(--space-sm)}
 .desktop-nav,.mast-actions {display:flex;align-items:center;gap:clamp(.9rem,2vw,2rem)}
 .desktop-nav a {display:inline-grid;align-items:center;min-height:44px;font-size:.875rem;font-weight:500;white-space:nowrap;color:var(--color-graphite);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;transition:color var(--t-fast),text-decoration-color var(--t-fast)}
-.desktop-nav a:is(:hover,:focus-visible,[aria-current]) {color:var(--ink);text-decoration-color:var(--color-flame-2)}
+.desktop-nav a:is(:hover,:focus-visible,[aria-current]) {color:var(--ink);text-decoration-color:currentColor}
 .mast-actions {justify-self:end}
 .mast .nav-join {background:transparent;color:var(--ink);border:1px solid var(--ink);font-weight:500;font-size:.875rem;min-height:44px;white-space:nowrap;transition:background var(--t-fast),color var(--t-fast)}
-.mast .nav-join:hover {background:var(--ink);color:var(--canvas)}
+.mast .nav-join:hover {background:var(--ink);color:var(--paper)}
 .mobile-nav {display:none}
 .page-curtain {position:fixed;inset:0;z-index:110;display:grid;place-items:center;overflow:hidden;pointer-events:none;background:var(--ink)}
 .page-curtain[hidden] {display:none}
@@ -330,9 +325,9 @@ body {font-size:1rem;line-height:1.5}
   .mobile-nav summary i {display:block;height:1.5px;width:23px;background:var(--ink);transition:transform var(--t-base) var(--ease-expo)}
   .mobile-nav[open] summary i:first-child {transform:translateY(3.75px) rotate(45deg)}
   .mobile-nav[open] summary i:last-child {transform:translateY(-3.75px) rotate(-45deg)}
-  .mobile-nav nav {position:fixed;inset:var(--masthead-h) 0 auto;display:grid;align-content:start;height:calc(100dvh - var(--masthead-h));padding:clamp(2rem,8vh,5rem) 8vw;overflow:auto;background:var(--canvas)}
+  .mobile-nav nav {position:fixed;inset:var(--masthead-h) 0 auto;display:grid;align-content:start;height:calc(100dvh - var(--masthead-h));padding:clamp(2rem,8vh,5rem) 8vw;overflow:auto;background:var(--paper)}
   .mobile-nav nav a {padding:var(--space-md) 0;border-bottom:1px solid var(--rule);font-size:clamp(1.5rem,4vw,2.4rem);letter-spacing:-.035em}
-  .mobile-nav nav a[aria-current] {color:var(--color-flame-ink)}
+  .mobile-nav nav a[aria-current] {text-decoration:underline;text-underline-offset:.24em}
   .mobile-nav[open] nav {animation:menu-drop var(--t-base) var(--ease-expo) both}
   .menu-open {overflow:hidden}
 }
@@ -344,11 +339,10 @@ body {font-size:1rem;line-height:1.5}
 .closing-frame{padding-block:0 var(--section-space);background:var(--paper);color:var(--ink)}
 .closing-frame-inner{
   position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;
-  gap:clamp(1.35rem,4vw,4rem);padding:clamp(1.5rem,4.2vw,4rem);background:var(--color-paper-warm);
+  gap:clamp(1.35rem,4vw,4rem);padding:clamp(1.5rem,4.2vw,4rem);border-block:1px solid var(--rule);
 }
-.closing-frame-inner::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--gradient-mkt)}
 .closing-frame h2{font-size:clamp(2.15rem,4.4vw,4.75rem);font-weight:700;line-height:1.04;letter-spacing:var(--tracking-display)}
-.closing-frame h2 em{font-family:var(--font-secondary);font-weight:700;color:var(--color-flame-ink)}
+.closing-frame h2 em{font-family:var(--font-secondary);font-weight:700;color:var(--ink)}
 .club-opening h1 em{font-family:var(--font-secondary);font-style:italic;font-weight:700;background:var(--gradient-mkt);background-clip:text;color:transparent}
 .closing-frame-copy p{max-width:42ch;margin-top:.6rem;color:var(--color-graphite)}
 .closing-frame .actions{justify-content:flex-end}
@@ -359,14 +353,14 @@ body {font-size:1rem;line-height:1.5}
 .footer-links{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule-on-dark);padding-top:var(--space-xl);gap:var(--space-xl)}
 .footer-links nav h2{color:var(--color-white);font-size:1rem;font-weight:700;margin-bottom:.35rem}
 .footer-links ul{display:grid;gap:.5rem}
-.footer-links a,.legal{color:var(--color-bone);font-size:.875rem}
+.footer-links a,.legal{color:var(--color-neutral-line);font-size:.875rem}
 .legal{border-color:var(--rule-on-dark)}
 .legal nav{display:flex;flex-wrap:wrap;gap:var(--space-md)}
 .club-opening{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:clamp(2rem,6vw,6rem);padding-block:var(--section-space)}
-.club-opening h1{font-weight:700;font-size:clamp(3.5rem,6.7vw,7rem);line-height:.89;letter-spacing:var(--tracking-display)}
+.club-opening h1{font-weight:700;font-size:clamp(3.5rem,6.7vw,7rem);line-height:1.02;letter-spacing:var(--tracking-display)}
 .club-opening h1 em{display:block;margin-top:.07em}
 .club-opening p{max-width:37ch;margin:var(--space-lg) 0}
-.club-opening-frame,.partner-still{overflow:hidden;background:var(--color-bone)}
+.club-opening-frame,.partner-still{overflow:hidden;background:var(--color-neutral-line)}
 .club-opening-frame img,.partner-still img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .partner-still img{aspect-ratio:16/11}
 .club-plan-facts{margin-block:var(--space-md)}
@@ -391,4 +385,12 @@ body {font-size:1rem;line-height:1.5}
   .club-opening-frame img{animation:club-camera linear both;animation-timeline:view();animation-range:exit 0% exit 70%}
   @keyframes club-camera{from{transform:scale(1)}to{transform:scale(1.05)}}
  }
+}
+
+/* Give clipped gradient fills room for Playfair's italic overhang and descenders. */
+.club-opening h1 em {
+  width: fit-content;
+  margin-inline: -.14em;
+  padding: .03em .14em .12em;
+  line-height: 1.08;
 }

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { ClosingFrame } from "@/components/FinalFrame";
 import { GuideIndex } from "@/components/launch/GuideIndex";
 import { GuideScenes } from "@/components/scenes/GuideScenes";
-import { ProductSample } from "@/components/scenes/samples";
 import { DisclosureAnchor } from "@/components/launch/DisclosureAnchor";
 import {
   availability, faq, features, fees, formatPrice, planBenefits, plans, rates, roleList, urls,
@@ -35,11 +34,11 @@ export default function GuidePage() {
       <div className={`wrap ${s.introSpread}`}>
         <div>
           <h1 data-route-reveal="">How PLYAZ <em>works.</em></h1>
-          <p>Follow a player, find a club or fund the next game. See what you can do on PLYAZ and what it costs.</p>
         </div>
-        <div className={s.heroExample} data-route-reveal="frame">
-          <ProductSample index={0} full />
-          <a className={s.exampleLink} href="#product-example">See how the clip leads to a conversation ↓</a>
+        <div className={s.introActions}>
+          <p>Follow a player, find a club or fund the next game.</p>
+          <a className={s.exampleLink} href="#roles">Find your role ↓</a>
+          <a className={s.exampleLink} href="/plans-and-fees">Compare plans and fees ↗</a>
         </div>
       </div>
     </header>
