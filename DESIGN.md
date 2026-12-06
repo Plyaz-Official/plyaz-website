@@ -12,7 +12,7 @@ The product design section of the reference defines Inter, Montserrat, JetBrains
 
 ## Composition and motion
 
-- **Hero.** The home poster is set on obsidian. Across the first short scroll, a touchline crosses the frame while a masked pitch photograph opens behind the intact athlete. A slight camera push brings the athlete forward and the line resolves into the match example at the bottom of the frame. Group the product sentence and actions directly below the headline. Use a separate, shallow player frame below the copy on phones. At 320 × 568, keep the headline, both actions, player and ball in the opening viewport. The match example is part of the hero’s lower edge. Text and actions are available from first paint.
+- **Hero.** The player splits the headline on an obsidian poster. Four staggered strips open one pitch photograph behind the intact athlete, and the match example settles into place below. On phones the two-line title sits above the centered player, with one photo mask and a fixed player position. At 320 × 568, keep the title, player, ball and both actions inside the opening viewport. The title, copy and actions render from first paint.
 - **Role choice.** The Word Drum advances through Athlete, Scout, Fan, Club, Agent and Ambassador with native scroll in both directions. Six visible links jump to their exact chapter and preserve role hashes. On phones, the image and active title sit above one short caption and one action. A single role picker opens the six choices. Reduced motion, very short screens and no-JavaScript visitors use the native photo rail.
 - **Landing story.** The hero includes one compact, labelled feed post before the six-role drum. The two follow-up frames show the scout’s invitation and the funded travel milestone. The full product viewer lives in the Guide. Use approved product captures when available and label designed examples.
 - **Masthead and transitions.** Use the centered official lockup, plainly grouped links and an outlined signup pill. Mobile opens a full-height white menu. The official white wordmark scales forward over an obsidian veil between Home, Guide and Clubs. Deep links, Back and reduced motion use standard navigation.
@@ -25,7 +25,7 @@ Before changing or removing an established motion section, review the proposed c
 
 | Surface | Desktop and tablet | Phone | Reduced motion and short landscape |
 | --- | --- | --- | --- |
-| Home hero | Obsidian match poster, intact footballer and integrated example | Compact headline and actions above a dedicated player frame | Static photograph and live links |
+| Home hero | Split headline, centered footballer and four-strip pitch reveal | Two-line title, centered footballer and one reversible photo mask | Open pitch, intact footballer and flat example link |
 | Role story | Six native scroll chapters with an always-visible choice row | The same six chapters, with one active title, one caption and a collapsible role picker | Native photo rail with the same roles, examples and guide links |
 | Match handoff and follow-up | The feed frame aligns with the hero image. Two follow-up cards share a row. | A short clip reveal opens the example. The follow-up cards stack. | All three examples sit in the natural reading order. |
 | Guide | Section headings move 14 px once when they enter view. The product gallery follows the written features. | The section index stays within reach. Product examples use the native rail. | All sections and pricing remain readable from first paint |
@@ -48,4 +48,4 @@ The main Plans & Fees link goes to /plans-and-fees. Prices and terms render as s
 
 ## First visit
 
-The home entrance draws an orange edge, resolves the official white wordmark in an obsidian slice, and opens onto the intact poster. On phones only the edge draws. The headline and actions remain available throughout. Repeat visits, deep links, motion preferences and late hydration bypass the entrance. See [Landing hero and intro](LANDING-HERO-AND-INTRO.md) for the storyboard and review checks.
+The official white PLYAZ icon stamps briefly inside the hero image. It clears within 450 ms on desktop and 240 ms on phones. Pointer input, scroll and keyboard input dismiss it. Repeat visits, deep links, back navigation, reduced motion, short landscape and late hydration bypass it.

@@ -58,29 +58,46 @@ export function animateHome() {
     }
   });
 
-  {
-    const hero = document.querySelector<HTMLElement>(".hero")!;
-    onMotion(({ motion, desktop }) => {
-      if (!motion) return;
-      const frame = hero.querySelector<HTMLElement>(".hero-photo-frame");
-      if (!frame) return;
-      const pitchPlane = frame.querySelector(".hero-pitch-plane");
-      const image = frame.querySelector(".hero-athlete");
+  const hero = document.querySelector<HTMLElement>(".hero");
+  if (hero) {
+    mm.add({
+      desktop: "(min-width: 960px)",
+      phone: "(max-width: 959px)",
+      motion: MQ.motion,
+      shortLandscape: "(orientation: landscape) and (max-height: 500px)",
+    }, ({ conditions }) => {
+      if (!conditions?.motion || conditions.shortLandscape) return;
+      const { desktop } = conditions;
+      const pitch = hero.querySelector(".hero-pitch");
+      const athlete = hero.querySelector(".hero-athlete");
+      const post = hero.querySelector(".hero-example-face");
       const postLine = hero.querySelector(".hero-example-line");
-      gsap.timeline({
-        defaults: {ease: "none", duration: 1},
+      const reveal = gsap.timeline({
+        defaults: { ease: "none" },
         scrollTrigger: {
-          trigger: hero, start: 0,
-          end: () => `+=${innerHeight * (desktop ? .27 : .22)}`,
-          scrub: SCRUB, invalidateOnRefresh: true,
+          trigger: hero,
+          start: 0,
+          end: () => `+=${innerHeight * (desktop ? .25 : .18)}`,
+          scrub: 0.2,
+          invalidateOnRefresh: true,
         },
-      })
-        .fromTo(frame, {"--touchline-x": desktop ? "27%" : "37%"},
-          {"--touchline-x": "101%"}, 0)
-        .fromTo(pitchPlane, {x: desktop ? -26 : -7}, {x: 0}, 0)
-        .fromTo(image, {x: 0, y: 0, scale: 1},
-          {x: desktop ? 13 : 4, y: desktop ? -7 : -2, scale: desktop ? 1.03 : 1.015}, 0)
-        .fromTo(postLine, {scaleX: 0, opacity: 0}, {scaleX: 1, opacity: 1, duration: .34}, .66);
+      });
+
+      if (desktop) {
+        const inner = hero.querySelectorAll('[data-panel^="near-"]');
+        const outer = hero.querySelectorAll('[data-panel^="far-"]');
+        reveal
+          .fromTo(inner, { "--strip-open": "0%" }, { "--strip-open": "100%", duration: .55 }, 0)
+          .fromTo(outer, { "--strip-open": "0%" }, { "--strip-open": "100%", duration: .45 }, .55)
+          .fromTo(pitch, { "--pitch-drift": "-24px" }, { "--pitch-drift": "0px", duration: 1 }, 0)
+          .fromTo(athlete, { x: 0 }, { x: 8, duration: 1 }, 0)
+          .fromTo(post, { rotateX: 6 }, { rotateX: 0, duration: .3 }, .7);
+      } else {
+        reveal.fromTo(hero.querySelector(".hero-pitch-mobile"), { "--mobile-inset": "30%" },
+          { "--mobile-inset": "0%", duration: 1 }, 0);
+      }
+
+      reveal.fromTo(postLine, { scaleX: 0 }, { scaleX: 1, duration: .3 }, .7);
     });
   }
   {
