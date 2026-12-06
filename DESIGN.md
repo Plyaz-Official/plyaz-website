@@ -33,3 +33,11 @@ Before changing or removing an established motion section, review the proposed c
 | Navigation | Centered wordmark with thin underline states. Internal page changes use a brief wordmark zoom. | Centered wordmark, menu left, signup right. Menu opens onto a white sheet. | Native menu and immediate route changes |
 
 The main content skip link remains available to keyboard users. Within the role story, regular scrolling advances and releases after Ambassador. Choosing a role jumps to its scroll position so the next gesture continues the sequence.
+
+## Secondary pages and closing frame
+
+The Guide pairs a framed product example with the opening type on wide screens. The rotating product viewer uses named Feed, Messages and Wallet choices, with a native rail on phones. Roster outcomes, plan prices and message rates are readable without expanding details.
+
+Clubs combines one pitch photograph, a three-scene strip reveal and a side-by-side plan comparison. Examples are labelled until approved captures and club stories are supplied.
+
+Home’s existing floodlight scene handles its final action. Guide and Clubs use the shared closing frame with route-specific actions. Every marketing page then ends on the official white lockup above Explore, Support, Community and legal links. The wordmark is a static image with a reserved aspect ratio. See [Secondary pages and footer](SECONDARY-PAGES-AND-FOOTER.md) for the design review and conversion checks.

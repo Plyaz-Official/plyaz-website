@@ -1,25 +1,65 @@
 import { ClubScenes } from "@/components/scenes/ClubScenes";
-import { formatPrice, planBenefits, plans, urls } from "@/data/launch";
-export const metadata = { alternates: { canonical: "/partners" }, title: "Clubs & partners", description: "Post a football vacancy, contact players and fund your club on PLYAZ." };
+import { ClosingFrame } from "@/components/FinalFrame";
+import { formatPrice, plans, urls } from "@/data/launch";
+
+export const metadata = {
+  alternates: { canonical: "/partners" },
+  title: "Clubs & partners",
+  description: "Post a football vacancy, contact players and fund your club on PLYAZ.",
+};
+
+const partners = [
+  ["rise-logo", "RISE"],
+  ["arden-logo", "Arden University Enterprise Incubator"],
+  ["gs-loggo", "Grant Sports"],
+];
+
 export default function Partners() {
   return <>
-    <section className="partner-intro wrap"><h1 data-route-reveal="">Run your club<br/><em>on PLYAZ.</em></h1>
-      <div><p>Post a vacancy, speak to players and raise funds for your team. A Club Starter account is free.</p><div className="actions"><a className="button hot" href={urls.signup}>Join as a club</a><a className="text-link" href="#club-plans">Compare club plans</a></div></div>
-    </section><section className="wrap club-showcase" aria-labelledby="club-options"><h2 id="club-options" data-route-reveal="">Inside a club account</h2><div data-route-reveal="frame"><ClubScenes /></div></section>
+    <section className="wrap club-opening">
+      <div>
+        <h1 data-route-reveal="">Run your club <em>on PLYAZ.</em></h1>
+        <p>Post a vacancy, speak to players and raise funds for your team. Club Starter is free.</p>
+        <div className="actions">
+          <a className="button hot" href={urls.signup}>Join as a club</a>
+          <a className="text-link" href="#club-plans">Compare club plans</a>
+        </div>
+      </div>
+      <div className="club-opening-frame" data-route-reveal="frame">
+        <img src="/media/step-in-play.webp" srcSet="/media/step-in-play-520.webp 520w, /media/step-in-play.webp 1200w"
+          sizes="(max-width: 900px) 84vw, 44vw" width={1200} height={800}
+          alt="Two football teams playing on a local pitch" fetchPriority="high" />
+      </div>
+    </section>
+    <section className="wrap club-showcase" aria-labelledby="club-options">
+      <h2 id="club-options" data-route-reveal="">A week at the club.</h2>
+      <ClubScenes />
+    </section>
     <section className="wrap club-plans" id="club-plans">
       <h2 data-route-reveal="">Club plans</h2>
-      <div>{plans.filter(plan => plan.campaign).map(plan =>
-        <article key={plan.slug}>
-          <h3>{plan.name}</h3>
-          <strong>{formatPrice(plan.price)}</strong>
-          {planBenefits(plan).map(benefit => <p key={benefit}>{benefit}</p>)}
-          <a className="text-link" href={`/how-it-works#plan-${plan.slug}`}>See plan details</a>
-        </article>)}</div>
+      <div>{plans.flatMap(plan => plan.campaign ? [{...plan, campaign: plan.campaign}] : []).map(plan => <article key={plan.slug}>
+        <h3>{plan.name}</h3>
+        <strong>{formatPrice(plan.price)}</strong>
+        <dl className="club-plan-facts">
+          <div><dt>Campaign cap</dt><dd>€{plan.campaign.cap.toLocaleString("en-GB")}</dd></div>
+          <div><dt>Campaign fee</dt><dd>{plan.campaign.fee}%</dd></div>
+          <div><dt>Monthly message credits</dt><dd>{plan.credits ?? "No included credits"}</dd></div>
+        </dl>
+        <a className="text-link" href={`/how-it-works#plan-${plan.slug}`}>See {plan.name} details</a>
+      </article>)}</div>
+      <a className="button hot club-start" href={urls.signup}>Start with Club Starter</a>
     </section>
-    <section className="wrap partnership"><h2 data-route-reveal="">Work with <em>PLYAZ.</em></h2><div>
-      <p>For academies, education providers and community organisations supporting players after release. Tell us who you work with and how you’d like to get involved.</p>
-      <a className="button" href={urls.partnerEmail}>Email the partnerships team</a>
-      <div className="partner-logos">{[["rise-logo","RISE"],["arden-logo","Arden University Enterprise Incubator"],["gs-loggo","Grant Sports"]].map(([file,name])=><img loading="lazy" alt={name} key={file} src={`/media/${file}.webp`} />)}</div>
-    </div></section>
+    <section className="wrap partnership" id="partnerships">
+      <div className="partner-still" data-route-reveal="frame"><img src="/media/after-release.webp" alt="A player carrying their kit across a pitch" loading="lazy" /></div>
+      <div>
+        <h2 data-route-reveal="">Work with <em>PLYAZ.</em></h2>
+        <p>For academies, education providers and community organisations supporting players after release. Tell us who you work with and how you’d like to get involved.</p>
+        <a className="text-link" href={urls.partnerEmail}>Talk to partnerships</a>
+        <div className="partner-logos">{partners.map(([file, name]) => <img loading="lazy" alt={name} key={file} src={`/media/${file}.webp`} />)}</div>
+      </div>
+    </section>
+    <ClosingFrame title="Give your club" accent="a place to start."
+      primary={{label: "Start with Club Starter", href: urls.signup}}
+      secondary={{label: "Talk to partnerships", href: urls.partnerEmail}} />
   </>;
 }

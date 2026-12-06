@@ -7,6 +7,7 @@ import {Arrow} from "../ui/scene-arrow";
 import "./scenes.css";
 
 const loadFlow = () => import("../ui/coverflow-carousel").then(module => module.CoverflowCarousel);
+const views = ["Feed", "Messages", "Wallet"] as const;
 const descriptions = [
   "Publish a post to the feed. People can watch, comment and react.",
   "Send a direct message with a file attachment.",
@@ -24,20 +25,21 @@ export function GuideScenes() {
   const track = useRef<HTMLDivElement>(null);
   function selectSwipe(next: number) {
     const element = track.current;
-    if (element) element.scrollTo({left: element.clientWidth * next, behavior: "instant"});
+    if (element) element.scrollTo({left: (element.children[next] as HTMLElement).offsetLeft, behavior: "instant"});
   }
   return <div className="guide-scenes" ref={host}>
-    {Carousel ? <><Carousel slides={slides} loop={false} rotate={18} depth={0.2} gap={0.08} showNavigation
+    {Carousel ? <><Carousel slides={slides} loop={false} rotate={18} depth={0.2} gap={0.08} showNavigation showPagination navigationLabels={views}
       cardWidth="clamp(280px, 31vw, 360px)" label="Product examples" onSelect={setIndex}/>
       <p className="guide-scene-caption" aria-live="polite">{descriptions[index]}</p></> :
       <><div ref={track} className="guide-track" aria-label="Product examples" tabIndex={0}
-        onScroll={() => { const node = track.current; if (node) setSwipeIndex(Math.round(node.scrollLeft / node.clientWidth)); }}>
+        onScroll={() => { const node = track.current; if (node) setSwipeIndex(Array.from(node.children).reduce((best, child, i) => Math.abs((child as HTMLElement).offsetLeft - node.scrollLeft) < Math.abs((node.children[best] as HTMLElement).offsetLeft - node.scrollLeft) ? i : best, 0)); }}>
         {samples.map((sample, i) => <div key={sample.label}><ProductSample index={i} full/><p>{descriptions[i]}</p></div>)}
       </div>
+      <div className="example-select guide-mobile-select" aria-label="Product views">{views.map((view, i) => <button key={view} type="button" aria-pressed={i === swipeIndex} onClick={() => selectSwipe(i)}>{view}</button>)}</div>
       <div className="guide-track-controls">{[-1, 1].map(d => <button key={d} type="button"
         aria-label={d < 0 ? "Previous product example" : "Next product example"}
         disabled={swipeIndex + d < 0 || swipeIndex + d >= samples.length} onClick={() => selectSwipe(swipeIndex+d)}>
         <Arrow direction={d < 0 ? "left" : "right"}/>
-      </button>)}</div><noscript><style>{".guide-track-controls{display:none!important}"}</style></noscript></>}
+      </button>)}</div><noscript><style>{".guide-track-controls,.guide-mobile-select{display:none!important}"}</style></noscript></>}
   </div>;
 }

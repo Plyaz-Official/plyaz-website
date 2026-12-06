@@ -168,17 +168,6 @@ summary:focus-visible {
   gap: 12px;
   flex-wrap: wrap;
 }
-.partner-intro h1 {
-  position: relative;
-  z-index: 1;
-  font-size: clamp(5rem, 9.3vw, 10rem);
-  font-weight: 650;
-  text-transform: uppercase;
-  line-height: 0.84;
-  letter-spacing: -0.084em;
-  margin: 0;
-}
-.partner-intro em,
 .partnership em {
   font-family: var(--font-secondary);
   font-weight: 400;
@@ -187,15 +176,13 @@ summary:focus-visible {
   font-style: italic;
   color: var(--orange);
 }
-.partner-intro p,
 .partnership p {
   font-size: clamp(1.05rem, 1.43vw, 1.45rem);
   line-height: 1.44;
   margin: 0 0 1.3rem;
   text-wrap: pretty;
 }
-.partnership,
-.partner-intro {
+.partnership {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(2rem, 6vw, 7rem);
@@ -238,9 +225,6 @@ summary:focus-visible {
 .legal span {
   margin-right: auto;
 }
-.partner-intro h1 {
-  font-size: clamp(3.9rem, 7.2vw, 8rem);
-}
 .partnership {
   border-top: 1px solid var(--rule);
 }
@@ -257,23 +241,16 @@ summary:focus-visible {
   object-fit: contain;
 }
 @media (max-width: 1023px) {
-  .partnership,
-  .partner-intro {
+  .partnership {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
   .footer-links {
     grid-template-columns: 1fr 1fr;
   }
-  .footer-links .logo {
-    grid-column: 1/-1;
-  }
   .legal {
     gap: 10px;
     flex-wrap: wrap;
-  }
-  .partner-intro h1 {
-    font-size: clamp(3.7rem, 11vw, 6rem);
   }
 }
 
@@ -295,7 +272,6 @@ summary:focus-visible {
   background: var(--gradient-mkt);
   color: var(--ink);
 }
-.partner-intro h1 em,
 .partnership h2 em {
   font-family: var(--font-secondary);
   font-weight: 700;
@@ -329,7 +305,6 @@ summary:focus-visible {
 }
 body {font-size:1rem;line-height:1.5}
 .brand-lockup {display:block;width:100%;height:auto}
-.site-end .logo {display:block;width:clamp(6rem,11vw,9rem);align-self:start}
 .mast {position:sticky;top:0;z-index:60;height:var(--masthead-h);background:color-mix(in srgb,var(--canvas) 95%,transparent);border-bottom:1px solid var(--rule);backdrop-filter:blur(14px)}
 .mast-inner {height:100%;width:min(92%,100rem);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--space-md)}
 .mast-logo {display:block;width:clamp(6.4rem,8.5vw,8.75rem);padding-block:var(--space-sm)}
@@ -362,3 +337,47 @@ body {font-size:1rem;line-height:1.5}
 }
 @keyframes menu-drop {from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @media(prefers-reduced-motion:reduce) {.mobile-nav[open] nav {animation:none}.mobile-nav summary i,.desktop-nav a,.mast .nav-join {transition:none}}
+
+/* The page-specific decision and the shared official lockup form one closing frame. */
+.closing-frame,.site-end{background:var(--color-obsidian);color:var(--color-white)}
+.closing-frame-inner{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:var(--space-xl);padding-block:var(--section-space);border-bottom:1px solid var(--rule-on-dark)}
+.closing-frame h2{font-size:clamp(3rem,7vw,7.5rem);font-weight:700;line-height:.98;letter-spacing:-.045em}
+.closing-frame h2 em,.club-opening h1 em{font-family:var(--font-secondary);font-style:italic;font-weight:700;background:var(--gradient-mkt);background-clip:text;color:transparent}
+.closing-frame .actions{justify-content:flex-end}
+.closing-secondary{border-color:currentColor;background:transparent}
+.closing-secondary:hover{background:var(--paper);color:var(--ink)}
+.site-end{padding:clamp(2.5rem,6vw,6rem) 0 var(--space-lg)}
+.footer-lockup{display:block;width:100%;max-width:100%;margin-bottom:clamp(2rem,6vw,5rem)}
+.footer-links{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule-on-dark);padding-top:var(--space-xl);gap:var(--space-xl)}
+.footer-links nav h2{color:var(--color-white);font-size:1rem;font-weight:700;margin-bottom:.35rem}
+.footer-links ul{display:grid;gap:.5rem}
+.footer-links a,.legal{color:var(--color-bone);font-size:.875rem}
+.legal{border-color:var(--rule-on-dark)}
+.legal nav{display:flex;flex-wrap:wrap;gap:var(--space-md)}
+.club-opening{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:clamp(2rem,6vw,6rem);padding-block:var(--section-space)}
+.club-opening h1{font-weight:700;font-size:clamp(3.5rem,6.7vw,7rem);line-height:.89;letter-spacing:-.045em}
+.club-opening h1 em{display:block;margin-top:.07em}
+.club-opening p{max-width:37ch;margin:var(--space-lg) 0}
+.club-opening-frame,.partner-still{overflow:hidden;background:var(--color-bone)}
+.club-opening-frame img,.partner-still img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.partner-still img{aspect-ratio:16/11}
+.club-plan-facts{margin-block:var(--space-md)}
+.club-plan-facts>div{display:flex;justify-content:space-between;gap:var(--space-md);padding:.7rem 0;border-top:1px solid var(--rule)}
+.club-plan-facts dt{color:var(--color-graphite)}
+.club-plan-facts dd{font-weight:650;text-align:right}
+.club-start{margin-top:var(--space-md)}
+@media(max-width:900px){
+ .club-opening,.closing-frame-inner{grid-template-columns:1fr}
+ .club-opening h1{font-size:clamp(3.3rem,12vw,6rem)}
+ .club-opening-frame img{aspect-ratio:5/4}
+ .closing-frame .actions{justify-content:flex-start}
+}
+@media(max-width:530px){
+ .footer-links{grid-template-columns:1fr 1fr;gap:var(--space-lg)}
+}
+@supports(animation-timeline:view()){
+ @media(min-width:901px) and (prefers-reduced-motion:no-preference){
+  .club-opening-frame img{animation:club-camera linear both;animation-timeline:view();animation-range:exit 0% exit 70%}
+  @keyframes club-camera{from{transform:scale(1)}to{transform:scale(1.05)}}
+ }
+}

@@ -42,6 +42,7 @@ export interface CoverflowCarouselProps {
   initialIndex?: number;
   showCaption?: boolean;
   showPagination?: boolean;
+  navigationLabels?: readonly string[];
   showNavigation?: boolean;
   /** Names the carousel for assistive tech. */
   label?: string;
@@ -67,6 +68,7 @@ export function CoverflowCarousel({
   initialIndex = 0,
   showCaption = false,
   showPagination = false,
+  navigationLabels,
   showNavigation = false,
   label = "Cover carousel",
   prevLabel = "Previous slide",
@@ -321,16 +323,13 @@ export function CoverflowCarousel({
       )}
 
       {showPagination && (
-        <div className="mt-6 flex items-center justify-center gap-2">
+        <div className={navigationLabels ? "example-select" : "mt-6 flex items-center justify-center gap-2"} aria-label="Product views">
           {slides.map((_, index) => (
-            <button
-              key={index}
-              type="button"
-              aria-label={goToLabel(index)}
-              aria-current={index === selected}
-              onClick={() => goTo(index)}
-              className={cn("cf-dot", index === selected ? "opacity-100" : "opacity-30")}
-            />
+            <button key={index} type="button" aria-label={navigationLabels?.[index] ?? goToLabel(index)}
+              aria-pressed={index === selected} onClick={() => goTo(index)}
+              className={navigationLabels ? undefined : cn("cf-dot", index === selected ? "opacity-100" : "opacity-30")}>
+              {navigationLabels?.[index]}
+            </button>
           ))}
         </div>
       )}

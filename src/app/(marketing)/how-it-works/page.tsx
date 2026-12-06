@@ -1,32 +1,112 @@
 import type { Metadata } from "next";
+import { ClosingFrame } from "@/components/FinalFrame";
 import { GuideScenes } from "@/components/scenes/GuideScenes";
+import { ProductSample } from "@/components/scenes/samples";
 import { DisclosureAnchor } from "@/components/launch/DisclosureAnchor";
-import { availability, faq, features, fees, formatPrice, planBenefits, plans, roleList, urls } from "@/data/launch";
+import {
+  availability, faq, features, fees, formatPrice, planBenefits, plans, rates, roleList, urls,
+} from "@/data/launch";
 import s from "./guide.module.css";
 
-export const metadata: Metadata = { alternates: { canonical: "/how-it-works" }, title: "How PLYAZ works", description: "Explore six football roles, compare plans and see exactly what it costs to message, fund a campaign or withdraw earnings on PLYAZ." };
+export const metadata: Metadata = {
+  alternates: { canonical: "/how-it-works" },
+  title: "How PLYAZ works",
+  description: "Explore six football roles, compare plans and see what it costs to message, fund a campaign or withdraw earnings on PLYAZ.",
+};
+
 const sections = ["Roles", "Features", "Plans", "Fees", "FAQ"];
+const outcomes: Record<(typeof roleList)[number]["slug"], string> = {
+  fan: "Follow a player and back their next step.",
+  athlete: "Share your match footage and fund a trial.",
+  club: "Find a player or raise funds for the team.",
+  agent: "Reach clubs and represent your players.",
+  scout: "Find players, watch footage and get in touch.",
+  ambassador: "Bring your football community to PLYAZ.",
+};
+const faqGroups = [
+  { title: "Account access", slugs: ["sign-in", "privacy"] },
+  { title: "Payments", slugs: ["receipts", "refunds", "staff"] },
+];
 
 export default function GuidePage() {
   return <>
-    <header className={s.intro}><div className="wrap"><h1 data-route-reveal="">How PLYAZ <em>works.</em></h1>
-      <p>Follow a player, find a club or fund the next game. See what you can do on PLYAZ and what it costs.</p></div></header>
-    <nav className={s.sectionNav} aria-label="Guide sections"><div className="wrap">{sections.map(name => <a key={name} href={"#" + name.toLowerCase()}>{name}</a>)}</div></nav>
-    <div className={"wrap " + s.guide}><DisclosureAnchor />
-      <section id="roles"><div><h2 data-route-reveal="">Roles</h2><p>Choose the part you play in football.</p></div><div>{roleList.map(role =>
-        <details key={role.slug} id={"role-" + role.slug}><summary>{role.name}</summary><div className={s.body}><p>{role.action}</p><p>{role.money}</p><p><b>Start here.</b> {role.start}</p><a href={urls.signup}>Join PLYAZ as {["athlete","ambassador","agent"].includes(role.slug) ? "an" : "a"} {role.name.toLowerCase()} ↗</a></div></details>
-      )}</div></section>
-      <section id="features"><div><h2 data-route-reveal="">Features</h2><p>From your first post to a campaign payout.</p></div><div>{features.map(feature => <article key={feature.title}><h3>{feature.title}</h3><p>{feature.text}</p></article>)}</div><GuideScenes /></section>
-      <section id="plans"><div><h2 data-route-reveal="">Plans</h2><p>Monthly subscriptions and a free starting point for clubs.</p></div><div>{plans.map(plan =>
-        <details key={plan.slug} id={"plan-" + plan.slug}><summary><span>{plan.name}{plan.trialDays && <small>{plan.trialDays}-day trial</small>}</span><span className={s.price}>{formatPrice(plan.price)}</span></summary><div className={s.body}>{planBenefits(plan).map(benefit => <p key={benefit}>{benefit}</p>)}</div></details>
-      )}</div></section>
-      <section id="fees"><div><h2 data-route-reveal="">Fees</h2><p>What fans spend, what creators receive and how referrals pay.</p></div><div>{fees.map(group =>
-        <details key={group.slug} id={"fee-" + group.slug}><summary>{group.title}</summary><dl className={s.rates}>{group.rows.map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></details>
-      )}</div></section>
-      <section id="faq"><div><h2 data-route-reveal="">FAQ</h2><p>Account help and launch availability.</p></div><div>{faq.map(item =>
-        <details key={item.slug} id={"faq-" + item.slug}><summary>{item.title}</summary><div className={s.body}><p>{item.text}</p></div></details>
-      )}<details id="launch-availability"><summary>What is unavailable at launch?</summary><div className={s.body}>{availability.map(item => <p key={item.name}>{item.name} {item.status === "switched-off" ? "are built and switched off at launch." : "are unavailable at launch."}</p>)}</div></details>
-      <p className={s.help}>Need a hand? <a href={urls.supportEmail}>Contact PLYAZ support</a></p></div></section>
+    <header className={s.intro}>
+      <div className={`wrap ${s.introSpread}`}>
+        <div>
+          <h1 data-route-reveal="">How PLYAZ <em>works.</em></h1>
+          <p>Follow a player, find a club or fund the next game. See what you can do on PLYAZ and what it costs.</p>
+        </div>
+        <div className={s.heroExample} data-route-reveal="frame"><ProductSample index={0} full /></div>
+      </div>
+    </header>
+    <nav className={s.sectionNav} aria-label="Guide sections">
+      <div className="wrap">{sections.map(name => <a key={name} href={`#${name.toLowerCase()}`}>{name}</a>)}</div>
+    </nav>
+    <div className={`wrap ${s.guide}`}>
+      <DisclosureAnchor />
+      <section id="roles">
+        <div><h2 data-route-reveal="">Roles</h2><p>Choose the part you play in football.</p></div>
+        <div>{roleList.map(role => <details id={`role-${role.slug}`} key={role.slug}>
+          <summary className={s.rosterRow}><span>{role.name}</span><small>{outcomes[role.slug]}</small></summary>
+          <div className={s.body}>
+            <dl className={s.roleInfo}>
+              <div><dt>What you can do</dt><dd>{role.action}</dd></div>
+              <div><dt>Earnings and spending</dt><dd>{role.money}</dd></div>
+              <div><dt>Where to start</dt><dd>{role.start}</dd></div>
+            </dl>
+            <a href={role.slug === "fan" ? urls.campaigns : role.slug === "club" ? "/partners" : urls.signup}>
+              {role.slug === "fan" ? "Browse campaigns" : role.slug === "club" ? "Explore club plans" : "Create your PLYAZ account"} ↗
+            </a>
+          </div>
+        </details>)}</div>
+      </section>
+      <section id="features">
+        <div><h2 data-route-reveal="">Features</h2></div>
+        <div><h3>From a clip to a conversation.</h3><p>See a match clip, a scout’s message and what happens when a campaign milestone is funded.</p></div>
+        <GuideScenes />
+        <div className={s.featureIndex}>{features.map(feature => (
+          <article key={feature.title}><h3>{feature.title}</h3><p>{feature.text}</p></article>
+        ))}</div>
+      </section>
+      <section id="plans">
+        <div><h2 data-route-reveal="">Plans</h2><p>Monthly subscriptions and a free starting point for clubs.</p></div>
+        <div className={s.planRows}>{plans.map(plan => <details id={`plan-${plan.slug}`} key={plan.slug} className={plan.campaign ? s.clubPlan : undefined}>
+          <summary><span>{plan.name}{plan.trialDays && <small>{plan.trialDays}-day trial</small>}</span><span className={s.price}>{formatPrice(plan.price)}</span></summary>
+          <div className={s.body}>{planBenefits(plan).map(benefit => <p key={benefit}>{benefit}</p>)}</div>
+        </details>)}</div>
+      </section>
+      <section id="fees">
+        <div><h2 data-route-reveal="">Fees</h2><p>What fans spend, what creators receive and how referrals pay.</p></div>
+        <div>
+          <dl className={s.ratePreview}>
+            <div><dt>Fan message to an athlete or club</dt><dd>{rates.athleteMessagePLY} PLY</dd></div>
+            <div><dt>Fan message to an agent, scout or ambassador</dt><dd>{rates.professionalMessagePLY} PLY</dd></div>
+          </dl>
+          {fees.map(group => <details id={`fee-${group.slug}`} key={group.slug}>
+            <summary>{group.title}</summary>
+            <dl className={s.rates}>{group.rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+          </details>)}
+        </div>
+      </section>
+      <section id="faq">
+        <div><h2 data-route-reveal="">FAQ</h2><p>Account help and launch availability.</p></div>
+        <div>
+          {faqGroups.map(group => <div className={s.faqGroup} key={group.title}>
+            <h3>{group.title}</h3>
+            {faq.filter(item => group.slugs.includes(item.slug)).map(item => <details id={`faq-${item.slug}`} key={item.slug}>
+              <summary>{item.title}</summary><div className={s.body}><p>{item.text}</p></div>
+            </details>)}
+          </div>)}
+          <div className={s.faqGroup}>
+            <h3>Launch availability</h3>
+            <details id="launch-availability"><summary>What is unavailable at launch?</summary>
+              <div className={s.body}>{availability.map(item => <p key={item.name}>{item.name} {item.status === "switched-off" ? "are built and switched off at launch." : "are unavailable at launch."}</p>)}</div>
+            </details>
+          </div>
+          <p className={s.help}><a href={urls.supportEmail}>Contact PLYAZ support</a></p>
+        </div>
+      </section>
     </div>
+    <ClosingFrame title="Ready to" accent="get started?" primary={{label: "Join PLYAZ", href: urls.signup}} secondary={{label: "Compare plans", href: "#plans"}} />
   </>;
 }

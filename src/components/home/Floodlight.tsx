@@ -37,33 +37,10 @@ export default function Floodlight() {
             campaign milestone.
           </p>
           <div className="flood-ctas">
-            <a
-              href={urls.signup}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-accent"
-              data-magnetic
-            >
-              <span className="plus" aria-hidden="true">
-                +
-              </span>
-              Join PLYAZ
-              <span className="plus" aria-hidden="true">
-                +
-              </span>
+            <a href={urls.campaigns} className="btn btn-accent" data-magnetic>
+              <span className="plus" aria-hidden="true">+</span>Browse campaigns<span className="plus" aria-hidden="true">+</span>
             </a>
-            <a
-              href={urls.campaigns}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline"
-            >
-              Back a player
-              <span className="arrow diag" aria-hidden="true">
-                <span>↗</span>
-                <span>↗</span>
-              </span>
-            </a>
+            <a href={urls.signup} className="btn btn-outline">Join PLYAZ</a>
           </div>
         </div>
       </div>
