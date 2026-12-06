@@ -12,10 +12,10 @@ The product design section of the reference defines Inter, Montserrat, JetBrains
 
 ## Composition and motion
 
-- **Hero.** “Football” and “goes on.” frame a widescreen shot on a white editorial grid. The Studio strip geometry divides the image into four slices. The first scroll offsets them briefly, then the image settles together with a shallow perspective move. The offer sits below the frame and beside the italic line on desktop. Mobile has a full-width portrait crop and an ordinary two-row reading order for the title and actions. Headings and controls live outside the mask.
+- **Hero.** “The next game.” opens with the official mark and a white pitch line. A ground-level boot-and-ball shot pulls into a wider view of the players. The original opening and wide plates are composed into a short silent match cut. Native scroll seeks through the cut. Studio strips reveal the last field frame before the roles. Wide and portrait crops have separate stills and media. The still loads first, and the film loads on scroll.
 - **Role choice.** The Word Drum advances through Athlete, Scout, Fan, Club, Agent and Ambassador with native scroll in both directions. Six visible links jump to their exact chapter and preserve role hashes. On phones, the image and active title sit above one short caption and one action. A single role picker opens the six choices. Reduced motion, very short screens and no-JavaScript visitors use the native photo rail.
 - **Landing story.** The hero leads directly into the six-role drum. The follow-up frames show the scout’s invitation and the funded travel milestone. The full product viewer lives in the Guide. Use approved product captures when available and label designed examples.
-- **Masthead and transitions.** Use the centered official lockup, plainly grouped links and an outlined signup pill. Mobile opens a full-height white menu. The official white wordmark scales forward over an obsidian veil between Home, Guide and Clubs. Deep links, Back and reduced motion use standard navigation.
+- **Masthead and transitions.** Use the centered official lockup, plainly grouped links and an outlined signup pill. Mobile opens a full-height white menu. An obsidian wipe carries the official white wordmark between Home, Guide and Clubs. Deep links, Back and reduced motion use standard navigation.
 - **Floodlights.** Open a cropped window onto the pitch, expanding the photograph through the outlined headline. Keep both closing actions available.
 - **Guide and partners.** Retain the product coverflow and manually controlled club photo strips. Guide section headings translate briefly as they enter the viewport. Club images open through a shallow frame reveal. Both use local, once-only scroll triggers and expose all text at rest.
 
@@ -25,7 +25,7 @@ Before changing or removing an established motion section, review the proposed c
 
 | Surface | Desktop and tablet | Phone | Reduced motion and short landscape |
 | --- | --- | --- | --- |
-| Home hero | Split title with a four-strip film frame and reversible depth | Portrait crop with a single frame and both actions in the first viewport | Flat, registered photograph and working links |
+| Home hero | Ground-level match cut with native scroll and a four-strip exit | Portrait cut and both actions in the first viewport | Static opening photograph and working links |
 | Role story | Six native scroll chapters with an always-visible choice row | The same six chapters, with one active title, one caption and a collapsible role picker | Native photo rail with the same roles, examples and guide links |
 | Match follow-up | Two follow-up cards share a row. | The follow-up cards stack. | Both examples sit in the natural reading order. |
 | Guide | Section headings move 14 px once when they enter view. The product gallery follows the written features. | The section index stays within reach. Product examples use the native rail. | All sections and pricing remain readable from first paint |
@@ -46,12 +46,21 @@ Home’s existing floodlight scene handles its final action. Guide, Clubs and Pr
 
 The main Plans & Fees link goes to /plans-and-fees. Prices and terms render as static text from the launch catalogue. Preserve the Guide’s plan and fee hashes. Group plans by audience, with aligned club facts and a stacked mobile layout. The 1 PLY and 2 PLY fan-message rates lead into the fee disclosures. The pricing route uses the shared masthead, internal logo transition and final frame. See [Hero, Guide and Pricing](HERO-GUIDE-AND-PRICING.md) for the design rationale.
 
-## Hero concept
+## The Next Game
 
-A match edit was selected from three directions. A team sheet would explain the roles early but repeat the Word Drum. A tunnel walkout put atmosphere first but left the opening dependent on a single picture. The match edit puts the image in the gap between the two halves of the title, with the Studio strips briefly separating and coming back into register. The frame is readable at rest. The crop and the type layout change together on a phone.
+The opening, match cut and role reveal form one sequence. Daddy Yankee’s site uses a mark-led entry, a change in scale as moving artwork moves into a bounded frame, and discrete transitions between chapters. PLYAZ carries that rhythm into the mark, the field and the roles. [Reference](https://daddyyankee.com/) · [Chapter motion](https://www.awwwards.com/sites/daddy-yankee)
 
-## Hero artwork
+- Home moves from the close shot to the field, then releases into the six-role sequence. The two follow-up examples enter as a pair. The cost preview uses a shorter stagger and the floodlit pitch resolves the close.
+- The Guide uses line and copy reveals around its chapter titles and viewer. Clubs uses its photo strips where the selected job changes. Plans & Fees animates the opening and section headings, leaving prices, figures and comparisons at rest.
+- A first-visit mark is independent of route wipes. Repeat and restored visits open directly. Use `/?intro=1` to review the first-visit animation again.
 
-Generated with built-in ImageGen. The website serves [the wide WebP](public/media/hero-tunnel.webp) and [the portrait WebP](public/media/hero-tunnel-mobile.webp), cropped from the same still.
+## Next chapter directions
 
-> Use case: photorealistic-natural. Create original full-bleed cinematic website hero artwork, landscape 16:9. Camera from deep inside a very dark concrete players' tunnel opening onto a night football pitch in England; one anonymous adult footballer from behind, waiting to step out, understated charcoal kit, socks, boots, subtle warm edge light. Place the whole figure around 65% of the image width, with their head at about 28% height and boots at 88%. The near-black tunnel ceiling and left wall form a single strong architectural diagonal, the entire left 42% must remain nearly black and quiet for overlay type. The pitch and floodlights emerge through the tunnel mouth on the right, restrained cold-white banks of lights through a little real haze, natural desaturated green turf very low in the frame, faint warm reflected amber on the wet floor. Make the centered-right figure and tunnel mouth also work in a narrow portrait crop around 65%. Low camera, 28mm lens, natural editorial sports photograph, crisp textured materials, deep shadow, one convincing perspective, controlled grain. Spacious and graphic, with one clear silhouette and strong separation. No logos, lettering, scoreboards, text, typography, UI, frames, orange smoke, fantasy lighting or exaggerated stadium crowds.
+- **Home.** After the role sequence, give one real player story the next full-width frame. The pairing is one authentic clip and one actual consequence, such as a trial invite or a funded trip. Put the price summary after that story on white paper.
+- **Guide.** Keep the sticky chapter links as the navigation. The best next transition is a matched move across three approved product screens, from a clip to a message to a campaign, with the headings sitting outside the moving frame.
+- **Clubs.** Keep the manual photo strips as the primary interaction. With an approved club story, use one club’s vacancy, outreach and funding actions across the three scenes so the images and copy tell the same story.
+- **Plans & Fees.** Let the heading settle once and keep the numbers and row positions stable. Use the existing deep links to land on the relevant comparison or fee.
+
+## Artwork
+
+The two original stills were generated together in ImageGen as a sports contact sheet with a wet pitch, close-up boot and ball, and wider field view under the same floodlights. Both motion files are local compositions of those plates with eased camera moves and a matched dissolve. The short keyframe interval allows browsers to seek through the footage with native scroll.

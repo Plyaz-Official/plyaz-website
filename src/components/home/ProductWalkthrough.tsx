@@ -23,8 +23,8 @@ export default function ProductWalkthrough() {
   return (
     <section className="wrap match-followup" id="product-walkthrough" aria-labelledby="followup-title">
       <span id="how-it-works" className="lineup-anchor" />
-      <h2 id="followup-title">What happens <em className="accent">next.</em></h2>
-      <div className="match-followup-grid">
+      <h2 id="followup-title" data-route-reveal="">What happens <em className="accent">next.</em></h2>
+      <div className="match-followup-grid" data-route-reveal="group">
         {followUps.map(step => (
           <article key={step.title}>
             <div className="followup-frame">

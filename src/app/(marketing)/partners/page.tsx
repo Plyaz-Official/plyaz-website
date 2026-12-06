@@ -55,7 +55,7 @@ export default function Partners() {
         <h2 data-route-reveal="">Work with <em>PLYAZ.</em></h2>
         <p>For academies, education providers and community organisations supporting players after release. Tell us who you work with and how you’d like to get involved.</p>
         <a className="text-link" href={urls.partnerEmail}>Talk to partnerships</a>
-        <div className="partner-logos">{partners.map(([file, name]) => <img loading="lazy" alt={name} key={file} src={`/media/${file}.webp`} />)}</div>
+        <div className="partner-logos" data-route-reveal="group">{partners.map(([file, name]) => <img loading="lazy" alt={name} key={file} src={`/media/${file}.webp`} />)}</div>
       </div>
     </section>
     <ClosingFrame title="Bring your club" accent="on board." description="Start with Club Starter, or talk to us about a partnership."

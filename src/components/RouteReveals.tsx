@@ -24,13 +24,22 @@ export function RouteReveals() {
         entries.forEach(({target, isIntersecting}) => {
           if (!isIntersecting) return;
           observer?.unobserve(target);
-          const frame = target.getAttribute("data-route-reveal") === "frame";
-          const animation = target.animate(frame
-            ? [{opacity: .84, transform: "translateY(10px)"}, {opacity: 1, transform: "translateY(0)"}]
-            : [{transform: "translateY(14px)"}, {transform: "translateY(0)"}],
-          {duration: frame ? 650 : 480, easing: "cubic-bezier(.22,1,.36,1)"});
-          running.add(animation);
-          animation.finished.then(() => running.delete(animation), () => running.delete(animation));
+          const kind = target.getAttribute("data-route-reveal");
+          const nodes = kind === "group" ? Array.from(target.children) : [target];
+          nodes.forEach((node, index) => {
+            const frame = kind === "frame";
+            const keyframes = frame
+              ? [{ opacity: .84, transform: "translateY(26px)" }, { opacity: 1, transform: "translateY(0)" }]
+              : [{ opacity: .84, transform: "translateY(18px)" }, { opacity: 1, transform: "translateY(0)" }];
+            const animation = node.animate(keyframes, {
+              duration: frame ? 720 : 560,
+              delay: Math.min(index, 4) * 56,
+              easing: "cubic-bezier(.22,1,.36,1)",
+            });
+            running.add(animation);
+            const finish = () => running.delete(animation);
+            animation.finished.then(finish, finish);
+          });
         });
       }, {threshold: .15});
       document.querySelectorAll("main [data-route-reveal]").forEach(element => observer?.observe(element));

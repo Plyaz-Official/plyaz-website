@@ -84,7 +84,7 @@ export function SaturdayStory() {
 
   return <section id="roles" ref={host} className="saturday-story" aria-labelledby="saturday-title">
     <header className="story-intro">
-      <div><h2 id="saturday-title">Where do you fit <i>in football?</i></h2><p>Scroll through six roles in football, or go straight to yours.</p></div>
+      <div data-route-reveal="group"><h2 id="saturday-title">Where do you fit <i>in football?</i></h2><p>Scroll through six roles in football, or go straight to yours.</p></div>
     </header>
     {Drum ? <>{lineup.map(role => <span className="lineup-anchor" key={role.slug} id={`role-${role.slug}`} />)}<Drum items={lineup} mode="scroll" stepSvh={28} requestedChapter={choice} controls={controls}
       onChange={setIndex} label="Choose your role" detail={<RoleDetail index={index}/>} /></> :

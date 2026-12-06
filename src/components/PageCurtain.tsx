@@ -48,13 +48,13 @@ export function PageCurtain() {
       overlay!.hidden = false;
       const ease = "cubic-bezier(.22,1,.36,1)";
       animations = [
-        overlay!.animate([{opacity: 0}, {opacity: 1}], {duration: 180, fill: "both", easing: ease}),
-        wordmark!.animate([{transform: "scale(.65)", opacity: 0}, {transform: "scale(1)", opacity: 1}], {duration: 200, fill: "both", easing: ease}),
+        overlay!.animate([{clipPath: "inset(0 100% 0 0)"}, {clipPath: "inset(0)"}], {duration: 240, fill: "both", easing: ease}),
+        wordmark!.animate([{transform: "translateX(-24px)", opacity: 0}, {transform: "translateX(0)", opacity: 1}], {duration: 225, fill: "both", easing: ease}),
       ];
       closeTimer = window.setTimeout(() => {
         pending.current = {path: destination.pathname, timer: window.setTimeout(reset, 540)};
         router.push(destination.pathname);
-      }, 205);
+      }, 245);
     }
 
     function reveal(path: string) {
@@ -62,15 +62,15 @@ export function PageCurtain() {
       clearTimeout(pending.current.timer);
       animations.forEach(animation => animation.cancel());
       animations = [
-        overlay!.animate([{opacity: 1}, {opacity: 1, offset: .35}, {opacity: 0}], {duration: 310, fill: "both", easing: "ease-in-out"}),
-        wordmark!.animate([{transform: "scale(1)", opacity: 1}, {transform: "scale(2.6)", opacity: 0}], {duration: 310, fill: "both", easing: "cubic-bezier(.6,0,.22,1)"}),
+        overlay!.animate([{clipPath: "inset(0)"}, {clipPath: "inset(0 0 0 100%)"}], {duration: 365, fill: "both", easing: "cubic-bezier(.76,0,.24,1)"}),
+        wordmark!.animate([{transform: "translateX(0)", opacity: 1}, {transform: "translateX(35px)", opacity: 0}], {duration: 350, fill: "both", easing: "cubic-bezier(.6,0,.22,1)"}),
       ];
       const heading = document.querySelector<HTMLElement>("main h1");
       if (heading) {
         heading.tabIndex = -1;
         heading.focus({preventScroll: true});
       }
-      pending.current.timer = window.setTimeout(reset, 320);
+      pending.current.timer = window.setTimeout(reset, 370);
     }
 
     document.addEventListener("click", click);

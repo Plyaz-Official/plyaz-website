@@ -35,7 +35,7 @@ export default function GuidePage() {
         <div>
           <h1 data-route-reveal="">How PLYAZ <em>works.</em></h1>
         </div>
-        <div className={s.introActions}>
+        <div className={s.introActions} data-route-reveal="group">
           <p>Follow a player, find a club or fund the next game.</p>
           <a className={s.exampleLink} href="#roles">Find your role ↓</a>
           <a className={s.exampleLink} href="/plans-and-fees">Compare plans and fees ↗</a>
@@ -47,7 +47,7 @@ export default function GuidePage() {
       <DisclosureAnchor />
       <section id="features">
         <div><h2 data-route-reveal="">Features</h2></div>
-        <div><h3 id="product-example" tabIndex={-1}>From a clip to a conversation.</h3><p>See a match clip, a scout’s message and what happens when a campaign milestone is funded.</p></div>
+        <div data-route-reveal="group"><h3 id="product-example" tabIndex={-1}>From a clip to a conversation.</h3><p>See a match clip, a scout’s message and what happens when a campaign milestone is funded.</p></div>
         <GuideScenes />
         <div className={s.featureIndex}>{features.map(feature => (
           <article key={feature.title}><h3>{feature.title}</h3><p>{feature.text}</p></article>

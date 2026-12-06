@@ -1,6 +1,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MQ, EASE, SCRUB, DIST } from "./config";
+import { animateHero } from "./hero-film";
 export function animateHome() {
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
@@ -58,27 +59,14 @@ export function animateHome() {
     }
   });
 
-  const film = document.querySelector<HTMLElement>(".hero-film");
-  if (film) {
-    mm.add({ mobile: "(max-width: 699px)", desktop: "(min-width: 700px)", motion: "(prefers-reduced-motion: no-preference) and (min-height: 501px)" }, ({ conditions }) => {
-      if (!conditions?.motion) return;
-      const { mobile } = conditions;
-      const strips = film.querySelectorAll(".photo-strip");
-      const cut = gsap.timeline({
-        scrollTrigger: {
-          trigger: ".hero",
-          start: 0,
-          end: () => `+=${innerHeight * .28}`,
-          scrub: .22,
-          invalidateOnRefresh: true,
-        },
-      });
-      cut.to(film, { rotateX: mobile ? 0 : 4, scale: mobile ? 1.035 : 1.045, duration: .4 }, 0)
-        .to(film, { rotateX: 0, scale: 1.07, duration: .6 }, .4);
-      if (!mobile) {
-        cut.to(strips, { x: i => (i - 1.5) * 9, duration: .32, stagger: .035 }, 0)
-          .to(strips, { x: 0, duration: .44, stagger: { each: .045, from: "end" } }, .42);
-      }
+  const hero = document.querySelector<HTMLElement>(".hero");
+  if (hero) {
+    mm.add({
+      phone: "(max-width: 699px) and (orientation: portrait)",
+      desktop: "(min-width: 700px), (orientation: landscape)",
+      motion: "(prefers-reduced-motion: no-preference) and (min-height: 501px) and (scripting: enabled)",
+    }, ({ conditions }) => {
+      if (conditions?.motion) return animateHero(hero, conditions.phone);
     });
   }
   {
