@@ -28,18 +28,16 @@
 .sample-full {height:100%;display:flex;flex-direction:column}
 .sample-full > img {height:37%;min-height:68px;width:100%;object-fit:cover}
 .sample-full .sample-body {flex:1;display:flex;flex-direction:column;justify-content:center}
-.club-fallback img {width:100%;aspect-ratio:4/3;object-fit:cover}
-.club-caption h3,.club-fallback h3 {font-size:clamp(1.65rem,2.8vw,3rem);line-height:1.07;letter-spacing:-.055em;margin:1rem 0 .5rem}
+.club-caption h3 {font-size:clamp(1.65rem,2.8vw,3rem);line-height:1.07;letter-spacing:-.055em;margin:1rem 0 .5rem}
 .club-frame {position:relative;width:100%;aspect-ratio:1.95;overflow:hidden;background:var(--color-charcoal)}
 .scene-photo,.photo-strip img {position:absolute;top:0;height:100%;object-fit:cover;max-width:none}
 .scene-photo {width:100%;left:0}
 .photo-strip {position:absolute;inset-block:0;overflow:hidden}
 .guide-track-controls {display:flex;gap:.5rem}
 .guide-track-controls button {width:44px;height:44px;display:grid;place-content:center;border-radius:50%;background:var(--color-paper);color:var(--color-obsidian);border:1px solid var(--color-pebble)}
-.club-caption,.club-fallback p {max-width:60ch}
+.club-caption {max-width:60ch}
 .club-caption p {margin:.5rem 0 .8rem}
 .club-action {display:inline-flex;align-items:center;min-height:44px}
-.club-fallback {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}
 .guide-scenes {background:var(--color-bone);color:var(--color-obsidian);padding:clamp(1rem,3vw,3rem);overflow:hidden}
 .guide-scenes .cf-nav:disabled,.guide-track-controls button:disabled {opacity:.4}
 .guide-track {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
@@ -50,7 +48,6 @@
 .guide-track-controls {display:none;justify-content:center}
 @media(max-width:799px){
   .story-intro {align-items:flex-start;flex-wrap:wrap}
-  .club-fallback {grid-template-columns:1fr;gap:2.5rem}
   .club-frame {aspect-ratio:1.25}
 }
 @media(max-width:767px){
@@ -127,3 +124,7 @@
   .saturday-story .word-drum .drum-titles{top:47%}
   .saturday-story .word-drum .story-detail{top:59%}
 }
+.club-choices button:disabled{cursor:default}
+.club-static-scenes{margin-top:1rem}
+.club-static-scenes details{border-top:1px solid var(--rule);padding-block:.75rem}
+.club-static-scenes summary{font-weight:600}

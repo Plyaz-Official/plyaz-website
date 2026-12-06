@@ -1,5 +1,5 @@
 .hero{padding-block:var(--section-space) clamp(2.5rem,6vw,5rem)}
-.hero h1{font-size:clamp(3.35rem,9vw,8.75rem);font-weight:700;letter-spacing:-.055em;line-height:.98}
+.hero h1{font-size:clamp(3.35rem,9vw,8.75rem);font-weight:700;letter-spacing:var(--tracking-display);line-height:.98}
 .hero h1 em{font-family:var(--font-secondary);font-weight:700;background:var(--gradient-mkt);background-clip:text;color:transparent}
 .hero p{max-width:44ch;margin:.95rem 0 1.25rem;font-size:clamp(1rem,1.7vw,1.25rem);color:var(--color-graphite)}
 .textLink{text-decoration:underline;text-underline-offset:.24em}
@@ -19,6 +19,7 @@
 .planGroup>div:first-child>h3,.feeGroup h3{font-size:clamp(1.6rem,3vw,2.5rem);line-height:1.08;font-weight:700;letter-spacing:-.035em}
 .planGroup>div:first-child>p,.feeGroup p{margin:.55rem 0;color:var(--color-graphite);max-width:32ch}
 .planCard{background:var(--color-paper-warm);padding:clamp(1rem,3vw,2rem);scroll-margin-top:.85rem}
+.feeGroup{scroll-margin-top:.8rem}
 .planCard:target,.feeGroup:target{outline:2px solid var(--color-flame-ink);outline-offset:4px}
 .planCard h3{font-weight:500}
 .planCard strong{display:block;font-size:clamp(1.72rem,3.6vw,3.2rem);font-weight:700;letter-spacing:-.05em;line-height:1.02;margin:.35rem 0}

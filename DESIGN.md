@@ -4,15 +4,15 @@ The brand reference is [PLYAZ Design System](</Users/bhujoy/Projects/active/PLYA
 
 ## Typography and colour
 
-Use locally served General Sans for marketing headlines, body, navigation and controls. Set the hero in uppercase with −0.03em tracking. The supplied Typography PDF specifies 700 for Bold, 500 for interface copy and 400 for body. Set body copy at 16 px with 1.5 line height. Use the official PNG lockups from the asset pack, dark on white and light on obsidian. The square brand mark is used for the favicon.
+Use locally served General Sans for marketing headlines, body, navigation and controls. Set the homepage hero in uppercase. Use −0.03em tracking for display titles through `--tracking-display`. The supplied Typography PDF specifies 700 for Bold, 500 for interface copy and 400 for body. Set body copy at 16 px with 1.5 line height. Use the official PNG lockups from the asset pack, dark on white and light on obsidian. The square brand mark is used for the favicon.
 
-Set emotional accents in locally served Playfair Display **700 italic**. Clip the marketing gradient to the letterforms. Use the same gradient for primary actions, with dark text for contrast. The shared token is `--gradient-mkt`, a 135° gradient from amber (#FFA132 at 0%) to orange (#FF4D00 at 100%). Large surfaces use obsidian, white and canvas white (#FFFFFF). Maintain room around typography, square photographic frames and pill-shaped actions.
+Set emotional accents in locally served Playfair Display **700 italic**. Clip the marketing gradient to the letterforms. Use the same gradient for primary actions, with dark text for contrast. Paper closing panels use the solid flame ink token for their smaller italic headings. The shared token is `--gradient-mkt`, a 135° gradient from amber (#FFA132 at 0%) to orange (#FF4D00 at 100%). Large surfaces use obsidian, white and canvas white (#FFFFFF). Maintain room around typography, square photographic frames and pill-shaped actions.
 
 The product design section of the reference defines Inter, Montserrat, JetBrains Mono and a purple-to-orange gradient for application screens. Marketing components use the marketing palette and type above.
 
 ## Composition and motion
 
-- **Hero.** The home poster is set on obsidian. A single pitch line sits behind the intact athlete, with a shallow camera push and crop reveal. Group the product sentence and actions directly below the headline. Use a separate, shallow player frame below the copy on phones. The match example is part of the hero’s lower edge. Text and actions are available from first paint.
+- **Hero.** The home poster is set on obsidian. Across the first short scroll, a touchline crosses the frame while a masked pitch photograph opens behind the intact athlete. A slight camera push brings the athlete forward and the line resolves into the match example at the bottom of the frame. Group the product sentence and actions directly below the headline. Use a separate, shallow player frame below the copy on phones. At 320 × 568, keep the headline, both actions, player and ball in the opening viewport. The match example is part of the hero’s lower edge. Text and actions are available from first paint.
 - **Role choice.** The Word Drum advances through Athlete, Scout, Fan, Club, Agent and Ambassador with native scroll in both directions. Six visible links jump to their exact chapter and preserve role hashes. On phones, the image and active title sit above one short caption and one action. A single role picker opens the six choices. Reduced motion, very short screens and no-JavaScript visitors use the native photo rail.
 - **Landing story.** The hero includes one compact, labelled feed post before the six-role drum. The two follow-up frames show the scout’s invitation and the funded travel milestone. The full product viewer lives in the Guide. Use approved product captures when available and label designed examples.
 - **Masthead and transitions.** Use the centered official lockup, plainly grouped links and an outlined signup pill. Mobile opens a full-height white menu. The official white wordmark scales forward over an obsidian veil between Home, Guide and Clubs. Deep links, Back and reduced motion use standard navigation.
@@ -38,9 +38,9 @@ The main content skip link remains available to keyboard users. Within the role 
 
 The Guide pairs a framed product example with the opening type on wide screens. The rotating product viewer uses named Feed, Messages and Wallet choices, with a native rail on phones. Roster outcomes, plan prices and message rates are readable without expanding details.
 
-Clubs combines one pitch photograph, a three-scene strip reveal and a side-by-side plan comparison. Examples are labelled until approved captures and club stories are supplied.
+Clubs combines one pitch photograph, a three-scene strip reveal and a side-by-side plan comparison. Examples are labelled until approved captures and club stories are supplied. Reserve the same scene height before and after hydration so direct links to club plans remain in view. With JavaScript disabled, the remaining scenes are readable below the first example.
 
-Home’s existing floodlight scene handles its final action. Guide, Clubs and Pricing close with a compact paper panel and route-specific actions. Every marketing page then ends on the official white lockup above Explore, Support, Community and legal links. The wordmark is a static image with a reserved aspect ratio. See [Secondary pages and footer](SECONDARY-PAGES-AND-FOOTER.md) for the design review and conversion checks.
+Home’s existing floodlight scene handles its final action. Guide, Clubs and Pricing close with a compact paper panel and route-specific actions. Every marketing page then ends on the official white lockup above Explore, Support, Community and legal links. The wordmark is a static image with a reserved aspect ratio. Footer and legal links have 44 px minimum targets on mobile. See [Secondary pages and footer](SECONDARY-PAGES-AND-FOOTER.md) for the design review and conversion checks.
 
 ## Pricing
 

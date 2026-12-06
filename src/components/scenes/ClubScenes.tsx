@@ -35,25 +35,33 @@ export function ClubScenes() {
   useEffect(() => setInteractive(true), []);
   const scene = scenes[index];
 
-  return <div ref={host} className="club-scenes">
-    {interactive ? <>
+  return (
+    <div ref={host} className="club-scenes">
       <div className="example-select club-choices" aria-label="Club jobs">
-        {scenes.map((slide, i) => <button key={slide.title} type="button" aria-controls="club-example"
-          aria-pressed={i === index} onClick={() => setIndex(i)}>{slide.title}</button>)}
+        {scenes.map((slide, i) => (
+          <button key={slide.title} type="button" aria-controls="club-example"
+            aria-pressed={i === index} disabled={!interactive} onClick={() => setIndex(i)}>
+            {slide.title}
+          </button>
+        ))}
       </div>
       <div className="club-demo" id="club-example">
-        <div data-route-reveal="frame">{Strips ? <Strips slides={scenes} selected={index} /> :
-          <div className="club-frame"><img className="scene-photo" src={scene.src} loading="lazy" alt={scene.alt} /></div>}
+        <div className="club-scene-media" data-route-reveal="frame">
+          {Strips ? <Strips slides={scenes} selected={index} /> :
+            <div className="club-frame"><img className="scene-photo" src={scene.src} loading="lazy" alt={scene.alt} /></div>}
         </div>
         <div aria-live="polite"><SceneDetails scene={scene} /></div>
       </div>
-    </> : <div className="club-fallback">
-      {scenes.map(slide => <article key={slide.title}>
-        <h3>{slide.title}</h3>
-        <img alt={slide.alt} loading="lazy" src={slide.src} />
-        <SceneDetails scene={slide} />
-      </article>)}
-    </div>}
-    <a className="club-action" href="/how-it-works#role-club">Read the club guide ↗</a>
-  </div>;
+      <noscript>
+        <style>{".club-choices{display:none!important}"}</style>
+        <div className="club-static-scenes">
+          {scenes.slice(1).map(slide => <details key={slide.title}>
+            <summary>{slide.title}</summary>
+            <SceneDetails scene={slide} />
+          </details>)}
+        </div>
+      </noscript>
+      <a className="club-action" href="/how-it-works#role-club">Read the club guide ↗</a>
+    </div>
+  );
 }
