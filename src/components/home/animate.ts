@@ -64,9 +64,9 @@ export function animateHome() {
       if (!motion) return;
       const frame = hero.querySelector(".hero-photo-frame");
       const image = hero.querySelector(".hero-athlete");
-      const trigger = {trigger: hero, start: "top top", end: "bottom 32%", scrub: SCRUB};
+      const trigger = {trigger: hero, start: "top top", end: () => `+=${innerHeight * .34}`, scrub: SCRUB, invalidateOnRefresh: true};
       gsap.fromTo(image, {scale: 1}, {
-        scale: desktop ? 1.04 : 1.025, ease: "none", scrollTrigger: trigger,
+        scale: desktop ? 1.035 : 1.02, x: desktop ? 14 : 0, ease: "none", scrollTrigger: trigger,
       });
       gsap.fromTo(frame, {clipPath: desktop ? "inset(1.5% 2%)" : "inset(1% 0)"}, {
         clipPath: "inset(0%)", ease: "none", scrollTrigger: trigger,
@@ -74,68 +74,16 @@ export function animateHome() {
 
     });
   }
-  {
-    const section = document.querySelector<HTMLElement>(".notes")!;
-    const track = section.querySelector<HTMLElement>("[data-notes-track]")!;
-    const bar = section.querySelector<HTMLElement>("[data-notes-bar]")!;
-
-    onMotion(({ motion, desktop }) => {
-      if (!desktop || !motion) return;
-      section.classList.add("notes--pinned");
-      const distance = () => track.scrollWidth - window.innerWidth;
-
-      /* ── Pinned horizontal filmstrip: vertical scroll drives the strip sideways ── */
-      const strip = gsap.to(track, {
-        x: () => -distance(),
-        ease: EASE.none,
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: () => `+=${distance()}`,
-          pin: true,
-          // Keep the pinned node inside its React-owned parent across route changes.
-          pinSpacer: section.parentElement!,
-          scrub: SCRUB,
-          invalidateOnRefresh: true,
-          anticipatePin: 1,
-        },
-      });
-
-      gsap.to(bar, {
-        scaleX: 1,
-        ease: EASE.none,
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: () => `+=${distance()}`,
-          scrub: true,
-        },
-      });
-
-      // Posters drift inside their frames against the strip's direction: depth inside motion
-      section.querySelectorAll<HTMLElement>("[data-note]").forEach((note) => {
-        const img = note.querySelector("[data-note-img]");
-        gsap.set(img, { scale: 1.2 });
-        gsap.fromTo(
-          img,
-          { xPercent: 7 },
-          {
-            xPercent: -7,
-            ease: EASE.none,
-            scrollTrigger: {
-              trigger: note,
-              containerAnimation: strip,
-              start: "left right",
-              end: "right left",
-              scrub: true,
-            },
-          },
-        );
-      });
-
-      return () => section.classList.remove("notes--pinned");
-    });
-  }
+  onMotion(({ motion, desktop }) => {
+    if (!motion) return;
+    const handoff = document.querySelector("[data-match-handoff]");
+    if (!handoff) return;
+    gsap.fromTo(handoff,
+      {y: desktop ? 22 : 10, clipPath: desktop ? "inset(0 5% 0 0)" : "inset(0 0 3% 0)"},
+      {y: 0, clipPath: "inset(0)", ease: "none",
+        scrollTrigger: {trigger: handoff, start: "top 98%", end: "top 67%", scrub: SCRUB}},
+    );
+  });
   {
     const stage = document.querySelector<HTMLElement>("[data-flood-stage]")!;
     const frame = stage.querySelector<HTMLElement>("[data-flood-frame]")!;
@@ -176,7 +124,7 @@ export function animateHome() {
           scrollTrigger: {
             trigger: stage,
             start: "top top",
-            end: () => `+=${window.innerHeight * 1.2}`,
+            end: () => `+=${window.innerHeight * .68}`,
             pin: true,
             pinSpacer: stage.parentElement!,
             scrub: SCRUB,

@@ -1,3 +1,4 @@
+import { HeroEntrance } from "./HeroEntrance";
 import { urls } from "@/data/launch";
 
 export default function Hero() {
@@ -28,6 +29,7 @@ export default function Hero() {
               srcSet="/media/volley-520.webp 520w, /media/volley.webp 900w"
               sizes="(max-width: 767px) 48vw, 42vw" width={900} height={1234}
               alt="A footballer striking a volley" fetchPriority="high" />
+            <HeroEntrance />
           </div>
         </div>
       </div>
