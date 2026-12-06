@@ -1,3 +1,4 @@
+import { PageCurtain } from "@/components/PageCurtain";
 import { Masthead } from "@/components/Masthead";
 import type { ReactNode } from "react";
 import { urls } from "@/data/launch";
@@ -21,6 +22,7 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       <Masthead links={navigation} />
+      <PageCurtain />
 
       <main id="content">{children}</main>
       <footer className="site-end">

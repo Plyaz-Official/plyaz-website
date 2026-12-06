@@ -2,3 +2,5 @@
 @media(max-width:720px){.guide section{grid-template-columns:1fr;gap:1.4rem}.sectionNav>div{justify-content:space-between}.guide section>div:first-child p{max-width:100%}.intro{padding-top:3.5rem}}
 
 .intro h1,.guide h2,.guide h3{font-weight:600}.guide a:not(.sectionNav a){text-decoration:underline}.guide details[open]>summary{color:var(--orange)}
+
+.guide section :global(.guide-scenes){grid-column:1/-1;min-width:0}

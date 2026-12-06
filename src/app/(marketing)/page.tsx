@@ -3,9 +3,10 @@ import ProductWalkthrough from "@/components/home/ProductWalkthrough";
 import Floodlight from "@/components/home/Floodlight";
 import { HomeMotion } from "@/components/home/HomeMotion";
 import { SaturdayStory } from "@/components/scenes/SaturdayStory";
-import { Roles } from "@/components/launch/Roles";
 import { Costs } from "@/components/launch/Costs";
 import "@/components/home/home.css";
+export const metadata = { alternates: { canonical: "/" } };
+
 export default function Home() {
   return (
     <>
@@ -18,8 +19,7 @@ export default function Home() {
       </div>
       <Hero />
       <SaturdayStory />
-      <Roles />
-      <ProductWalkthrough />
+      <div data-walkthrough-spacer><ProductWalkthrough /></div>
       <Costs />
       <Floodlight />
       <HomeMotion />

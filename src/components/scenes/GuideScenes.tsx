@@ -7,6 +7,11 @@ import {Arrow} from "../ui/scene-arrow";
 import "./scenes.css";
 
 const loadFlow = () => import("../ui/coverflow-carousel").then(module => module.CoverflowCarousel);
+const descriptions = [
+  "Publish a post to the feed. People can watch, comment and react.",
+  "Send a direct message with a file attachment.",
+  "A funded campaign milestone pays into the creator’s or club’s wallet.",
+];
 const slides = samples.map((sample, index) => ({
   src: perspectives[index].src, alt: perspectives[index].alt, title: sample.name,
   content: <ProductSample index={index} full/>,
@@ -24,10 +29,10 @@ export function GuideScenes() {
   return <div className="guide-scenes" ref={host}>
     {Carousel ? <><Carousel slides={slides} loop={false} rotate={18} depth={0.2} gap={0.08} showNavigation
       cardWidth="clamp(280px, 31vw, 360px)" label="Product examples" onSelect={setIndex}/>
-      <p className="guide-scene-caption" aria-live="polite">{perspectives[index].caption}</p></> :
+      <p className="guide-scene-caption" aria-live="polite">{descriptions[index]}</p></> :
       <><div ref={track} className="guide-track" aria-label="Product examples" tabIndex={0}
         onScroll={() => { const node = track.current; if (node) setSwipeIndex(Math.round(node.scrollLeft / node.clientWidth)); }}>
-        {samples.map((sample, i) => <div key={sample.label}><ProductSample index={i} full/><p>{perspectives[i].caption}</p></div>)}
+        {samples.map((sample, i) => <div key={sample.label}><ProductSample index={i} full/><p>{descriptions[i]}</p></div>)}
       </div>
       <div className="guide-track-controls">{[-1, 1].map(d => <button key={d} type="button"
         aria-label={d < 0 ? "Previous product example" : "Next product example"}

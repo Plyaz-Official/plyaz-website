@@ -60,113 +60,20 @@ export function animateHome() {
 
   {
     const hero = document.querySelector<HTMLElement>(".hero")!;
-    const q = <T extends Element = HTMLElement>(s: string) =>
-      Array.from(hero.querySelectorAll<T>(s));
-
-    let entered = false;
-
     onMotion(({ motion, desktop, fine }) => {
-      const reveal = () =>
-        document.documentElement.classList.remove("js-motion");
-      if (!motion) {
-        reveal();
-        return;
-      }
-
-      /* ── Master entrance timeline (runs once per page view) ── */
-      if (!entered) {
-        entered = true;
-
-        const lines = q("[data-hero-line]");
-        const accent = hero.querySelector("[data-hero-accent]");
-        const cutout = hero.querySelector("[data-hero-cutout]");
-        const ghost = hero.querySelector(".hero-ghost");
-        const fades = q("[data-hero-fade]");
-
-        gsap.set(lines, { yPercent: 110 });
-        gsap.set(accent, { clipPath: "inset(0% 100% 0% 0%)" });
-        gsap.set(cutout, { y: 90, autoAlpha: 0 });
-        gsap.set(ghost, { autoAlpha: 0, xPercent: 8 });
-        gsap.set(fades, { y: DIST.reveal, autoAlpha: 0 });
-        reveal();
-
-        gsap
-          .timeline({ defaults: { ease: EASE.expo } })
-          .to(lines, { yPercent: 0, duration: 1.15, stagger: 0.09 }, 0.15)
-          .to(cutout, { y: 0, autoAlpha: 1, duration: 1.5 }, 0.2)
-          .to(ghost, { autoAlpha: 1, xPercent: 0, duration: 1.8 }, 0.3)
-          .to(fades, { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.07 }, 0.45)
-          .to(
-            accent,
-            { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: EASE.inOut },
-            0.65,
-          );
-      }
-
-      // Separate the planted figure, striking shin and ball in the photograph's own coordinates.
-      const kick = gsap.timeline({
-        scrollTrigger: {
-          trigger: hero,
-          start: "top 8%",
-          end: "bottom 30%",
-          scrub: 0.3,
-          invalidateOnRefresh: true,
-        },
+      if (!motion) return;
+      const frame = hero.querySelector(".hero-photo-frame");
+      const image = hero.querySelector(".hero-athlete");
+      gsap.fromTo(image, { scale: 1 }, {
+        scale: desktop ? 1.09 : 1.045,
+        ease: "none",
+        scrollTrigger: { trigger: hero, start: "top 8%", end: "bottom 45%", scrub: SCRUB },
       });
-      kick
-        .to(
-          "[data-kick-shin]",
-          { svgOrigin: "298 359", rotation: -7, duration: 0.18 },
-          0,
-        )
-        .to(
-          "[data-kick-shin]",
-          { rotation: 17, duration: 0.25, ease: "power2.out" },
-          0.18,
-        )
-        .to("[data-kick-original-boot]", { opacity: 0, duration: 0.12 }, 0.12)
-        .to("[data-kick-boot]", { opacity: 1, duration: 0.1 }, 0.13)
-        .to(
-          "[data-kick-ball]",
-          {
-            svgOrigin: "307 458",
-            x: -160,
-            y: -106,
-            rotation: -150,
-            duration: 0.43,
-            ease: "none",
-          },
-          0.21,
-        )
-        .to(
-          "[data-kick-ball]",
-          { x: -335, y: -127, rotation: -310, duration: 0.44, ease: "none" },
-          0.64,
-        )
-        .to("[data-kick-shin]", { rotation: 8, duration: 0.55 }, 0.45);
-
-      if (!desktop) return;
-
-      /* ── Scroll-out: each plane leaves at its own speed ── */
-      const lines = q("[data-hero-line]");
-      const st = {
-        trigger: hero,
-        start: "top top",
-        end: "bottom top",
-        scrub: SCRUB,
-      };
-      gsap
-        .timeline({ scrollTrigger: st, defaults: { ease: EASE.none } })
-        .to(lines[0], { y: -170 }, 0)
-        .to(lines[1], { y: -120 }, 0)
-        .to(lines[2], { y: -70 }, 0)
-        .to(
-          ".hero-athlete-move",
-          { yPercent: -12, scale: 1.06, transformOrigin: "50% 100%" },
-          0,
-        )
-        .to(".hero-ghost-move", { xPercent: -22 }, 0)
-        .to(".hero-foot", { y: -60, autoAlpha: 0 }, 0);
+      if (desktop) gsap.fromTo(frame, { clipPath: "inset(2% 3% 0% 3%)" }, {
+        clipPath: "inset(0%)",
+        ease: "none",
+        scrollTrigger: { trigger: hero, start: "top 8%", end: "bottom 45%", scrub: SCRUB },
+      });
 
       /* ── Pointer depth: athlete and ghost drift in opposite directions ── */
       if (!fine) return;
@@ -217,6 +124,8 @@ export function animateHome() {
           start: "top top",
           end: () => `+=${distance()}`,
           pin: true,
+          // Keep the pinned node inside its React-owned parent across route changes.
+          pinSpacer: section.parentElement!,
           scrub: SCRUB,
           invalidateOnRefresh: true,
           anticipatePin: 1,
@@ -300,6 +209,7 @@ export function animateHome() {
             start: "top top",
             end: () => `+=${window.innerHeight * 1.2}`,
             pin: true,
+            pinSpacer: stage.parentElement!,
             scrub: SCRUB,
             anticipatePin: 1,
           },

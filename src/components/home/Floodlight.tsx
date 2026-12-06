@@ -8,6 +8,7 @@ export default function Floodlight() {
       data-chapter="06 / Under the lights"
       aria-labelledby="flood-title"
     >
+      <div data-flood-spacer>
       <div className="flood-stage" data-flood-stage>
         <div className="wrap flood-type flood-type-outline" aria-hidden="true">
           <p className="flood-h outline-type">
@@ -65,6 +66,7 @@ export default function Floodlight() {
             </a>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

@@ -37,6 +37,9 @@ type Props = {
   label?: string;
   onChange?: (index: number) => void;
   detail?: import("react").ReactNode;
+  scrollItems?: number;
+  selectedIndex?: number | null;
+  controls?: import("react").ReactNode;
   hint?: string;
   touchHint?: string;
   prevLabel?: string;
@@ -68,7 +71,7 @@ export function WordDrum({
   stepSvh = 55,
   className = "",
   label = "Titles. Use the arrow keys to turn the drum.",
-  detail, onChange,
+  detail, onChange, controls, scrollItems = items.length, selectedIndex = null,
   hint = "",
   touchHint = "",
 }: Props) {
@@ -85,6 +88,7 @@ export function WordDrum({
 
   const nav = useRef<{ step: (d: number) => void; to: (i: number) => void }>({ step: () => {}, to: () => {} });
   const n = items.length;
+  const selection = useRef<(index: number | null) => void>(() => {});
   const scrolled = mode === "scroll";
 
   useEffect(() => {
@@ -93,6 +97,7 @@ export function WordDrum({
     const wrap = run.current;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const bounded = settings.current.mode === "scroll";
+    let manual: number | null = null;
     let pos = 0;
     let target = 0;
     let shown = 0;
@@ -138,16 +143,17 @@ export function WordDrum({
     const fromScroll = () => {
       if (!wrap) return;
       const p = clamp(-wrap.getBoundingClientRect().top / runSpan(), 0, 1);
-      const want = p * (n - 1);
+      const want = manual ?? p * (scrollItems - 1);
       moving = Math.sign(want - target) || moving;
       target = want;
       clearTimeout(idle);
       wake();
     };
-    const goTo = (i: number) => scrollPageTo(runTop() + (clamp(i, 0, n - 1) / Math.max(1, n - 1)) * runSpan() + 2);
+    selection.current = (index) => { manual = index; fromScroll(); };
+    const goTo = (i: number) => scrollPageTo(runTop() + (clamp(i, 0, scrollItems - 1) / Math.max(1, scrollItems - 1)) * runSpan() + 2);
 
     nav.current = bounded
-      ? { step: (d) => goTo(Math.round(target) + d), to: (i) => goTo(i) }
+      ? { step: (d) => { if (manual === null) goTo(Math.round(target) + d); }, to: (i) => goTo(i) }
       : {
           step: (d) => {
             moving = d;
@@ -193,11 +199,11 @@ export function WordDrum({
     };
 
     // Photos on a pool of layers, so any number can be moving at once.
-    const D = 800;
+    const D = 640;
     const SHRINK = "cubic-bezier(0.5, 0, 0.3, 1)";
     const SHADOW = "0 24px 50px -24px rgb(0 0 0 / 0.35)";
-    const MAX_LEAVE = 6;
-    const MAX_GROW = 4;
+    const MAX_LEAVE = 3;
+    const MAX_GROW = 2;
     type Layer = { img: HTMLImageElement; role: "free" | "base" | "leave" | "grow" | "full"; item: number; anim: Animation | null; t: number };
     const layers: Layer[] = layerEls.current.filter(Boolean).map((img) => ({ img: img!, role: "free", item: -1, anim: null, t: 0 }));
     let seq = 0;
@@ -391,7 +397,7 @@ export function WordDrum({
     };
     const onKey = (e: KeyboardEvent) => {
       const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
-      if (!d) return;
+      if (!d || (bounded && manual !== null)) return;
       e.preventDefault();
       nav.current.step(d);
     };
@@ -418,6 +424,7 @@ export function WordDrum({
     }
     return () => {
       cancelAnimationFrame(raf);
+      layers.forEach(release);
       clearTimeout(idle);
       io.disconnect();
       ro.disconnect();
@@ -429,7 +436,8 @@ export function WordDrum({
       el.removeEventListener("pointercancel", onUp);
       el.removeEventListener("wheel", onWheel);
     };
-  }, [n]);
+  }, [n, scrollItems]);
+  useEffect(() => selection.current(selectedIndex), [selectedIndex, n, scrollItems]);
 
   const item = items[active];
   const stage = (
@@ -442,7 +450,7 @@ export function WordDrum({
     >
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="absolute inset-0 isolate z-0 overflow-hidden [contain:strict]">
-        {Array.from({ length: 14 }, (_, i) => (
+        {Array.from({ length: 7 }, (_, i) => (
           // eslint-disable-next-line @next/next/no-img-element -- layered by hand
           <img
             key={i}
@@ -488,12 +496,12 @@ export function WordDrum({
 
       <div className="story-overlay">
         <div className="story-detail" aria-live="polite">{detail ?? item.caption}</div>
-        <nav aria-label="Story chapters" className="chapter-controls">
-          {items.map((chapter, i) => <button type="button" key={chapter.title}
+        <div className="chapter-controls">
+          {controls ?? items.map((chapter, i) => <button type="button" key={chapter.title}
             aria-current={i === active ? "step" : undefined}
             onClick={() => nav.current.to(i)}>{chapter.title}</button>)}
-          <a href="#roles">Skip story ↓</a>
-        </nav>
+          {!controls && <a href="#product-walkthrough">Skip story ↓</a>}
+        </div>
       </div>
       <div aria-hidden="true" className="pointer-events-none absolute inset-[4px] z-[1000] rounded-[2px] opacity-0 ring-2 ring-current group-focus-visible/slider:opacity-100" />
     </section>
@@ -501,7 +509,7 @@ export function WordDrum({
 
   if (!scrolled) return stage;
   return (
-    <div ref={run} className={`word-drum-run relative ${className}`} style={{ height: `calc(100svh + ${(n - 1) * stepSvh}svh)` }}>
+    <div ref={run} className={`word-drum-run relative ${className}`} style={{ height: `calc(100svh + ${(scrollItems - 1) * stepSvh}svh)` }}>
       {stage}
     </div>
   );

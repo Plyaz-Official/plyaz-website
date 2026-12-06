@@ -1,3 +1,6 @@
+import {WalkthroughControls} from "./WalkthroughControls";
+import {ProductSample} from "@/components/scenes/samples";
+
 const steps = [
   {
     title: "Start with your profile.",
@@ -12,6 +15,7 @@ const steps = [
     image: "step-in-play",
     link: "features",
     action: "Explore the feed",
+    example: 0,
   },
   {
     title: "Talk about the next game.",
@@ -19,6 +23,7 @@ const steps = [
     image: "role-club",
     link: "fee-fan-messages",
     action: "See message rates",
+    example: 1,
   },
   {
     title: "Fund the next trip.",
@@ -26,17 +31,20 @@ const steps = [
     image: "step-backed",
     link: "features",
     action: "See how campaigns work",
+    example: 2,
   },
 ];
 export default function ProductWalkthrough() {
   return (
     <section
       className="notes on-dark"
-      id="how-it-works"
+      id="product-walkthrough"
       aria-labelledby="notes-title"
     >
+      <span id="how-it-works" className="lineup-anchor" />
       <div className="notes-pin">
         <div
+          id="walkthrough-track"
           className="notes-track"
           data-notes-track
           tabIndex={0}
@@ -65,6 +73,10 @@ export default function ProductWalkthrough() {
                     src={"/media/" + step.image + ".webp"}
                     alt=""
                   />
+                  <div className="walkthrough-example">
+                    {step.example !== undefined ? <ProductSample index={step.example}/> :
+                      <div className="product-sample sample-body"><span className="sample-label">Example profile</span><strong>Midfielder</strong><p>Playing position and match footage</p></div>}
+                  </div>
                 </div>
                 <div className="note-body">
                   <h3 className="note-title">{step.title}</h3>
@@ -75,6 +87,7 @@ export default function ProductWalkthrough() {
             </article>
           ))}
         </div>
+        <WalkthroughControls />
         <div className="wrap notes-progress" aria-hidden="true">
           <div className="notes-bar">
             <i data-notes-bar />

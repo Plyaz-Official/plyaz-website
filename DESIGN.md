@@ -1,6 +1,6 @@
 # PLYAZ marketing design
 
-The brand reference is [PLYAZ Design System](</Users/bhujoy/Projects/active/PLYAZ/brand/design-system.html>). The homepage composition comes from the pre-migration football site. Both sources guide future changes.
+The brand reference is [PLYAZ Design System](</Users/bhujoy/Projects/active/PLYAZ/brand/design-system.html>). The homepage combines the earlier football composition with Silva Studio’s motion components. The page-by-page rationale is in [Experience Direction](EXPERIENCE-DIRECTION.md).
 
 ## Typography and colour
 
@@ -12,11 +12,10 @@ The product design section of the reference defines Inter, Montserrat, JetBrains
 
 ## Composition and motion
 
-- **Hero.** Keep the masked three-line headline, full-height footballer and outlined “In play” on separate planes. On desktop each leaves at its own speed. A fine pointer moves the athlete and ghost in opposite directions. Scroll rotates the striking shin from the knee, then carries the spinning ball through a shallow arc. Reverse scroll returns it to the boot. On phones the full athlete sits beside the lower headline lines, above the copy. Reduced motion shows the contact pose.
-- **Saturday story.** Keep the studio Word Drum and its player, scout and fan controls. Wheel input continues naturally beyond the last perspective.
-- **Roles.** Four photographic strips reveal the selected role against a tilted backplate. A short perspective transition introduces its text. Preserve all six role links and their individual guide destinations.
-- **Product walkthrough.** Use the dark photographic filmstrip for profiles, footage, conversations and campaign milestones. Each frame links into the guide. Desktop scroll advances the rail. Mobile and reduced-motion layouts allow native horizontal scrolling.
-- **Masthead.** Align the wordmark and navigation to the editorial grid. Use a paper surface, active link underline, black signup pill, two-line mobile menu and a fine flame progress rule.
+- **Hero.** The complete photograph sits within a frame. A gentle camera push and crop reveal add depth. The phone layout gives the whole athlete and ball room beneath the headline. Text and actions are available from first paint.
+- **Role choice.** The Word Drum previews three match-day perspectives with native scroll. Six visible links let visitors deliberately choose a role. Direct hashes restore the selection. Touch, reduced motion and no-JavaScript visitors use the native photo rail.
+- **Product walkthrough.** Use the dark photographic filmstrip for profiles, footage, conversations and campaign milestones. Use approved product captures when available and label designed examples. Each frame links into the guide. On phones the rail can be swiped or moved with buttons.
+- **Masthead and transitions.** Use Silva Studio’s centered obsidian capsule with a PLYAZ gradient active marker. Mobile opens a full-height paper menu. The three-panel curtain covers same-origin route changes between Home, Guide and Clubs. Deep links, Back and reduced motion use standard navigation.
 - **Floodlights.** Open a cropped window onto the pitch, expanding the photograph through the outlined headline. Keep both closing actions available.
 - **Guide and partners.** Retain the product coverflow and manually controlled club photo strips.
 
