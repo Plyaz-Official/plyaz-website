@@ -1,4 +1,3 @@
-import { MatchHandoff } from "@/components/home/MatchHandoff";
 import Hero from "@/components/home/Hero";
 import ProductWalkthrough from "@/components/home/ProductWalkthrough";
 import Floodlight from "@/components/home/Floodlight";
@@ -19,7 +18,6 @@ export default function Home() {
         <i />
       </div>
       <Hero />
-      <MatchHandoff />
       <SaturdayStory />
       <ProductWalkthrough />
       <Costs />

@@ -92,7 +92,7 @@ export default function PricingPage() {
         </section>)}
       </section>
     </div>
-    <ClosingFrame title="Ready to" accent="join PLYAZ?" primary={{label: "Create an account", href: urls.signup}}
+    <ClosingFrame title="Start with" accent="your role." description="Create an account to get started, or ask us about a plan or fee." primary={{label: "Create an account", href: urls.signup}}
       secondary={{label: "Ask about plans and fees", href: urls.supportEmail}} />
   </>;
 }

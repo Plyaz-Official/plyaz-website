@@ -81,26 +81,27 @@
 .story-intro h2 {font-weight:700;letter-spacing:-.045em}
 .saturday-story .drum-titles,.saturday-story .drum-window {font-weight:700}
 .lineup-choices {gap:.4rem}
-@media(max-width:899px) {
-  .saturday-story .word-drum .drum-titles,.saturday-story .word-drum .drum-window {top:31%;font-size:clamp(2.25rem,8.5vw,5.25rem)}
-  .saturday-story .word-drum .drum-window {right:5vw}
-  .saturday-story .story-detail {top:auto;bottom:5rem;left:5vw;right:5vw;width:auto;transform:none}
-  .saturday-story .chapter-controls {bottom:.7rem}
-  .saturday-story .chapter-controls .lineup-choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,420px);gap:.2rem}
-  .saturday-story .chapter-controls .lineup-choices a {min-height:34px;justify-content:center;font-size:.85rem}
-  .saturday-story .story-detail {bottom:6.2rem}
-  .saturday-story .story-detail .product-sample {display:none}
-  .saturday-story .drum-shade {background:linear-gradient(0deg,#000e,transparent 75%),linear-gradient(180deg,#0005,transparent 48%)}
+.lineup-mobile-picker{display:none}
+@media(max-width:899px){
+  .saturday-story .word-drum .drum-photo-field{bottom:auto;height:49%}
+  .saturday-story .word-drum .drum-shade{bottom:auto;height:49%;background:linear-gradient(0deg,#000c 0%,transparent 65%)}
+  .saturday-story .word-drum .drum-window{display:none}
+  .saturday-story .word-drum .drum-titles{top:41%;font-size:clamp(2.45rem,10vw,5.75rem)}
+  .saturday-story .word-drum .drum-titles button:not([data-active]){opacity:0!important}
+  .saturday-story .word-drum .story-detail{top:54%;left:5vw;right:5vw;width:auto;transform:none}
+  .saturday-story .word-drum .lineup-detail>p{max-width:38ch;font-size:clamp(1.05rem,2.5vw,1.35rem);line-height:1.35;font-weight:500;margin:0 0 .9rem}
+  .saturday-story .word-drum .product-sample,
+  .saturday-story .word-drum .lineup-detail[data-story] .lineup-action,
+  .saturday-story .word-drum .lineup-detail:not([data-story]) .lineup-caption{display:none}
+  .saturday-story .word-drum .chapter-controls{bottom:.75rem}
+  .saturday-story .word-drum .chapter-controls>.lineup-choices{display:none}
+  .lineup-mobile-picker{display:block;width:min(100%,30rem);position:relative}
+  .lineup-mobile-picker summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px;border-top:1px solid var(--rule-on-dark);font-weight:500}
+  .lineup-mobile-picker summary::-webkit-details-marker{display:none}
+  .lineup-mobile-picker summary span{font-size:.8rem;letter-spacing:.04em;color:var(--color-bone)}
+  .lineup-mobile-picker .lineup-choices{position:absolute;inset:auto 0 calc(100% + .45rem);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;padding:.65rem;background:var(--color-charcoal);box-shadow:0 -6px 30px #0006}
+  .lineup-mobile-picker .lineup-choices a{justify-content:center}
 }
-@media (min-height:700px) and (max-width:899px) {
-  .saturday-story .story-detail .product-sample {display:block;max-width:24rem}
-  .saturday-story .story-detail .sample-body {padding:.55rem .8rem}
-}
-@media (max-width:899px) {
-  .saturday-story .chapter-controls .lineup-choices a {min-height:44px}
-  .saturday-story .story-detail {bottom:7.15rem}
-}
-
 .example-select{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:1rem 0}
 .example-select button{min-height:44px;border:1px solid var(--color-pebble);border-radius:999px;padding:.55rem 1rem;font-weight:500;color:var(--ink);background:var(--paper)}
 .example-select button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
@@ -117,4 +118,12 @@
  .guide-track{position:relative;gap:12px;padding-inline-end:12%;scroll-snap-type:x mandatory}
  .guide-track>div{flex:0 0 90%;min-width:0}
  .guide-track>div:last-child{margin-inline-end:0}
+}
+
+.saturday-story .story-intro{background:var(--paper);color:var(--ink);padding-inline:calc((100% - var(--wrap)) / 2)}
+@media (max-width:899px) and (min-height:700px){
+  .saturday-story .word-drum .drum-photo-field,
+  .saturday-story .word-drum .drum-shade{height:55%}
+  .saturday-story .word-drum .drum-titles{top:47%}
+  .saturday-story .word-drum .story-detail{top:59%}
 }

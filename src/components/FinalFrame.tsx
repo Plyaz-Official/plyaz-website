@@ -3,15 +3,19 @@ import { urls } from "@/data/launch";
 
 type Action = { label: string; href: string };
 
-export function ClosingFrame({title, accent, primary, secondary}: {
+export function ClosingFrame({title, accent, description, primary, secondary}: {
   title: string;
   accent: string;
+  description: string;
   primary: Action;
   secondary: Action;
 }) {
   return <section className="closing-frame" aria-labelledby="closing-title">
     <div className="wrap closing-frame-inner">
-      <h2 id="closing-title" data-route-reveal="">{title} <em>{accent}</em></h2>
+      <div className="closing-frame-copy">
+        <h2 id="closing-title" data-route-reveal="">{title} <em>{accent}</em></h2>
+        <p>{description}</p>
+      </div>
       <div className="actions">
         <a className="button hot" href={primary.href}>{primary.label}</a>
         <a className="button closing-secondary" href={secondary.href}>{secondary.label}</a>

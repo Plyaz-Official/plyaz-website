@@ -74,16 +74,6 @@ export function animateHome() {
 
     });
   }
-  onMotion(({ motion, desktop }) => {
-    if (!motion) return;
-    const handoff = document.querySelector("[data-match-handoff]");
-    if (!handoff) return;
-    gsap.fromTo(handoff,
-      {y: desktop ? 22 : 10, clipPath: desktop ? "inset(0 5% 0 0)" : "inset(0 0 3% 0)"},
-      {y: 0, clipPath: "inset(0)", ease: "none",
-        scrollTrigger: {trigger: handoff, start: "top 98%", end: "top 67%", scrub: SCRUB}},
-    );
-  });
   {
     const stage = document.querySelector<HTMLElement>("[data-flood-stage]")!;
     const frame = stage.querySelector<HTMLElement>("[data-flood-frame]")!;

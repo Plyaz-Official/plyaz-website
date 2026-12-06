@@ -5,7 +5,7 @@ export default function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-ghost-move" aria-hidden="true">
-        <div data-hero-ghost><span className="hero-ghost outline-type">In play</span></div>
+        <span className="hero-ghost outline-type">In play</span>
       </div>
       <div className="wrap hero-poster">
         <div className="hero-type">
@@ -27,11 +27,16 @@ export default function Hero() {
           <div className="hero-photo-frame">
             <img className="hero-athlete" src="/media/volley.webp"
               srcSet="/media/volley-520.webp 520w, /media/volley.webp 900w"
-              sizes="(max-width: 767px) 48vw, 42vw" width={900} height={1234}
+              sizes="(max-width: 760px) 84vw, 45vw" width={900} height={1234}
               alt="A footballer striking a volley" fetchPriority="high" />
             <HeroEntrance />
           </div>
         </div>
+        <a className="hero-example" id="match-post" href="/how-it-works#product-example">
+          <img src="/media/step-in-play-520.webp" alt="" width={520} height={347} loading="lazy" />
+          <div><span>Example post</span><strong>Saturday’s match clip</strong></div>
+          <span className="hero-example-cta">See how it works <span aria-hidden="true">↗</span></span>
+        </a>
       </div>
     </section>
   );

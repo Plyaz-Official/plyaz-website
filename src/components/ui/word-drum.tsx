@@ -452,7 +452,7 @@ export function WordDrum({
       className={`word-drum group/slider relative h-svh select-none overflow-hidden focus-visible:outline-none ${scrolled ? "sticky top-0" : "cursor-grab touch-none active:cursor-grabbing"} ${scrolled ? "" : className}`}
     >
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-      <div className="absolute inset-0 isolate z-0 overflow-hidden [contain:strict]">
+      <div className="drum-photo-field absolute inset-0 isolate z-0 overflow-hidden [contain:strict]">
         {Array.from({ length: 7 }, (_, i) => (
           // eslint-disable-next-line @next/next/no-img-element -- layered by hand
           <img
@@ -483,6 +483,7 @@ export function WordDrum({
               tabIndex={-1}
               onClick={() => nav.current.to(i)}
               aria-hidden="true"
+              data-active={i === active ? "" : undefined}
               className="absolute left-0 top-0 origin-center cursor-pointer whitespace-nowrap [backface-visibility:hidden] focus-visible:outline-none"
               style={{ transform: "translateY(-50%)" }}
             >

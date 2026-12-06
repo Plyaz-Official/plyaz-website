@@ -339,13 +339,20 @@ body {font-size:1rem;line-height:1.5}
 @media(prefers-reduced-motion:reduce) {.mobile-nav[open] nav {animation:none}.mobile-nav summary i,.desktop-nav a,.mast .nav-join {transition:none}}
 
 /* The page-specific decision and the shared official lockup form one closing frame. */
-.closing-frame,.site-end{background:var(--color-obsidian);color:var(--color-white)}
-.closing-frame-inner{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:var(--space-xl);padding-block:var(--section-space);border-bottom:1px solid var(--rule-on-dark)}
-.closing-frame h2{font-size:clamp(3rem,7vw,7.5rem);font-weight:700;line-height:.98;letter-spacing:-.045em}
-.closing-frame h2 em,.club-opening h1 em{font-family:var(--font-secondary);font-style:italic;font-weight:700;background:var(--gradient-mkt);background-clip:text;color:transparent}
+.site-end{background:var(--color-obsidian);color:var(--color-white)}
+.closing-frame{padding-block:0 var(--section-space);background:var(--paper);color:var(--ink)}
+.closing-frame-inner{
+  position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;
+  gap:clamp(1.35rem,4vw,4rem);padding:clamp(1.5rem,4.2vw,4rem);background:var(--color-paper-warm);
+}
+.closing-frame-inner::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--gradient-mkt)}
+.closing-frame h2{font-size:clamp(2.15rem,4.4vw,4.75rem);font-weight:700;line-height:1.04;letter-spacing:-.045em}
+.closing-frame h2 em{font-family:var(--font-secondary);font-weight:700;color:var(--color-flame-ink)}
+.club-opening h1 em{font-family:var(--font-secondary);font-style:italic;font-weight:700;background:var(--gradient-mkt);background-clip:text;color:transparent}
+.closing-frame-copy p{max-width:42ch;margin-top:.6rem;color:var(--color-graphite)}
 .closing-frame .actions{justify-content:flex-end}
-.closing-secondary{border-color:currentColor;background:transparent}
-.closing-secondary:hover{background:var(--paper);color:var(--ink)}
+.closing-frame .closing-secondary{border-color:var(--ink);background:transparent;color:var(--ink)}
+.closing-frame .closing-secondary:hover{background:var(--ink);color:var(--paper)}
 .site-end{padding:clamp(2.5rem,6vw,6rem) 0 var(--space-lg)}
 .footer-lockup{display:block;width:100%;max-width:100%;margin-bottom:clamp(2rem,6vw,5rem)}
 .footer-links{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule-on-dark);padding-top:var(--space-xl);gap:var(--space-xl)}

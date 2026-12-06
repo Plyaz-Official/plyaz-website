@@ -109,6 +109,6 @@ export default function GuidePage() {
         </div>
       </section>
     </div>
-    <ClosingFrame title="Ready to" accent="get started?" primary={{label: "Join PLYAZ", href: urls.signup}} secondary={{label: "Compare plans", href: "/plans-and-fees"}} />
+    <ClosingFrame title="Find your place" accent="in football." description="Choose a role on PLYAZ and start with the part of the game you know." primary={{label: "Join PLYAZ", href: urls.signup}} secondary={{label: "Compare plans", href: "/plans-and-fees"}} />
   </>;
 }

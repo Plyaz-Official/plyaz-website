@@ -58,7 +58,7 @@ export default function Partners() {
         <div className="partner-logos">{partners.map(([file, name]) => <img loading="lazy" alt={name} key={file} src={`/media/${file}.webp`} />)}</div>
       </div>
     </section>
-    <ClosingFrame title="Give your club" accent="a place to start."
+    <ClosingFrame title="Bring your club" accent="on board." description="Start with Club Starter, or talk to us about a partnership."
       primary={{label: "Start with Club Starter", href: urls.signup}}
       secondary={{label: "Talk to partnerships", href: urls.partnerEmail}} />
   </>;

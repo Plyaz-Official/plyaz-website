@@ -12,9 +12,9 @@ The product design section of the reference defines Inter, Montserrat, JetBrains
 
 ## Composition and motion
 
-- **Hero.** The complete photograph sits within a frame. A gentle camera push and crop reveal add depth. Group the product sentence and actions directly below the headline. The phone crop keeps the face and ball visible alongside the reading block. Text and actions are available from first paint.
-- **Role choice.** The Word Drum advances through Athlete, Scout, Fan, Club, Agent and Ambassador with native scroll in both directions. Six visible links jump to their exact chapter and preserve role hashes. Phone layouts split the title, caption and choice row vertically. Reduced motion, very short screens and no-JavaScript visitors use the native photo rail.
-- **Landing story.** The hero opens into one labelled feed post before the six-role drum. The two follow-up frames show the scout’s invitation and the funded travel milestone. The full product viewer lives in the Guide. Use approved product captures when available and label designed examples.
+- **Hero.** The home poster is set on obsidian. A single pitch line sits behind the intact athlete, with a shallow camera push and crop reveal. Group the product sentence and actions directly below the headline. Use a separate, shallow player frame below the copy on phones. The match example is part of the hero’s lower edge. Text and actions are available from first paint.
+- **Role choice.** The Word Drum advances through Athlete, Scout, Fan, Club, Agent and Ambassador with native scroll in both directions. Six visible links jump to their exact chapter and preserve role hashes. On phones, the image and active title sit above one short caption and one action. A single role picker opens the six choices. Reduced motion, very short screens and no-JavaScript visitors use the native photo rail.
+- **Landing story.** The hero includes one compact, labelled feed post before the six-role drum. The two follow-up frames show the scout’s invitation and the funded travel milestone. The full product viewer lives in the Guide. Use approved product captures when available and label designed examples.
 - **Masthead and transitions.** Use the centered official lockup, plainly grouped links and an outlined signup pill. Mobile opens a full-height white menu. The official white wordmark scales forward over an obsidian veil between Home, Guide and Clubs. Deep links, Back and reduced motion use standard navigation.
 - **Floodlights.** Open a cropped window onto the pitch, expanding the photograph through the outlined headline. Keep both closing actions available.
 - **Guide and partners.** Retain the product coverflow and manually controlled club photo strips. Guide section headings translate briefly as they enter the viewport. Club images open through a shallow frame reveal. Both use local, once-only scroll triggers and expose all text at rest.
@@ -25,8 +25,8 @@ Before changing or removing an established motion section, review the proposed c
 
 | Surface | Desktop and tablet | Phone | Reduced motion and short landscape |
 | --- | --- | --- | --- |
-| Home hero | Intact footballer in a framed camera push | Whole athlete and ball beside the headline, copy and actions below | Static photograph and live links |
-| Role story | Six native scroll chapters with an always-visible choice row | The same six chapters, with large title above the caption and a two-row selector below | Native photo rail with the same roles, examples and guide links |
+| Home hero | Obsidian match poster, intact footballer and integrated example | Compact headline and actions above a dedicated player frame | Static photograph and live links |
+| Role story | Six native scroll chapters with an always-visible choice row | The same six chapters, with one active title, one caption and a collapsible role picker | Native photo rail with the same roles, examples and guide links |
 | Match handoff and follow-up | The feed frame aligns with the hero image. Two follow-up cards share a row. | A short clip reveal opens the example. The follow-up cards stack. | All three examples sit in the natural reading order. |
 | Guide | Section headings move 14 px once when they enter view. The product gallery follows the written features. | The section index stays within reach. Product examples use the native rail. | All sections and pricing remain readable from first paint |
 | Clubs & partners | Intro, pricing and partner headings reveal on entry. The scene frame opens once before the manual photo strips. | Same scene and touch controls, with stacked club plans | Static photos, full text and real links |
@@ -40,7 +40,7 @@ The Guide pairs a framed product example with the opening type on wide screens. 
 
 Clubs combines one pitch photograph, a three-scene strip reveal and a side-by-side plan comparison. Examples are labelled until approved captures and club stories are supplied.
 
-Home’s existing floodlight scene handles its final action. Guide and Clubs use the shared closing frame with route-specific actions. Every marketing page then ends on the official white lockup above Explore, Support, Community and legal links. The wordmark is a static image with a reserved aspect ratio. See [Secondary pages and footer](SECONDARY-PAGES-AND-FOOTER.md) for the design review and conversion checks.
+Home’s existing floodlight scene handles its final action. Guide, Clubs and Pricing close with a compact paper panel and route-specific actions. Every marketing page then ends on the official white lockup above Explore, Support, Community and legal links. The wordmark is a static image with a reserved aspect ratio. See [Secondary pages and footer](SECONDARY-PAGES-AND-FOOTER.md) for the design review and conversion checks.
 
 ## Pricing
 

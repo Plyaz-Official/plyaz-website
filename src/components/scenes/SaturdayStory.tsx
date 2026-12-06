@@ -24,10 +24,10 @@ const lineup = orderedRoles.map((slug, index) => {
 
 function RoleDetail({index}: {index: number}) {
   const role = lineup[index];
-  return <div className="lineup-detail">
-    <p>{role.caption ?? role.headline}</p>
+  return <div className="lineup-detail" data-story={role.caption ? "" : undefined}>
+    <p className="lineup-caption">{role.caption ?? role.headline}</p>
     {role.caption && <ProductSample index={index}/>}
-    <p>{role.action}</p>
+    <p className="lineup-action">{role.action}</p>
     <a className="button hot" href={role.href}>{role.cta} <span aria-hidden="true">↗</span></a>
   </div>;
 }
@@ -57,6 +57,11 @@ export function SaturdayStory() {
   const choose = (event: React.MouseEvent<HTMLAnchorElement>, next: number) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    const picker = event.currentTarget.closest("details");
+    if (picker) {
+      picker.open = false;
+      picker.querySelector("summary")?.focus({preventScroll: true});
+    }
     const hash = `#role-${lineup[next].slug}`;
     if (location.hash !== hash) history.pushState(null, "", hash);
     setChoice({index: next});
@@ -66,10 +71,16 @@ export function SaturdayStory() {
     if (track && card) track.scrollLeft = card.offsetLeft;
   };
 
-  const controls = <nav className="lineup-choices" aria-label="Choose your role">
-    {lineup.map((role, i) => <a key={role.slug} href={`#role-${role.slug}`}
-      aria-current={i === index ? "true" : undefined} onClick={event => choose(event, i)}>{role.name}</a>)}
-  </nav>;
+  const roleLinks = lineup.map((role, i) => <a key={role.slug} href={`#role-${role.slug}`}
+    aria-current={i === index ? "true" : undefined} onClick={event => choose(event, i)}>{role.name}</a>);
+  const roleNav = <nav className="lineup-choices" aria-label="Choose your role">{roleLinks}</nav>;
+  const controls = <>
+    {roleNav}
+    <details className="lineup-mobile-picker">
+      <summary>Choose a role <span>{index + 1} / {lineup.length}</span></summary>
+      {roleNav}
+    </details>
+  </>;
 
   return <section id="roles" ref={host} className="saturday-story" aria-labelledby="saturday-title">
     <header className="story-intro">
@@ -77,7 +88,7 @@ export function SaturdayStory() {
     </header>
     {Drum ? <>{lineup.map(role => <span className="lineup-anchor" key={role.slug} id={`role-${role.slug}`} />)}<Drum items={lineup} mode="scroll" stepSvh={28} requestedChapter={choice} controls={controls}
       onChange={setIndex} label="Choose your role" detail={<RoleDetail index={index}/>} /></> :
-      <>{controls}<div className="lineup-rail" ref={rail} tabIndex={0} aria-label="Football roles"
+      <>{roleNav}<div className="lineup-rail" ref={rail} tabIndex={0} aria-label="Football roles"
         onScroll={event => { const track = event.currentTarget; setIndex(Math.round(track.scrollLeft / Math.max(1, track.clientWidth))); }}>
         {lineup.map((role, i) => <article key={role.slug} id={`role-${role.slug}`}>
           <img loading="lazy" src={role.src} srcSet={role.src.replace(".webp", "-520.webp") + " 520w"} sizes="90vw" alt={role.alt}/>
