@@ -1,7 +1,5 @@
 import Hero from "@/components/home/Hero";
-import HowItWorks from "@/components/home/HowItWorks";
-import ReleaseContext from "@/components/home/ReleaseContext";
-import FieldNotes from "@/components/home/FieldNotes";
+import ProductWalkthrough from "@/components/home/ProductWalkthrough";
 import Floodlight from "@/components/home/Floodlight";
 import { HomeMotion } from "@/components/home/HomeMotion";
 import { SaturdayStory } from "@/components/scenes/SaturdayStory";
@@ -21,10 +19,8 @@ export default function Home() {
       <Hero />
       <SaturdayStory />
       <Roles />
-      <HowItWorks />
+      <ProductWalkthrough />
       <Costs />
-      <ReleaseContext />
-      <FieldNotes />
       <Floodlight />
       <HomeMotion />
     </>

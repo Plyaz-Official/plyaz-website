@@ -44,15 +44,74 @@ export default function Hero() {
 
       <div className="hero-athlete-move" data-hero-athlete>
         <div className="hero-athlete-depth" data-hero-athlete-depth>
-          <img
-            src="/media/volley.webp"
-            alt="A PLYAZ footballer striking the ball mid-volley"
-            loading="eager"
-            fetchPriority="high"
+          <svg
             className="hero-athlete"
-            data-hero-item
+            viewBox="0 0 365 500"
+            role="img"
+            aria-label="A footballer striking a volley"
             data-hero-cutout
-          />
+          >
+            <defs>
+              <image
+                id="volley-photo"
+                href="/media/volley.webp"
+                width="365"
+                height="500"
+                preserveAspectRatio="none"
+              />
+              <clipPath id="volley-body">
+                <path d="M0 0H365V356L326 368Q299 354 273 355L262 381V500H0Z" />
+              </clipPath>
+              <clipPath id="volley-shin">
+                <path d="M273 355Q299 354 326 368H365V500H262V381Z" />
+              </clipPath>
+              <clipPath id="volley-sock">
+                <rect width="365" height="431" />
+              </clipPath>
+              <clipPath id="volley-ball">
+                <ellipse
+                  cx="307"
+                  cy="458"
+                  rx="36.5"
+                  ry="37.5"
+                  transform="rotate(-19 307 458)"
+                />
+              </clipPath>
+              <mask id="behind-ball">
+                <rect width="365" height="500" fill="white" />
+                <ellipse
+                  cx="307"
+                  cy="458"
+                  rx="37"
+                  ry="38"
+                  fill="black"
+                  transform="rotate(-19 307 458)"
+                />
+              </mask>
+              <clipPath id="volley-boot">
+                <path d="M70 396Q81 385 101 390L119 410Q99 426 81 451L66 446Q60 425 70 396Z" />
+              </clipPath>
+            </defs>
+            <use href="#volley-photo" clipPath="url(#volley-body)" />
+            <g data-kick-shin>
+              <g
+                transform="translate(293 425) rotate(49) scale(.9) translate(-91 -405)"
+                data-kick-boot
+                opacity="0"
+              >
+                <use href="#volley-photo" clipPath="url(#volley-boot)" />
+              </g>
+              <g clipPath="url(#volley-sock)">
+                <use href="#volley-photo" clipPath="url(#volley-shin)" />
+              </g>
+              <g data-kick-original-boot mask="url(#behind-ball)">
+                <use href="#volley-photo" clipPath="url(#volley-shin)" />
+              </g>
+            </g>
+            <g data-kick-ball>
+              <use href="#volley-photo" clipPath="url(#volley-ball)" />
+            </g>
+          </svg>
         </div>
       </div>
 

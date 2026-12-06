@@ -373,3 +373,129 @@ summary:focus-visible {
   -webkit-background-clip: text;
   color: transparent;
 }
+.mast {
+  background: var(--paper);
+  border: 0;
+}
+.mast[data-scrolled] {
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--rule);
+}
+.mast-inner {
+  gap: clamp(0.8rem, 2vw, 2rem);
+}
+.mast .logo {
+  font-size: 27px;
+  letter-spacing: -0.055em;
+  font-weight: 700;
+}
+.logo span {
+  color: var(--color-flame-2);
+}
+.desktop-nav,
+.nav-back {
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+.desktop-nav {
+  gap: clamp(1rem, 1.8vw, 2rem);
+}
+.desktop-nav a,
+.nav-back {
+  position: relative;
+  padding-block: 0.7rem;
+  white-space: nowrap;
+}
+.desktop-nav a::after,
+.nav-back::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 4px;
+  height: 1px;
+  background: var(--color-flame-2);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t-fast);
+}
+.desktop-nav a:hover {
+  text-decoration: none;
+}
+.desktop-nav a:is(:hover, :focus-visible, [aria-current])::after,
+.nav-back:hover::after {
+  transform: scaleX(1);
+}
+.nav-back {
+  margin-left: auto;
+}
+.mast .nav-join {
+  font-weight: 650;
+  min-height: 40px;
+  white-space: nowrap;
+  font-size: 0.78rem;
+}
+.mast-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gradient-mkt);
+  transform: scaleX(var(--page-progress, 0));
+  transform-origin: left;
+}
+@media (max-width: 1023px) {
+  .desktop-nav,
+  .nav-back {
+    display: none;
+  }
+  .mobile-nav {
+    display: block;
+  }
+  .nav-join {
+    margin-left: auto;
+  }
+  .mobile-nav summary {
+    list-style: none;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+  }
+  .mobile-nav summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-nav summary i {
+    display: block;
+    height: 2px;
+    width: 22px;
+    background: var(--ink);
+    transition: transform var(--t-fast);
+  }
+  .mobile-nav[open] summary i:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+  .mobile-nav[open] summary i:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+  .mobile-nav nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    display: grid;
+    padding: 1.25rem 8vw 2rem;
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 0 20px 30px #0002;
+  }
+  .mobile-nav nav a {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--rule-on-dark);
+    font-size: clamp(1.5rem, 4vw, 2.4rem);
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+  }
+}

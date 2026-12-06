@@ -12,12 +12,11 @@ The product design section of the reference defines Inter, Montserrat, JetBrains
 
 ## Composition and motion
 
-- **Hero.** Keep the masked three-line headline, full-height footballer and outlined “In play” on separate planes. On desktop each leaves at its own speed. A fine pointer moves the athlete and ghost in opposite directions. On narrow screens the athlete has a full-width stage below the copy.
+- **Hero.** Keep the masked three-line headline, full-height footballer and outlined “In play” on separate planes. On desktop each leaves at its own speed. A fine pointer moves the athlete and ghost in opposite directions. Scroll rotates the striking shin from the knee, then carries the spinning ball through a shallow arc. Reverse scroll returns it to the boot. On phones the full athlete sits beside the lower headline lines, above the copy. Reduced motion shows the contact pose.
 - **Saturday story.** Keep the studio Word Drum and its player, scout and fan controls. Wheel input continues naturally beyond the last perspective.
 - **Roles.** Four photographic strips reveal the selected role against a tilted backplate. A short perspective transition introduces its text. Preserve all six role links and their individual guide destinations.
-- **How football works.** Alternate photo and text across the centre line. Let the spine draw with scroll and the photos move inside clipped frames.
-- **After the academy.** Introduce the question word by word alongside a monochrome portrait. Keep the body text readable throughout.
-- **Field Notes.** Use the article collection, original posters, authors and dates. Vertical scroll advances the desktop filmstrip. Touch and reduced-motion layouts use a native horizontal track.
+- **Product walkthrough.** Use the dark photographic filmstrip for profiles, footage, conversations and campaign milestones. Each frame links into the guide. Desktop scroll advances the rail. Mobile and reduced-motion layouts allow native horizontal scrolling.
+- **Masthead.** Align the wordmark and navigation to the editorial grid. Use a paper surface, active link underline, black signup pill, two-line mobile menu and a fine flame progress rule.
 - **Floodlights.** Open a cropped window onto the pitch, expanding the photograph through the outlined headline. Keep both closing actions available.
 - **Guide and partners.** Retain the product coverflow and manually controlled club photo strips.
 

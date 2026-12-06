@@ -1,9 +1,8 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
-import { MQ, EASE, SCRUB, DIST, REVEAL_START, DUR, STAGGER } from "./config";
+import { MQ, EASE, SCRUB, DIST } from "./config";
 export function animateHome() {
-  gsap.registerPlugin(ScrollTrigger, SplitText);
+  gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
   const onMotion = (
     fn: (ctx: {
@@ -19,7 +18,7 @@ export function animateHome() {
     );
   const $$ = (s: string) =>
     Array.from(document.querySelectorAll<HTMLElement>(s));
-  onMotion(({ motion, desktop, fine }) => {
+  onMotion(({ motion, fine }) => {
     if (!motion) return; // Reduced motion: final states only, which is what the HTML already shows.
 
     gsap.fromTo(
@@ -27,129 +26,6 @@ export function animateHome() {
       { scaleY: 0 },
       { scaleY: 1, duration: 1.4, stagger: 0.07, ease: "expo.inOut" },
     );
-    // data-reveal: opacity + 30px rise, once
-    $$("[data-reveal]").forEach((el) => {
-      gsap.from(el, {
-        y: DIST.reveal,
-        autoAlpha: 0,
-        delay: Number(el.dataset.delay || 0),
-        scrollTrigger: { trigger: el, start: REVEAL_START, once: true },
-      });
-    });
-
-    // data-stagger: children reveal in sequence
-    $$("[data-stagger]").forEach((group) => {
-      gsap.from(group.children, {
-        y: DIST.reveal,
-        autoAlpha: 0,
-        stagger: STAGGER.cards,
-        scrollTrigger: { trigger: group, start: REVEAL_START, once: true },
-      });
-    });
-
-    // data-split: headline lines rise through masks. Accessible text is kept by SplitText (aria: auto).
-    $$("[data-split]").forEach((el) => {
-      SplitText.create(el, {
-        type: "words",
-        mask: "words",
-        autoSplit: true,
-        onSplit(self) {
-          return gsap.from(self.words, {
-            yPercent: 110,
-            duration: DUR.hero,
-            stagger: 0.04,
-            scrollTrigger: { trigger: el, start: REVEAL_START, once: true },
-          });
-        },
-      });
-    });
-
-    // data-scrub-words: words go from dim to full as the reader moves down the page
-    $$("[data-scrub-words]").forEach((el) => {
-      SplitText.create(el, {
-        type: "words",
-        autoSplit: true,
-        onSplit(self) {
-          return gsap.fromTo(
-            self.words,
-            { opacity: 0.14 },
-            {
-              opacity: 1,
-              ease: EASE.none,
-              stagger: 0.1,
-              scrollTrigger: {
-                trigger: el,
-                start: "top 82%",
-                end: "bottom 48%",
-                scrub: true,
-              },
-            },
-          );
-        },
-      });
-    });
-
-    // data-clip: frame unveils upward (or from the left), like a shutter opening
-    $$("[data-clip]").forEach((el) => {
-      const from =
-        el.dataset.clip === "left"
-          ? "inset(0% 100% 0% 0%)"
-          : "inset(100% 0% 0% 0%)";
-      gsap.fromTo(
-        el,
-        { clipPath: from },
-        {
-          clipPath: "inset(0% 0% 0% 0%)",
-          duration: 1.3,
-          ease: EASE.inOut,
-          scrollTrigger: { trigger: el, start: "top 88%", once: true },
-        },
-      );
-    });
-
-    if (desktop) {
-      // data-speed: layers drift at different speeds for depth. 1 = scroll speed.
-      $$("[data-speed]").forEach((el) => {
-        const speed = Number(el.dataset.speed);
-        const d = (1 - speed) * DIST.parallax;
-        gsap.fromTo(
-          el,
-          { y: -d },
-          {
-            y: d,
-            ease: EASE.none,
-            scrollTrigger: {
-              trigger: el.closest("section") || el,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: SCRUB,
-            },
-          },
-        );
-      });
-
-      // data-img-parallax: the photo moves inside a fixed window
-      $$("[data-img-parallax]").forEach((frame) => {
-        const img = frame.querySelector("img");
-        if (!img) return;
-        gsap.set(img, { scale: 1.16 });
-        gsap.fromTo(
-          img,
-          { yPercent: -6 },
-          {
-            yPercent: 6,
-            ease: EASE.none,
-            scrollTrigger: {
-              trigger: frame,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: SCRUB,
-            },
-          },
-        );
-      });
-    }
-
     if (fine) {
       // data-magnetic: CTAs lean toward the cursor, 6px max. Fine pointers only.
       const cleanups: Array<() => void> = [];
@@ -227,6 +103,48 @@ export function animateHome() {
           );
       }
 
+      // Separate the planted figure, striking shin and ball in the photograph's own coordinates.
+      const kick = gsap.timeline({
+        scrollTrigger: {
+          trigger: hero,
+          start: "top 8%",
+          end: "bottom 30%",
+          scrub: 0.3,
+          invalidateOnRefresh: true,
+        },
+      });
+      kick
+        .to(
+          "[data-kick-shin]",
+          { svgOrigin: "298 359", rotation: -7, duration: 0.18 },
+          0,
+        )
+        .to(
+          "[data-kick-shin]",
+          { rotation: 17, duration: 0.25, ease: "power2.out" },
+          0.18,
+        )
+        .to("[data-kick-original-boot]", { opacity: 0, duration: 0.12 }, 0.12)
+        .to("[data-kick-boot]", { opacity: 1, duration: 0.1 }, 0.13)
+        .to(
+          "[data-kick-ball]",
+          {
+            svgOrigin: "307 458",
+            x: -160,
+            y: -106,
+            rotation: -150,
+            duration: 0.43,
+            ease: "none",
+          },
+          0.21,
+        )
+        .to(
+          "[data-kick-ball]",
+          { x: -335, y: -127, rotation: -310, duration: 0.44, ease: "none" },
+          0.64,
+        )
+        .to("[data-kick-shin]", { rotation: 8, duration: 0.55 }, 0.45);
+
       if (!desktop) return;
 
       /* ── Scroll-out: each plane leaves at its own speed ── */
@@ -278,29 +196,6 @@ export function animateHome() {
       };
       hero.addEventListener("pointermove", move);
       return () => hero.removeEventListener("pointermove", move);
-    });
-  }
-  {
-    // The spine draws down the 50% grid line as you move through the three steps
-    onMotion(({ motion, desktop }) => {
-      if (!motion || !desktop) return;
-      const steps = document.querySelector("[data-how-steps]")!;
-      steps.classList.add("is-scrub");
-      gsap.fromTo(
-        "[data-how-spine]",
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: steps,
-            start: "top 60%",
-            end: "bottom 60%",
-            scrub: SCRUB,
-          },
-        },
-      );
-      return () => steps.classList.remove("is-scrub");
     });
   }
   {
@@ -358,24 +253,6 @@ export function animateHome() {
             },
           },
         );
-        gsap.from(note, {
-          y: 60,
-          autoAlpha: 0,
-          duration: 1,
-          scrollTrigger: {
-            trigger: note,
-            containerAnimation: strip,
-            start: "left 92%",
-            once: true,
-          },
-        });
-      });
-
-      gsap.from(".notes-intro > *", {
-        y: 30,
-        autoAlpha: 0,
-        stagger: 0.08,
-        scrollTrigger: { trigger: section, start: "top 70%", once: true },
       });
 
       return () => section.classList.remove("notes--pinned");
