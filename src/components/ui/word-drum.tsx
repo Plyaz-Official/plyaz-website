@@ -152,7 +152,14 @@ export function WordDrum({
     const goTo = (i: number) => scrollPageTo(runTop() + (clamp(i, 0, n - 1) / Math.max(1, n - 1)) * runSpan() + 2);
 
     selection.current = (index) => {
-      if (bounded && index !== null) window.scrollTo({top: runTop() + (clamp(index, 0, n - 1) / Math.max(1, n - 1)) * runSpan(), behavior: "instant"});
+      if (!bounded || index === null) return;
+      const chapter = clamp(index, 0, n - 1);
+      moving = Math.sign(chapter - pos);
+      window.scrollTo({top: runTop() + chapter / Math.max(1, n - 1) * runSpan(), behavior: "instant"});
+      // A button makes an explicit selection. Keep its caption and action stable
+      // while the photograph animates, even when jumping several chapters.
+      pos = target = chapter;
+      draw();
     };
 
     nav.current = bounded
