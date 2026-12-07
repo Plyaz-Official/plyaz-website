@@ -33,6 +33,7 @@ export default function GuidePage() {
     <header className={s.intro}>
       <div className={`wrap ${s.introSpread}`}>
         <div>
+          <span className={s.eyebrow}>PLYAZ / THE PLATFORM</span>
           <h1 data-route-reveal="">How PLYAZ <em>works.</em></h1>
         </div>
         <div className={s.introActions} data-route-reveal="group">
@@ -45,18 +46,26 @@ export default function GuidePage() {
     <GuideIndex sections={sections} className={s.sectionNav} />
     <div className={`wrap ${s.guide}`}>
       <DisclosureAnchor />
-      <section id="features">
-        <div><h2 data-route-reveal="">Features</h2></div>
-        <div data-route-reveal="group"><h3 id="product-example" tabIndex={-1}>From a clip to a conversation.</h3><p>See a match clip, a scout’s message and what happens when a campaign milestone is funded.</p></div>
-        <GuideScenes />
-        <div className={s.featureIndex}>{features.map(feature => (
-          <article key={feature.title}><h3>{feature.title}</h3><p>{feature.text}</p></article>
+      <section id="features" className={s.features}>
+        <div className={s.sectionLead}><span className={s.eyebrow}>01 / THE JOURNEY</span><h2 data-route-reveal="">Features</h2></div>
+        <div className={s.sectionCopy} data-route-reveal="group"><h3 id="product-example" tabIndex={-1}>From a clip to a conversation.</h3><p>See a match clip, a scout’s message and what happens when a campaign milestone is funded.</p></div>
+        <div className={s.productStage}>
+          <div className={s.stageTop}><span>ONE FOOTBALL JOURNEY</span><span>PLYAZ / IN ACTION</span></div>
+          <ol className={s.storyIndex} aria-label="Three product moments">
+            <li><span>01</span><strong>Feed</strong></li>
+            <li><span>02</span><strong>Messages</strong></li>
+            <li><span>03</span><strong>Wallet</strong></li>
+          </ol>
+          <GuideScenes />
+        </div>
+        <div className={s.featureIndex}>{features.map((feature, index) => (
+          <article key={feature.title} className={s.featureItem}><span className={s.itemNumber}>0{index + 1}</span><div><h3>{feature.title}</h3><p>{feature.text}</p></div></article>
         ))}</div>
       </section>
       <section id="roles">
-        <div><h2 data-route-reveal="">Roles</h2><p>Choose the part you play in football.</p></div>
-        <div>{roleList.map(role => <details id={`role-${role.slug}`} key={role.slug}>
-          <summary className={s.rosterRow}><span>{role.name}</span><small>{outcomes[role.slug]}</small></summary>
+        <div className={s.sectionLead}><span className={s.eyebrow}>02 / THE PEOPLE</span><h2 data-route-reveal="">Roles</h2><p>Choose the part you play in football.</p></div>
+        <div>{roleList.map((role, index) => <details id={`role-${role.slug}`} key={role.slug}>
+          <summary className={s.rosterRow}><span className={s.itemNumber}>0{index + 1}</span><span className={s.roleName}>{role.name}</span><small>{outcomes[role.slug]}</small></summary>
           <div className={s.body}>
             <dl className={s.roleInfo}>
               <div><dt>What you can do</dt><dd>{role.action}</dd></div>
@@ -70,14 +79,14 @@ export default function GuidePage() {
         </details>)}</div>
       </section>
       <section id="plans">
-        <div><h2 data-route-reveal="">Plans</h2><p>Monthly subscriptions and a free starting point for clubs.</p><a className={s.exampleLink} href="/plans-and-fees#plans">See the full comparison ↗</a></div>
+        <div className={s.sectionLead}><span className={s.eyebrow}>03 / THE OPTIONS</span><h2 data-route-reveal="">Plans</h2><p>Monthly subscriptions and a free starting point for clubs.</p><a className={s.exampleLink} href="/plans-and-fees#plans">See the full comparison ↗</a></div>
         <div className={s.planRows}>{plans.map(plan => <details id={`plan-${plan.slug}`} key={plan.slug} className={plan.campaign ? s.clubPlan : undefined}>
           <summary><span>{plan.name}{plan.trialDays && <small>{plan.trialDays}-day trial</small>}</span><span className={s.price}>{formatPrice(plan.price)}</span></summary>
           <div className={s.body}>{planBenefits(plan).map(benefit => <p key={benefit}>{benefit}</p>)}</div>
         </details>)}</div>
       </section>
       <section id="fees">
-        <div><h2 data-route-reveal="">Fees</h2><p>What fans spend, what creators receive and how referrals pay.</p><a className={s.exampleLink} href="/plans-and-fees#fees">See all transaction fees ↗</a></div>
+        <div className={s.sectionLead}><span className={s.eyebrow}>04 / THE COST</span><h2 data-route-reveal="">Fees</h2><p>What fans spend, what creators receive and how referrals pay.</p><a className={s.exampleLink} href="/plans-and-fees#fees">See all transaction fees ↗</a></div>
         <div>
           <dl className={s.ratePreview}>
             <div><dt>Fan message to an athlete or club</dt><dd>{rates.athleteMessagePLY} PLY</dd></div>
@@ -90,7 +99,7 @@ export default function GuidePage() {
         </div>
       </section>
       <section id="faq">
-        <div><h2 data-route-reveal="">FAQ</h2><p>Account help and launch availability.</p></div>
+        <div className={s.sectionLead}><span className={s.eyebrow}>05 / THE DETAILS</span><h2 data-route-reveal="">FAQ</h2><p>Account help and launch availability.</p></div>
         <div>
           {faqGroups.map(group => <div className={s.faqGroup} key={group.title}>
             <h3>{group.title}</h3>

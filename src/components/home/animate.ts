@@ -1,7 +1,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MQ, EASE, SCRUB, DIST } from "./config";
-import { animateHero } from "./hero-film";
+import { animateHero } from "./hero-motion";
 export function animateHome() {
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();

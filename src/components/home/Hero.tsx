@@ -1,4 +1,3 @@
-import { PhotoStrips } from "@/components/ui/photo-strips";
 import { urls } from "@/data/launch";
 import { HeroOpening } from "./HeroOpening";
 
@@ -6,37 +5,30 @@ export default function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-stage">
-        <div className="hero-scene" aria-hidden="true">
-          <picture className="hero-poster">
-            <source media="(max-width: 699px) and (orientation: portrait)" srcSet="/media/next-game-poster-phone.webp" />
-            <img src="/media/next-game-poster.webp" width={1200} height={675} alt="" fetchPriority="high" />
-          </picture>
-          <video className="hero-film" muted playsInline preload="none"
-            data-wide-src="/media/next-game-wide.mp4" data-phone-src="/media/next-game-phone.mp4" />
-          <div className="hero-handoff">
-            <PhotoStrips renderPhoto={() => (
-              <picture>
-                <source media="(max-width: 699px) and (orientation: portrait)" srcSet="/media/next-game-field-phone.webp" />
-                <img src="/media/next-game-field.webp" alt="" loading="lazy" />
-              </picture>
-            )} />
-          </div>
+        <div className="hero-topline" aria-hidden="true">
+          <span>PLYAZ / THE GAME CONTINUES</span>
+          <span>FOOTBALL IS FOR EVERY ROLE</span>
         </div>
-        <div className="wrap hero-layout">
+        <div className="hero-layout">
           <h1 id="hero-title" className="display hero-title">
-            <span className="hero-title-line"><span>The next</span></span>{" "}
-            <span className="hero-title-line"><em className="accent">game.</em></span>
+            <span className="hero-title-line"><span>Keep football</span></span>{" "}
+            <span className="hero-title-line"><em>dreams</em> <span>alive.</span></span>
           </h1>
-          <div className="hero-offer">
-            <p className="hero-lede">Share match footage, find players and back football campaigns.</p>
-            <div className="hero-ctas">
-              <a href={urls.signup} className="btn btn-accent">Join PLYAZ</a>
-              <a href="#roles" className="btn btn-outline">
-                Find your role <span aria-hidden="true">↓</span>
-              </a>
-            </div>
+        </div>
+        <img className="hero-athlete" src="/media/hero-footballer.webp"
+          srcSet="/media/hero-footballer-820.webp 820w, /media/hero-footballer.webp 1200w"
+          sizes="(max-width: 699px) 100vw, 55vw" width={1200} height={1644}
+          alt="Footballer striking a ball" fetchPriority="high" />
+        <div className="hero-offer">
+          <p className="hero-lede">PLYAZ connects players, scouts, clubs and fans through footage, discovery and support.</p>
+          <div className="hero-ctas">
+            <a href={urls.signup} className="btn btn-accent">Join PLYAZ</a>
+            <a href="#roles" className="btn btn-outline">
+              Find your role <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
+        <span className="hero-scroll-cue" aria-hidden="true">Scroll to explore <span>↓</span></span>
       </div>
       <HeroOpening />
     </section>

@@ -33,7 +33,7 @@ export function GuideScenes() {
       <p className="guide-scene-caption" aria-live="polite">{descriptions[index]}</p></> :
       <><div ref={track} className="guide-track" aria-label="Product examples" tabIndex={0}
         onScroll={() => { const node = track.current; if (node) setSwipeIndex(Array.from(node.children).reduce((best, child, i) => Math.abs((child as HTMLElement).offsetLeft - node.scrollLeft) < Math.abs((node.children[best] as HTMLElement).offsetLeft - node.scrollLeft) ? i : best, 0)); }}>
-        {samples.map((sample, i) => <div key={sample.label}><ProductSample index={i} full/><p>{descriptions[i]}</p></div>)}
+        {samples.map((sample, i) => <div key={sample.label} data-active={i === swipeIndex ? "" : undefined}><ProductSample index={i} full/><p>{descriptions[i]}</p></div>)}
       </div>
       <div className="example-select guide-mobile-select" aria-label="Product views">{views.map((view, i) => <button key={view} type="button" aria-pressed={i === swipeIndex} onClick={() => selectSwipe(i)}>{view}</button>)}</div>
       <div className="guide-track-controls">{[-1, 1].map(d => <button key={d} type="button"

@@ -6,13 +6,13 @@ The brand reference is [PLYAZ Design System](</Users/bhujoy/Projects/active/PLYA
 
 Use locally served General Sans for marketing headlines, body, navigation and controls. Set the homepage hero in uppercase. Use −0.03em tracking for display titles through `--tracking-display`. The supplied Typography PDF specifies 700 for Bold, 500 for interface copy and 400 for body. Set body copy at 16 px with 1.5 line height. Use the official PNG lockups from the asset pack, dark on white and light on obsidian. The square brand mark is used for the favicon.
 
-Set emotional accents in locally served Playfair Display **700 italic**. Clip the marketing gradient to the letterforms. Use the same gradient for primary actions, with dark text for contrast. Use white for navigation, panels and closing frames, with neutral hairline divisions. Current locations use an ink underline. On dark controls, use white and obsidian to show selection. The shared token is `--gradient-mkt`, a 135° gradient from amber (#FFA132 at 0%) to orange (#FF4D00 at 100%). Large marketing surfaces use obsidian (#000000) and white (#FFFFFF), with charcoal (#262626) where contrast calls for an intermediate layer. Maintain room around typography, square photographic frames and pill-shaped actions.
+Set emotional accents in locally served Playfair Display **700 italic**. Clip the marketing gradient to the letterforms. Use the same gradient for primary actions, with dark text for contrast. Use white for navigation, panels and closing frames, with neutral hairline divisions. Current locations use an ink underline. On dark controls, use white and obsidian to show selection. The shared token is `--gradient-mkt`, a 135° gradient from amber (#FFA132 at 0%) to orange (#FF4D00 at 100%). Large marketing surfaces use obsidian (#000000) and white (#FFFFFF), with charcoal (#262626) where contrast calls for an intermediate layer. The home hero uses an obsidian and charcoal frame with a restrained warm edge light around the original footballer cutout. Maintain room around typography and pill-shaped actions.
 
 The product design section of the reference defines Inter, Montserrat, JetBrains Mono and a purple-to-orange gradient for application screens. Marketing components use the marketing palette and type above.
 
 ## Composition and motion
 
-- **Hero.** “The next game.” opens with the official mark and a white pitch line. A ground-level boot-and-ball shot pulls into a wider view of the players. The original opening and wide plates are composed into a short silent match cut. Native scroll seeks through the cut. Studio strips reveal the last field frame before the roles. Wide and portrait crops have separate stills and media. The still loads first, and the film loads on scroll.
+- **Hero.** The first home visit briefly shows the official white wordmark on obsidian. The settled hero returns to “Keep football dreams alive” and the original PLYAZ footballer cutout. Oversized type sits behind the player in one obsidian frame, with a short platform description and two actions at the foot. The player shifts slightly on scroll and the page flows directly to the six-role story. The headline and actions are in the initial HTML and remain available without motion.
 - **Role choice.** The Word Drum advances through Athlete, Scout, Fan, Club, Agent and Ambassador with native scroll in both directions. Six visible links jump to their exact chapter and preserve role hashes. On phones, the image and active title sit above one short caption and one action. A single role picker opens the six choices. Reduced motion, very short screens and no-JavaScript visitors use the native photo rail.
 - **Landing story.** The hero leads directly into the six-role drum. The follow-up frames show the scout’s invitation and the funded travel milestone. The full product viewer lives in the Guide. Use approved product captures when available and label designed examples.
 - **Masthead and transitions.** Use the centered official lockup, plainly grouped links and an outlined signup pill. Mobile opens a full-height white menu. An obsidian wipe carries the official white wordmark between Home, Guide and Clubs. Deep links, Back and reduced motion use standard navigation.
@@ -25,7 +25,7 @@ Before changing or removing an established motion section, review the proposed c
 
 | Surface | Desktop and tablet | Phone | Reduced motion and short landscape |
 | --- | --- | --- | --- |
-| Home hero | Ground-level match cut with native scroll and a four-strip exit | Portrait cut and both actions in the first viewport | Static opening photograph and working links |
+| Home hero | Oversized headline behind the footballer cutout, with a shallow scroll depth shift | Headline, player and both actions in one portrait frame | Static composition and working links |
 | Role story | Six native scroll chapters with an always-visible choice row | The same six chapters, with one active title, one caption and a collapsible role picker | Native photo rail with the same roles, examples and guide links |
 | Match follow-up | Two follow-up cards share a row. | The follow-up cards stack. | Both examples sit in the natural reading order. |
 | Guide | Section headings move 14 px once when they enter view. The product gallery follows the written features. | The section index stays within reach. Product examples use the native rail. | All sections and pricing remain readable from first paint |
@@ -48,9 +48,9 @@ The main Plans & Fees link goes to /plans-and-fees. Prices and terms render as s
 
 ## The Next Game
 
-The opening, match cut and role reveal form one sequence. Daddy Yankee’s site uses a mark-led entry, a change in scale as moving artwork moves into a bounded frame, and discrete transitions between chapters. PLYAZ carries that rhythm into the mark, the field and the roles. [Reference](https://daddyyankee.com/) · [Chapter motion](https://www.awwwards.com/sites/daddy-yankee)
+The wordmark entrance, player-led hero and role story form one sequence. Daddy Yankee’s site uses a mark-led entry, a change in scale as moving artwork moves into a bounded frame, and discrete transitions between chapters. PLYAZ carries that rhythm into the mark, the footballer and the roles. [Reference](https://daddyyankee.com/) · [Chapter motion](https://www.awwwards.com/sites/daddy-yankee)
 
-- Home moves from the close shot to the field, then releases into the six-role sequence. The two follow-up examples enter as a pair. The cost preview uses a shorter stagger and the floodlit pitch resolves the close.
+- Home opens on the original footballer against oversized type and then flows into the six-role sequence. The two follow-up examples enter as a pair. The cost preview uses a shorter stagger and the floodlit pitch resolves the close.
 - The Guide uses line and copy reveals around its chapter titles and viewer. Clubs uses its photo strips where the selected job changes. Plans & Fees animates the opening and section headings, leaving prices, figures and comparisons at rest.
 - A first-visit mark is independent of route wipes. Repeat and restored visits open directly. Use `/?intro=1` to review the first-visit animation again.
 
@@ -63,4 +63,4 @@ The opening, match cut and role reveal form one sequence. Daddy Yankee’s site 
 
 ## Artwork
 
-The two original stills were generated together in ImageGen as a sports contact sheet with a wet pitch, close-up boot and ball, and wider field view under the same floodlights. Both motion files are local compositions of those plates with eased camera moves and a matched dissolve. The short keyframe interval allows browsers to seek through the footage with native scroll.
+The home hero reuses the footballer cutout from the previous PLYAZ site, served as responsive WebP files. The earlier wet-pitch stills and local motion files remain in the asset folder but are not loaded by the hero.

@@ -218,6 +218,15 @@ export function WordDrum({
     const layers: Layer[] = layerEls.current.filter(Boolean).map((img) => ({ img: img!, role: "free", item: -1, anim: null, t: 0 }));
     let seq = 0;
     let crossed = 0;
+    // The effect can mount again while the DOM images stay in place (Strict Mode,
+    // route restoration, or a media-query change). Restore the base frame after
+    // the previous effect's cleanup hid every layer.
+    layers.forEach(({ img }, i) => {
+      img.style.visibility = i === 0 ? "visible" : "hidden";
+      img.style.zIndex = i === 0 ? "1" : "";
+      img.style.boxShadow = "";
+      img.style.transform = "";
+    });
     if (layers[0]) Object.assign(layers[0], { role: "base", item: 0, t: 0 });
     // Fetch the rest once the drum is near, not with the page.
     let fetched = false;

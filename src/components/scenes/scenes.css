@@ -113,6 +113,7 @@
  .guide-track{position:relative;gap:12px;padding-inline-end:12%;scroll-snap-type:x mandatory}
  .guide-track>div{flex:0 0 90%;min-width:0}
  .guide-track>div:last-child{margin-inline-end:0}
+ .guide-track>div:not([data-active])>p{visibility:hidden}
 }
 
 .saturday-story .story-intro{background:var(--paper);color:var(--ink);padding-inline:calc((100% - var(--wrap)) / 2)}

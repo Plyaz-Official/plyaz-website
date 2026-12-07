@@ -26,13 +26,13 @@ export default function Partners() {
         </div>
       </div>
       <div className="club-opening-frame" data-route-reveal="frame">
-        <img src="/media/step-in-play.webp" srcSet="/media/step-in-play-520.webp 520w, /media/step-in-play.webp 1200w"
-          sizes="(max-width: 900px) 84vw, 44vw" width={1200} height={800}
-          alt="Two football teams playing on a local pitch" fetchPriority="high" />
+        <img src="/media/after-release.webp" sizes="(max-width: 900px) 84vw, 44vw" width={1200} height={1467}
+          alt="A person carrying footballs across a quiet pitch" fetchPriority="high" />
       </div>
     </section>
     <section className="wrap club-showcase" aria-labelledby="club-options">
       <h2 id="club-options" data-route-reveal="">A week at the club.</h2>
+      <p className="club-showcase-intro">An example journey: post a vacancy, contact a player and fund the next away game.</p>
       <ClubScenes />
     </section>
     <section className="wrap club-plans" id="club-plans">
@@ -50,7 +50,7 @@ export default function Partners() {
       <a className="button hot club-start" href={urls.signup}>Start with Club Starter</a>
     </section>
     <section className="wrap partnership" id="partnerships">
-      <div className="partner-still" data-route-reveal="frame"><img src="/media/after-release.webp" alt="A player carrying their kit across a pitch" loading="lazy" /></div>
+      <div className="partner-still" data-route-reveal="frame"><img src="/media/step-in-play.webp" alt="Two football teams playing on a local pitch" loading="lazy" /></div>
       <div>
         <h2 data-route-reveal="">Work with <em>PLYAZ.</em></h2>
         <p>For academies, education providers and community organisations supporting players after release. Tell us who you work with and how you’d like to get involved.</p>

@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef } from "react";
 
-const seenKey = "plyaz-next-game-opening";
+const seenKey = "plyaz-wordmark-opening-v1";
 
 export function HeroOpening() {
   const ref = useRef<HTMLDivElement>(null);
@@ -13,7 +13,7 @@ export function HeroOpening() {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const replay = new URLSearchParams(location.search).get("intro") === "1";
     if (!overlay || !stage || reduced.matches || location.hash || scrollY > 4 ||
-        document.visibilityState !== "visible" || navigator.userActivation?.hasBeenActive) return;
+        document.visibilityState !== "visible") return;
     if (!replay && (performance.now() > 850 ||
         (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type === "back_forward")) return;
     try {
@@ -40,13 +40,13 @@ export function HeroOpening() {
 
     overlay.hidden = false;
     stage.classList.add("hero-opening-active");
-    timeout = window.setTimeout(dismiss, 780);
+    timeout = window.setTimeout(dismiss, 700);
     return dismiss;
   }, []);
 
   return (
     <div className="hero-opening" aria-hidden="true" hidden ref={ref}>
-      <img src="/brand/plyaz-icon-mark-light.png" width={121} height={121} alt="" />
+      <img src="/brand/plyaz-lockup-light.png" width={810} height={180} alt="" />
     </div>
   );
 }
