@@ -5,6 +5,7 @@ import { HomeMotion } from "@/components/home/HomeMotion";
 import { MatchClock } from "@/components/home/MatchClock";
 import { SaturdayStory } from "@/components/scenes/SaturdayStory";
 import { Costs } from "@/components/launch/Costs";
+import MatchdayBridge from "@/components/home/MatchdayBridge";
 import "@/components/home/home.css";
 export const metadata = { alternates: { canonical: "/" } };
 
@@ -23,6 +24,7 @@ export default function Home() {
       <SaturdayStory />
       <ProductWalkthrough />
       <Costs />
+      <MatchdayBridge />
       <Floodlight />
       <HomeMotion />
     </>

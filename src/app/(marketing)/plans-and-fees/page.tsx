@@ -58,24 +58,6 @@ export default function PricingPage() {
               </div>
             </div>
           </div>
-
-          <div className={s.plyNote} data-route-reveal="">
-            <div className={s.plyNoteMain}>
-              <span className={s.plyBadge}>PLY</span>
-              <p>
-                <strong>1 PLY = €{rates.plyEUR.toFixed(2)}</strong> — the in-app unit fans use for messages, reactions and tips. All subscriptions and campaign milestones below are priced in euros.
-              </p>
-            </div>
-            <div className={s.plyTopUpPreview}>
-              <div className={s.plyTopUpRow}>
-                <span>TOP-UP PREVIEW</span>
-                <b>€10 → {topUpPreviewPLY(10)} PLY after {rates.topUp}% fee</b>
-              </div>
-              <div className={s.orangeBar} aria-hidden="true">
-                <span style={{ width: "97%" }} />
-              </div>
-            </div>
-          </div>
         </div>
       </header>
 
@@ -188,6 +170,23 @@ export default function PricingPage() {
               <h2 id="fees-title" data-route-reveal="">
                 Transaction <ScriptAccent>fees.</ScriptAccent>
               </h2>
+            </div>
+          </div>
+          <div className={s.plyNote} data-route-reveal="">
+            <div className={s.plyNoteMain}>
+              <span className={s.plyBadge}>PLY</span>
+              <p>
+                <strong>1 PLY = €{rates.plyEUR.toFixed(2)}</strong> — the in-app unit fans use for messages, reactions and tips. All subscriptions and campaign milestones above are priced in euros.
+              </p>
+            </div>
+            <div className={s.plyTopUpPreview}>
+              <div className={s.plyTopUpRow}>
+                <span>TOP-UP PREVIEW</span>
+                <b>€10 → {topUpPreviewPLY(10)} PLY after {rates.topUp}% fee</b>
+              </div>
+              <div className={s.orangeBar} aria-hidden="true">
+                <span style={{ width: "97%" }} />
+              </div>
             </div>
           </div>
           {fees.map(group => (

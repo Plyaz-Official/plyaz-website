@@ -2,7 +2,7 @@
 .eyebrow{display:block;font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:var(--type-xs);font-weight:600;letter-spacing:.08em;line-height:1.3;text-transform:uppercase}
 .textLink{text-decoration:underline;text-underline-offset:.24em;font-weight:550}
 .textLink:hover{text-decoration-color:var(--color-flame-2)}
-.hero{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(4.5rem,9vw,8rem) clamp(2.8rem,5vw,4.5rem)}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(5.5rem,10vw,9rem) clamp(3.5rem,6vw,5.5rem)}
 .hero::before{content:"";position:absolute;z-index:-2;inset:0 0 0 32%;background:linear-gradient(90deg,var(--paper) 0%,rgba(255,255,255,.85) 50%,rgba(255,255,255,.72) 100%),url('/media/closing-floodlights.webp') center 45%/cover no-repeat;opacity:.24;filter:contrast(1.08) saturate(.88);pointer-events:none}
 .hero::after{content:"";position:absolute;z-index:-1;inset:0;background-image:radial-gradient(rgba(0,0,0,.18) .65px,transparent .65px);background-size:4px 4px;opacity:.14;pointer-events:none}
 .heroGrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(18rem,.85fr);align-items:end;gap:clamp(2rem,6vw,7rem)}
@@ -12,7 +12,7 @@
 .heroAside p{max-width:38ch;margin:0 0 1.5rem;font-size:clamp(1.08rem,1.65vw,1.38rem);line-height:1.43;color:var(--color-charcoal)}
 .heroAside .textLink{min-height:44px;display:inline-flex;align-items:center}
 
-.plyNote{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(16rem,.85fr);align-items:center;gap:1.25rem 2.5rem;margin:clamp(2.2rem,4vw,3.8rem) 0 0;padding-top:1.25rem;border-top:1px solid var(--rule)}
+.plyNote{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(16rem,.85fr);align-items:center;gap:1.5rem 2.5rem;margin:2rem 0 1rem;padding:1.5rem 0;border-bottom:1px solid var(--rule)}
 .plyNoteMain{display:flex;align-items:flex-start;gap:.8rem}
 .plyNoteMain p{margin:0;font-size:.95rem;line-height:1.46;color:var(--color-charcoal)}
 .plyBadge{flex:none;display:inline-grid;place-items:center;padding:.24rem .52rem;margin-top:.1rem;background:var(--gradient-mkt);color:var(--color-obsidian);font-family:var(--font-mono);font-size:.7rem;font-weight:700;letter-spacing:.08em}
@@ -41,7 +41,7 @@
 .sectionHead{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1.5rem;border-bottom:1px solid var(--rule);padding-bottom:1.5rem}
 .sectionHead .eyebrow{margin-bottom:1rem}
 .sectionHead h2{font-size:clamp(2.8rem,5.8vw,5.6rem);font-weight:700;letter-spacing:-.05em;line-height:1;margin:0}
-.planGroup,.feeGroup{display:grid;grid-template-columns:minmax(13rem,.82fr) minmax(0,1.46fr);gap:clamp(2rem,4vw,4rem);padding-block:clamp(3rem,5vw,4.5rem);border-bottom:1px solid var(--rule);scroll-margin-top:calc(var(--masthead-h) + 5.2rem)}
+.planGroup,.feeGroup{display:grid;grid-template-columns:minmax(13rem,.82fr) minmax(0,1.46fr);gap:clamp(2.5rem,5vw,5rem);padding-block:clamp(4rem,7vw,6rem);border-bottom:1px solid var(--rule);scroll-margin-top:calc(var(--masthead-h) + 5.2rem)}
 .groupIntro .eyebrow{color:var(--color-graphite);margin-bottom:clamp(.8rem,1.8vw,1.5rem)}
 .groupIntro h3,.feeGroup h3{font-size:clamp(2rem,3.6vw,3.5rem);line-height:1.04;font-weight:700;letter-spacing:-.045em;margin:0}
 .groupIntro>p,.feeGroup p{margin:.9rem 0 0;color:var(--color-graphite);line-height:1.55;max-width:34ch}

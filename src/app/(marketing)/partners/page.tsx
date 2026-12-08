@@ -1,6 +1,7 @@
 import { ClubScenes } from "@/components/scenes/ClubScenes";
 import { ClosingFrame } from "@/components/FinalFrame";
 import { PartnershipForm } from "@/components/launch/PartnershipForm";
+import { PartnerArcShowcase } from "@/components/scenes/PartnerArcShowcase";
 import { formatPrice, plans, rates, signupUrl } from "@/data/launch";
 import { ScriptAccent } from "@/components/ScriptAccent";
 
@@ -79,7 +80,7 @@ export default function Partners() {
               {[false, true].map(copy => (
                 <div className="partner-proof-set" key={String(copy)} aria-hidden={copy || undefined}>
                   {partners.map(([file, name]) => (
-                    <img key={file} src={`/media/${file}.webp`} alt={copy ? "" : name} loading="lazy" />
+                    <img key={file} src={`/media/${file}.webp`} alt={copy ? "" : name} width={160} height={54} loading="lazy" decoding="async" />
                   ))}
                 </div>
               ))}
@@ -139,6 +140,8 @@ export default function Partners() {
         </div>
       </section>
 
+      <PartnerArcShowcase />
+
       <section className="wrap club-plans" id="club-plans">
         <h2 data-route-reveal="">
           Club <ScriptAccent>plans.</ScriptAccent>
@@ -195,7 +198,7 @@ export default function Partners() {
 
       <section className="wrap partnership" id="partnerships">
         <div className="partner-still" data-route-reveal="frame">
-          <img src="/media/step-in-play.webp" alt="Two football teams playing on a local pitch" loading="lazy" />
+          <img src="/media/step-in-play.webp" alt="Two football teams playing on a local pitch" width={1200} height={900} loading="lazy" decoding="async" />
         </div>
         <div>
           <span className="eyebrow">ACADEMIES / EDUCATION / PLAYER CARE</span>

@@ -767,6 +767,44 @@ a:hover .arrow.diag > span:first-child {
   border-color: transparent;
   color: var(--color-obsidian);
 }
+
+/* Bridge section between Costs and Floodlight */
+.matchday-bridge {
+  background: var(--paper);
+  color: var(--ink);
+  padding-top: clamp(3rem, 6vw, 5.5rem);
+}
+.bridge-scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+.bridge-scoreboard > div {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.25rem;
+  display: grid;
+  gap: 0.65rem;
+}
+.bridge-scoreboard .eyebrow {
+  color: var(--color-flame-2);
+}
+.bridge-scoreboard strong {
+  font-size: clamp(2.8rem, 5.2vw, 4.8rem);
+}
+.bridge-scoreboard p {
+  margin: 0;
+  color: var(--color-graphite);
+  font-size: 0.94rem;
+  line-height: 1.45;
+  max-width: 28ch;
+}
+@media (max-width: 720px) {
+  .bridge-scoreboard {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
 .match-handoff-link{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;text-decoration:underline;text-underline-offset:.23em;font-weight:550}
 .match-handoff-link span{display:inline-block;transition:transform 400ms cubic-bezier(.2,.8,.2,1)}
 .match-handoff-link:hover span,.match-handoff-link:focus-visible span{transform:translate(3px,-3px)}
