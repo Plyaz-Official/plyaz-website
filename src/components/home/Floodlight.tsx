@@ -1,4 +1,5 @@
-import { urls } from "@/data/launch";
+import { signupUrl, urls } from "@/data/launch";
+import { ScriptAccent } from "@/components/ScriptAccent";
 
 export default function Floodlight() {
   return (
@@ -9,41 +10,34 @@ export default function Floodlight() {
       aria-labelledby="flood-title"
     >
       <div data-flood-spacer>
-      <div className="flood-stage" data-flood-stage>
-        <div className="wrap flood-type flood-type-outline" aria-hidden="true">
-          <p className="flood-h outline-type">
-            See who’s playing <span className="flood-em">next.</span>
-          </p>
-        </div>
+        <div className="flood-stage" data-flood-stage>
+          <div className="flood-frame" data-flood-frame>
+            <img
+              src="/media/closing-floodlights.webp"
+              alt="A lone official stands at the corner flag of a floodlit pitch at night"
+              className="flood-img"
+              data-flood-img
+            />
+            <div className="flood-shade" aria-hidden="true"></div>
+            <div className="wrap flood-type">
+              <h2 id="flood-title" className="flood-h">
+                See who’s playing <ScriptAccent className="flood-em">next.</ScriptAccent>
+              </h2>
+            </div>
+          </div>
 
-        <div className="flood-frame" data-flood-frame>
-          <img
-            src="/media/closing-floodlights.webp"
-            alt="A lone official stands at the corner flag of a floodlit pitch at night"
-            className="flood-img"
-            data-flood-img
-          />
-          <div className="flood-shade" aria-hidden="true"></div>
-          <div className="wrap flood-type">
-            <h2 id="flood-title" className="flood-h">
-              See who’s playing <em className="accent flood-em">next.</em>
-            </h2>
+          <div className="wrap flood-after" data-flood-after>
+            <p className="flood-copy">
+              Follow a player through their season or help a club reach its next campaign milestone.
+            </p>
+            <div className="flood-ctas">
+              <a href={urls.campaigns} className="btn btn-accent" data-magnetic>
+                <span className="plus" aria-hidden="true">+</span>Browse campaigns<span className="plus" aria-hidden="true">+</span>
+              </a>
+              <a href={signupUrl()} className="btn btn-outline">Join PLYAZ</a>
+            </div>
           </div>
         </div>
-
-        <div className="wrap flood-after" data-flood-after>
-          <p className="flood-copy">
-            Follow a player through their season or help a club reach its next
-            campaign milestone.
-          </p>
-          <div className="flood-ctas">
-            <a href={urls.campaigns} className="btn btn-accent" data-magnetic>
-              <span className="plus" aria-hidden="true">+</span>Browse campaigns<span className="plus" aria-hidden="true">+</span>
-            </a>
-            <a href={urls.signup} className="btn btn-outline">Join PLYAZ</a>
-          </div>
-        </div>
-      </div>
       </div>
     </section>
   );

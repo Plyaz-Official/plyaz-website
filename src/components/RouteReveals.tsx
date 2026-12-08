@@ -3,6 +3,8 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
+const EASE = "cubic-bezier(.19, 1, .22, 1)";
+
 export function RouteReveals() {
   const path = usePathname();
 
@@ -19,35 +21,56 @@ export function RouteReveals() {
 
     function setup() {
       stop();
-      if (preference.matches || !window.IntersectionObserver || !Element.prototype.animate) return;
+      if (preference.matches || !window.IntersectionObserver || !Element.prototype.animate) {
+        document.querySelectorAll("main .script-accent").forEach(el => el.setAttribute("data-inked", ""));
+        return;
+      }
       const phone = matchMedia("(max-width: 699px)").matches;
-      observer = new IntersectionObserver(entries => {
-        entries.forEach(({target, isIntersecting}) => {
-          if (!isIntersecting) return;
-          observer?.unobserve(target);
-          const kind = target.getAttribute("data-route-reveal");
-          const nodes = kind === "group" ? Array.from(target.children) : [target];
-          nodes.forEach((node, index) => {
-            const frame = kind === "frame";
-            const heading = /^H[1-3]$/.test(node.tagName);
-            const distance = phone ? 9 : frame ? 22 : 16;
-            const keyframes = heading
-              ? [{ opacity: .7, clipPath: "inset(0 0 100% 0)", transform: `translateY(${distance}px)` }, { opacity: 1, clipPath: "inset(0)", transform: "translateY(0)" }]
-              : frame
-                ? [{ opacity: .78, clipPath: "inset(0 0 12% 0)", transform: `translateY(${distance}px)` }, { opacity: 1, clipPath: "inset(0)", transform: "translateY(0)" }]
-                : [{ opacity: .75, transform: `translateY(${distance}px)` }, { opacity: 1, transform: "translateY(0)" }];
-            const animation = node.animate(keyframes, {
-              duration: phone ? 420 : frame ? 720 : heading ? 640 : 480,
-              delay: Math.min(index, 4) * (phone ? 30 : 55),
-              easing: "cubic-bezier(.19,1,.22,1)",
+      observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(({ target, isIntersecting }) => {
+            if (!isIntersecting) return;
+            observer?.unobserve(target);
+
+            if (target.classList.contains("script-accent")) {
+              target.setAttribute("data-inked", "");
+              return;
+            }
+
+            const kind = target.getAttribute("data-route-reveal");
+            const nodes = kind === "group" ? Array.from(target.children) : [target];
+            nodes.forEach((node, index) => {
+              const frame = kind === "frame";
+              const heading = /^H[1-3]$/.test(node.tagName);
+              const distance = phone ? 7 : heading ? 13 : frame ? 14 : 10;
+              const keyframes = frame
+                ? [
+                    { opacity: 0.86, clipPath: "inset(0 0 6% 0)", transform: `translateY(${distance}px)` },
+                    { opacity: 1, clipPath: "inset(0)", transform: "translateY(0)" },
+                  ]
+                : [
+                    { opacity: 0.78, transform: `translateY(${distance}px)` },
+                    { opacity: 1, transform: "translateY(0)" },
+                  ];
+              const animation = node.animate(keyframes, {
+                duration: phone ? 380 : frame ? 580 : heading ? 500 : 440,
+                delay: Math.min(index, 4) * (phone ? 35 : 48),
+                easing: EASE,
+              });
+              running.add(animation);
+              const finish = () => running.delete(animation);
+              animation.finished.then(finish, finish);
+
+              node.querySelectorAll(".script-accent").forEach(accent => accent.setAttribute("data-inked", ""));
             });
-            running.add(animation);
-            const finish = () => running.delete(animation);
-            animation.finished.then(finish, finish);
           });
-        });
-      }, {threshold: .1, rootMargin: "0px 0px -7% 0px"});
-      document.querySelectorAll("main [data-route-reveal]").forEach(element => observer?.observe(element));
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -5% 0px" },
+      );
+
+      document
+        .querySelectorAll("main [data-route-reveal], main .script-accent")
+        .forEach(element => observer?.observe(element));
     }
 
     setup();

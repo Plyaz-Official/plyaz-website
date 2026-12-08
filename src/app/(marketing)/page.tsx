@@ -2,6 +2,7 @@ import Hero from "@/components/home/Hero";
 import ProductWalkthrough from "@/components/home/ProductWalkthrough";
 import Floodlight from "@/components/home/Floodlight";
 import { HomeMotion } from "@/components/home/HomeMotion";
+import { MatchClock } from "@/components/home/MatchClock";
 import { SaturdayStory } from "@/components/scenes/SaturdayStory";
 import { Costs } from "@/components/launch/Costs";
 import "@/components/home/home.css";
@@ -17,6 +18,7 @@ export default function Home() {
         <i />
         <i />
       </div>
+      <MatchClock />
       <Hero />
       <SaturdayStory />
       <ProductWalkthrough />

@@ -1,0 +1,317 @@
+.guide-hero-story {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: 1.1rem 1.2rem 0.95rem;
+  background: var(--color-obsidian);
+  color: var(--color-white);
+  overflow: hidden;
+  min-height: 20.5rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+}
+
+.guide-hero-story-top,
+.guide-hero-story-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.7rem;
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.guide-hero-story-top {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.guide-pass-line {
+  position: absolute;
+  inset: 2.3rem 1rem auto;
+  width: calc(100% - 2rem);
+  height: 5.2rem;
+  fill: none;
+  stroke: var(--color-flame-1);
+  stroke-width: 1.35;
+  stroke-dasharray: 3 6;
+  opacity: 0.58;
+  pointer-events: none;
+}
+
+.guide-pass-line path {
+  stroke-dashoffset: 160;
+}
+
+.guide-hero-story[data-playing="true"] .guide-pass-line path {
+  animation: guide-pass 9s linear infinite;
+}
+
+@keyframes guide-pass {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.guide-pass-line circle {
+  fill: rgba(255, 161, 50, 0.4);
+  stroke: none;
+  transition: fill 480ms cubic-bezier(.2, .8, .2, 1), r 480ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.guide-pass-line circle[data-active="true"] {
+  fill: var(--color-flame-2);
+}
+
+.guide-hero-stack {
+  position: relative;
+  height: 15rem;
+  margin: 0.95rem 0 0.65rem;
+  perspective: 850px;
+}
+
+.guide-hero-card {
+  position: absolute;
+  inset: 0 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.05rem 1.2rem;
+  background: var(--color-white);
+  color: var(--color-obsidian);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 16px 26px rgba(0, 0, 0, 0.28);
+  transition:
+    transform 620ms cubic-bezier(.2, .8, .2, 1),
+    opacity 620ms cubic-bezier(.2, .8, .2, 1);
+  transform-origin: bottom center;
+}
+
+.guide-hero-card[data-offset="0"] {
+  z-index: 3;
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.guide-hero-card[data-offset="1"] {
+  z-index: 2;
+  transform: translate3d(9%, 0.4rem, -55px) rotate(1.8deg);
+  opacity: 0.64;
+}
+
+.guide-hero-card[data-offset="2"] {
+  z-index: 1;
+  transform: translate3d(16%, 0.8rem, -110px) rotate(3.6deg);
+  opacity: 0.3;
+}
+
+.guide-hero-card-head,
+.guide-hero-card-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.67rem;
+  line-height: 1.2;
+}
+
+.guide-hero-card-head {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-graphite);
+}
+
+.guide-hero-card strong {
+  font-size: clamp(1.22rem, 1.8vw, 1.62rem);
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+.guide-hero-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.42;
+  max-width: 36ch;
+  color: var(--color-charcoal);
+}
+
+.guide-hero-clip {
+  position: relative;
+  height: 4.85rem;
+  margin-top: 0.1rem;
+  overflow: hidden;
+  background: var(--color-obsidian);
+}
+
+.guide-hero-clip video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.guide-clip-telemetry {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.4rem;
+  padding: 0.16rem 0.42rem;
+  background: rgba(0, 0, 0, 0.72);
+  border-left: 2px solid var(--color-flame-2);
+  color: var(--color-white);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.guide-hero-card-foot {
+  margin-top: auto;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.55rem;
+}
+
+.guide-hero-card-foot b {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-hero-timecode {
+  font-family: var(--font-mono);
+  color: var(--color-flame-2);
+}
+
+.guide-typed {
+  min-height: 3.3em;
+}
+
+.guide-typed i {
+  display: inline-block;
+  width: 1.5px;
+  height: 1em;
+  margin-left: 2px;
+  background: var(--color-flame-2);
+  vertical-align: -0.15em;
+}
+
+.guide-hero-attachment {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding: 0.48rem 0;
+  border-top: 1px solid var(--rule);
+  font-size: 0.76rem;
+  font-weight: 650;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 440ms cubic-bezier(.2, .8, .2, 1),
+    transform 440ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.guide-hero-attachment span {
+  padding: 0.12rem 0.36rem;
+  background: var(--gradient-mkt);
+  color: var(--color-obsidian);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.guide-hero-attachment[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.guide-hero-meter {
+  height: 4px;
+  margin-top: auto;
+  background: var(--color-neutral-line);
+  overflow: hidden;
+}
+
+.guide-hero-meter span {
+  display: block;
+  height: 100%;
+  background: var(--gradient-mkt);
+  transition: width 125ms linear;
+}
+
+.guide-hero-funded {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 650;
+  transition: color 400ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.guide-hero-funded[data-pop="true"] {
+  color: var(--color-flame-2);
+}
+
+.guide-hero-story-bottom {
+  justify-content: flex-start;
+  gap: 0.9rem;
+}
+
+.guide-hero-story-bottom button {
+  padding: 0.2rem 0;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  transition: color 400ms cubic-bezier(.2, .8, .2, 1), border-color 400ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.guide-hero-story-bottom button[data-active="true"] {
+  color: var(--color-flame-1);
+  border-bottom-color: var(--color-flame-2);
+}
+
+@media (max-width: 900px) {
+  .guide-hero-story {
+    max-width: 32rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .guide-hero-story {
+    min-height: 19rem;
+  }
+  .guide-hero-stack {
+    height: 14rem;
+  }
+  .guide-hero-card {
+    padding: 0.9rem 1rem;
+  }
+  .guide-hero-card strong {
+    font-size: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-hero-stack {
+    display: grid;
+    gap: 0.65rem;
+    height: auto;
+  }
+  .guide-hero-card {
+    position: static;
+    min-height: 10.5rem;
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none;
+  }
+  .guide-hero-attachment {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .guide-pass-line,
+  .guide-typed i {
+    display: none;
+  }
+}

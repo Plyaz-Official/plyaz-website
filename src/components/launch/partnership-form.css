@@ -1,0 +1,119 @@
+.partner-form {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+}
+
+.partner-form-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 1.1rem;
+}
+
+.partner-form-row {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.partner-form-row label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-graphite);
+}
+
+.partner-form select,
+.partner-form input,
+.partner-form textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-pebble);
+  background: transparent;
+  color: var(--color-obsidian);
+  font: inherit;
+  font-size: 0.96rem;
+  line-height: 1.45;
+  border-radius: 0;
+  transition: border-color 280ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.partner-form textarea {
+  min-height: 4.6rem;
+  resize: vertical;
+}
+
+.partner-form select:focus-visible,
+.partner-form input:focus-visible,
+.partner-form textarea:focus-visible {
+  outline: none;
+  border-bottom-color: var(--color-flame-2);
+  box-shadow: 0 1px 0 0 var(--color-flame-2);
+}
+
+.partner-form-error {
+  margin: 0 !important;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--color-flame-2);
+  color: var(--color-obsidian);
+  font-size: 0.88rem !important;
+}
+
+.partner-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.35rem;
+}
+
+.partner-form-actions button[disabled] {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.partner-form-done {
+  margin-top: 1.5rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--color-obsidian);
+}
+
+.partner-form-tag {
+  display: inline-block;
+  padding: 0.2rem 0.52rem;
+  background: var(--gradient-mkt);
+  color: var(--color-obsidian);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.partner-form-done h3 {
+  margin: 0.85rem 0 0.45rem;
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  letter-spacing: -0.04em;
+}
+
+.partner-form-done p {
+  font-size: 0.96rem !important;
+  color: var(--color-charcoal);
+}
+
+.partner-form-done button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .partner-form-split {
+    grid-template-columns: 1fr;
+  }
+}

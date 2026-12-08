@@ -1,0 +1,27 @@
+.guide-roles{grid-column:1/-1;min-width:0}
+.guide-role-tabs{display:flex;gap:.35rem;overflow-x:auto;padding:.35rem 0 1rem;scrollbar-width:thin}
+.guide-role-tabs a{flex:1 0 auto;display:flex;align-items:center;gap:.65rem;min-height:3.3rem;padding:.7rem .95rem;border:1px solid var(--rule);background:var(--paper);text-decoration:none!important;font-size:clamp(.95rem,1.15vw,1.1rem);font-weight:650;white-space:nowrap;scroll-margin-top:calc(var(--masthead-h) + 4.2rem);transition:background 400ms cubic-bezier(.2,.8,.2,1),color 400ms cubic-bezier(.2,.8,.2,1),border-color 400ms cubic-bezier(.2,.8,.2,1)}
+.guide-role-tabs a span,.guide-role-label{font-family:var(--font-mono);font-size:.69rem;letter-spacing:.08em;font-weight:600}
+.guide-role-tabs a[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.guide-role-tabs a[aria-selected=true] span{color:var(--color-flame-1)}
+.guide-role-tabs a:focus-visible,.guide-role-panel:focus-visible{outline:2px solid var(--color-flame-2);outline-offset:2px}
+.guide-role-panel{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);min-width:0;border-block:1px solid var(--rule);animation:guide-role-in 520ms cubic-bezier(.2,.8,.2,1) both}
+.guide-role-photo{min-height:31rem;overflow:hidden;background:var(--color-charcoal)}
+.guide-role-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.guide-role-copy{padding:clamp(1.5rem,3.6vw,3.5rem);align-self:center}
+.guide-role-label{color:var(--color-flame-2);text-transform:uppercase}
+.guide-role-copy h3{margin:.85rem 0 .7rem;font-size:clamp(2rem,3.5vw,3.5rem);line-height:1.03;letter-spacing:-.05em}
+.guide-role-outcome{font-size:1.12rem;color:var(--color-charcoal);margin:0}
+.guide-role-distinction{margin:1rem 0 0;padding-top:.85rem;border-top:1px solid var(--rule);font-size:.9rem;line-height:1.48;color:var(--color-graphite)}
+.guide-role-distinction strong{color:var(--ink)}
+.guide-role-copy dl{margin:1.5rem 0 1.4rem}
+.guide-role-copy dl div{display:grid;grid-template-columns:minmax(8.5rem,.52fr) 1fr;gap:1rem;padding:.8rem 0;border-top:1px solid var(--rule);line-height:1.42}
+.guide-role-copy dt{font-size:.71rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.guide-role-copy dd{margin:0;color:var(--color-graphite)}
+.guide-role-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem 1.4rem}
+.guide-role-actions :global(.button){text-decoration:none!important}
+.guide-role-action{display:inline-flex;align-items:center;min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:.25em}
+@keyframes guide-role-in{from{opacity:.65;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.guide-role-panel{grid-template-columns:1fr}.guide-role-photo{min-height:0;aspect-ratio:16/9}.guide-role-copy{padding:1.5rem 0 2rem}}
+@media(max-width:580px){.guide-role-tabs a{min-height:3rem}.guide-role-copy dl div{grid-template-columns:1fr;gap:.3rem}.guide-role-photo{aspect-ratio:5/4}}
+@media(prefers-reduced-motion:reduce){.guide-role-panel{animation:none}.guide-role-tabs a{transition:none}}
