@@ -472,16 +472,21 @@ a:hover .arrow.diag > span:first-child {
   text-transform: uppercase;
   letter-spacing: -.09em;
 }
-.hero-athlete {
+.hero-athlete-frame {
   position: absolute;
   z-index: 3;
   right: 1.5%;
   bottom: -21%;
+  width: max-content;
+  height: 104%;
+  pointer-events: none;
+}
+.hero-athlete {
+  display: block;
   width: auto;
   max-width: none;
-  height: 104%;
+  height: 100%;
   object-fit: contain;
-  pointer-events: none;
   filter: drop-shadow(0 22px 26px rgba(0, 0, 0, .6)) drop-shadow(-10px 0 34px rgba(255, 161, 50, .12));
 }
 .hero-offer {
@@ -531,16 +536,21 @@ a:hover .arrow.diag > span:first-child {
 @keyframes wordmark-curtain { 0%, 42% { clip-path: inset(0) } 100% { clip-path: inset(0 0 100% 0) } }
 @keyframes wordmark-appear { 0% { transform: translateY(.4rem); opacity: 0 } 28%, 65% { transform: translateY(0); opacity: 1 } 100% { transform: translateY(-.7rem); opacity: 0 } }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-opening-complete .hero-title-line { animation: hero-line-in 700ms var(--ease-expo) both }
-  .hero-opening-complete .hero-title-line:nth-child(2) { animation-delay: 90ms }
-  .hero-opening-complete .hero-athlete { animation: hero-athlete-in 680ms var(--ease-expo) both }
-  .hero-opening-complete .hero-offer { animation: hero-copy-in 580ms var(--ease-expo) 160ms both }
-  @keyframes hero-line-in { from { opacity: .6; clip-path: inset(0 0 100% 0); translate: 0 18px } to { opacity: 1; clip-path: inset(0); translate: 0 0 } }
-  @keyframes hero-athlete-in { from { opacity: .72; clip-path: inset(0 0 13% 0) } to { opacity: 1; clip-path: inset(0) } }
-  @keyframes hero-copy-in { from { opacity: 0; translate: 0 14px } to { opacity: 1; translate: 0 0 } }
+  .hero-reveal .hero-title-line { animation: hero-line-in 780ms var(--ease-expo) both }
+  .hero-reveal .hero-title-line:nth-child(2) { animation-delay: 120ms }
+  .hero-reveal .hero-athlete-frame { animation: hero-player-in 960ms var(--ease-expo) 100ms both }
+  .hero-reveal .hero-atmosphere { animation: hero-light-in 1100ms var(--ease-expo) both }
+  .hero-reveal .hero-offer { animation: hero-copy-in 620ms var(--ease-expo) 340ms both }
+  .hero-reveal .hero-topline { animation: hero-copy-in 500ms var(--ease-expo) 160ms both }
+  .hero-scroll-cue span { animation: hero-scroll-cue 1800ms var(--ease-expo) infinite }
+  @keyframes hero-line-in { from { opacity: .45; clip-path: inset(0 0 100% 0); translate: 0 24px } to { opacity: 1; clip-path: inset(0); translate: 0 0 } }
+  @keyframes hero-player-in { from { opacity: .2; transform: translate3d(12%, 3%, 0) } to { opacity: 1; transform: translate3d(0, 0, 0) } }
+  @keyframes hero-light-in { from { opacity: .35 } to { opacity: 1 } }
+  @keyframes hero-copy-in { from { opacity: 0; translate: 0 18px } to { opacity: 1; translate: 0 0 } }
+  @keyframes hero-scroll-cue { 0%, 100% { translate: 0 0 } 50% { translate: 0 5px } }
 }
 @media (max-width: 699px) and (orientation: portrait) {
-  .btn { min-height: 48px; padding-inline: 1rem; font-size: .75rem }
+  .btn { min-height: 52px; padding-inline: 1.2rem; font-size: .875rem }
   .hero { padding: .45rem }
   .hero-stage { min-height: max(30rem, calc(100svh - var(--masthead-h) - .9rem)); border-radius: 1rem }
   .hero-stage::after { inset: 43% 0 0; background: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, .88) 27%, transparent 100%) }
@@ -548,19 +558,24 @@ a:hover .arrow.diag > span:first-child {
   .hero-topline span:last-child { display: none }
   .hero-layout { top: 17%; left: 1.2rem; right: 1.2rem }
   .hero-title { font-size: clamp(2.45rem, 11.7vw, 4.7rem); letter-spacing: -.06em; line-height: .93 }
-  .hero-athlete { height: 89%; right: -17%; bottom: -23% }
+  .hero-athlete-frame { height: 89%; right: -17%; bottom: -23% }
   .hero-offer { left: 1.2rem; right: 1.2rem; bottom: 2rem; max-width: 23rem }
   .hero-lede { max-width: 30ch; font-size: clamp(.88rem, 3.6vw, 1rem); line-height: 1.4 }
   .hero-ctas { margin-top: .8rem }
-  .hero-ctas .btn { min-height: 48px; padding-inline: 1rem; font-size: .75rem }
+  .hero-ctas .btn { min-height: 54px; padding-inline: 1.2rem; font-size: .875rem }
   .hero-scroll-cue { display: none }
   .hero-opening img { width: min(60vw, 18rem) }
+}
+@media (max-width: 699px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  .hero-reveal .hero-title-line { animation-duration: 620ms }
+  .hero-reveal .hero-athlete-frame { animation-duration: 760ms }
+  .hero-reveal .hero-offer { animation-duration: 480ms; animation-delay: 230ms }
 }
 @media (orientation: landscape) and (max-height: 500px) {
   .hero-stage { min-height: max(18rem, calc(100svh - var(--masthead-h) - 1rem)) }
   .hero-layout { top: 24% }
   .hero-title { font-size: clamp(2.35rem, 6vw, 5rem) }
-  .hero-athlete { height: 112%; bottom: -38% }
+  .hero-athlete-frame { height: 112%; bottom: -38% }
   .hero-offer { bottom: 1.2rem }
   .hero-scroll-cue { display: none }
 }

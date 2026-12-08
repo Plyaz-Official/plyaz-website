@@ -1,9 +1,10 @@
 import { gsap } from "gsap";
 
-/** Give the footballer a restrained depth shift as the hero leaves the viewport. */
+/** Move separate hero layers as the page leaves; the next section owns its own scroll. */
 export function animateHero(hero: HTMLElement, phone: boolean) {
   const athlete = hero.querySelector<HTMLElement>(".hero-athlete");
   const atmosphere = hero.querySelector<HTMLElement>(".hero-atmosphere");
+  const title = hero.querySelector<HTMLElement>(".hero-title");
   if (!athlete) return;
 
   const sequence = gsap.timeline({
@@ -17,12 +18,16 @@ export function animateHero(hero: HTMLElement, phone: boolean) {
   });
 
   sequence.to(athlete, {
-    yPercent: phone ? -2 : -5,
-    scale: phone ? 1.015 : 1.03,
+    yPercent: phone ? -5 : -10,
+    xPercent: phone ? -1 : -3,
+    scale: phone ? 1.04 : 1.08,
     ease: "none",
   });
-  if (atmosphere && !phone) {
-    sequence.to(atmosphere, { yPercent: -2, ease: "none" }, 0);
+  if (atmosphere) {
+    sequence.to(atmosphere, { yPercent: phone ? -2 : -5, xPercent: phone ? 0 : -2, ease: "none" }, 0);
+  }
+  if (title && !phone) {
+    sequence.to(title, { yPercent: -5, ease: "none" }, 0);
   }
 
   return () => sequence.kill();

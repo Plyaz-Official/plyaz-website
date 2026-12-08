@@ -14,13 +14,27 @@ export function HeroOpening() {
     const replay = new URLSearchParams(location.search).get("intro") === "1";
     if (!overlay || !stage || reduced.matches || location.hash || scrollY > 4 ||
         document.visibilityState !== "visible") return;
+    const revealHero = () => {
+      if (scrollY <= 4 && !reduced.matches && document.visibilityState === "visible") {
+        stage.classList.add("hero-reveal");
+      }
+    };
     if (!replay && (performance.now() > 850 ||
-        (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type === "back_forward")) return;
+        (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type === "back_forward")) {
+      revealHero();
+      return;
+    }
     try {
-      if (!replay && sessionStorage.getItem(seenKey)) return;
+      if (!replay && sessionStorage.getItem(seenKey)) {
+        revealHero();
+        return;
+      }
       sessionStorage.setItem(seenKey, "1");
     } catch {
-      if (!replay) return;
+      if (!replay) {
+        revealHero();
+        return;
+      }
     }
 
     const events = new AbortController();
@@ -30,9 +44,7 @@ export function HeroOpening() {
       events.abort();
       overlay.hidden = true;
       stage.classList.remove("hero-opening-active");
-      if (scrollY <= 4 && !reduced.matches && document.visibilityState === "visible") {
-        stage.classList.add("hero-opening-complete");
-      }
+      revealHero();
     };
     const options = { signal: events.signal, passive: true };
     for (const name of ["pointerdown", "keydown", "wheel", "touchstart", "scroll", "pagehide"]) {
