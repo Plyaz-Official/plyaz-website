@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { plans, rates } from "@/data/launch";
 import "./fee-calculator.css";
 
@@ -34,6 +34,17 @@ export function FeeCalculator() {
   const [clubAmount, setClubAmount] = useState(5000);
   const [creatorAmount, setCreatorAmount] = useState(800);
   const [includeCashOut, setIncludeCashOut] = useState(false);
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      const h = location.hash;
+      if (h.includes("creator")) setMode("creator");
+      else if (h.includes("club")) setMode("club");
+    };
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, []);
 
   const plan = clubPlans[clubChoice];
   const raised = Math.min(Math.max(0, clubAmount), plan.cap);

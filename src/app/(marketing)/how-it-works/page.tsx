@@ -11,9 +11,6 @@ import {
   availability,
   faq,
   features,
-  formatPrice,
-  planBenefits,
-  plans,
   rates,
   signupUrl,
   topUpPreviewPLY,
@@ -27,27 +24,12 @@ export const metadata: Metadata = {
   description: "Explore six football roles, compare plans and see what it costs to message, fund a campaign or withdraw earnings on PLYAZ.",
 };
 
-const sections = ["Journey", "Features", "Roles", "Plans", "Fees", "FAQ"].map(label => ({
-  id: label.toLowerCase(),
-  label,
-}));
-
-const planGroups = [
-  {
-    title: "Creators",
-    description: `Start free (${rates.freeCreatorCut}% cut), then add Creator Premium when you earn above €${rates.creatorBreakEvenEUR}/month.`,
-    slugs: ["creator-premium"],
-  },
-  {
-    title: "Clubs",
-    description: `Starter is free up to €15,000; Growth pays for itself once your club raises €${rates.clubGrowthBreakEvenEUR.toLocaleString("en-GB")} in a month.`,
-    slugs: ["club-starter", "club-growth"],
-  },
-  {
-    title: "Pros",
-    description: "One €99/month Pro tier (24 monthly credits) tailored to either Agents or Scouts.",
-    slugs: ["agent-premium", "scout-premium"],
-  },
+const sections = [
+  { id: "journey", label: "Journey" },
+  { id: "features", label: "Features" },
+  { id: "roles", label: "Roles" },
+  { id: "plans", label: "Plans & Fees" },
+  { id: "faq", label: "FAQ" },
 ];
 
 const faqGroups = [
@@ -165,80 +147,37 @@ export default function GuidePage() {
 
         <section id="plans">
           <div className={s.sectionLead}>
-            <span className={s.eyebrow}>04 / THE OPTIONS</span>
+            <span className={s.eyebrow}>04 / THE COST</span>
             <h2 data-route-reveal="">
-              Launch <ScriptAccent>plans.</ScriptAccent>
+              Plans &amp; <ScriptAccent>fees.</ScriptAccent>
             </h2>
-            <p>Grouped by Creators, Clubs and Pros — compare every tier on one table.</p>
-            <a className={`${s.exampleLink} ${s.diagonalLink}`} href="/plans-and-fees#plans">
-              See the full comparison <span aria-hidden="true">↗</span>
+            <p>Start free as an athlete, fan or ambassador — or compare every tier and calculate net payouts on the pricing page.</p>
+            <a className={`${s.exampleLink} ${s.diagonalLink}`} href="/plans-and-fees">
+              Open full plans &amp; fee calculator <span aria-hidden="true">↗</span>
             </a>
           </div>
-          <div className={s.planGroups}>
-            {planGroups.map(group => (
-              <div className={s.planGroup} key={group.title}>
-                <div>
-                  <h3>{group.title}</h3>
-                  <p>{group.description}</p>
-                </div>
-                <div>
-                  {plans
-                    .filter(plan => group.slugs.includes(plan.slug))
-                    .map(plan => (
-                      <details id={`plan-${plan.slug}`} key={plan.slug}>
-                        <summary>
-                          <span>
-                            {plan.name}
-                            {plan.trialDays && <small>{plan.trialDays}-day trial</small>}
-                          </span>
-                          <span className={s.price}>{formatPrice(plan.price)}</span>
-                        </summary>
-                        <div className={s.body}>
-                          {planBenefits(plan).map(benefit => (
-                            <p key={benefit}>{benefit}</p>
-                          ))}
-                        </div>
-                      </details>
-                    ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section id="fees">
-          <div className={s.sectionLead}>
-            <span className={s.eyebrow}>05 / THE COST</span>
-            <h2 data-route-reveal="">
-              Clear <ScriptAccent>fees.</ScriptAccent>
-            </h2>
-            <p>Three headline numbers to know before you start.</p>
-            <a className={`${s.exampleLink} ${s.diagonalLink}`} href="/plans-and-fees#fees">
-              Open the fee calculator &amp; full table <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <div>
+          <div id="fees">
             <dl className={s.ratePreview}>
+              <div id="plan-creator-premium">
+                <dt>Creators &amp; Athletes</dt>
+                <dd className="scoreboard-num">€0 → €29</dd>
+                <small>Free (10% cut) or €29/mo (3% cut)</small>
+              </div>
+              <div id="plan-club-starter">
+                <dt>Clubs</dt>
+                <dd className="scoreboard-num">€25 → €59</dd>
+                <small>Starter (10% fee) or Growth (7.5% fee)</small>
+              </div>
               <div id="fee-fan-messages">
-                <dt>Fan message to an athlete or club</dt>
-                <dd>{rates.athleteMessagePLY} PLY</dd>
-                <small>€{rates.plyEUR.toFixed(2)} equivalent</small>
-              </div>
-              <div id="fee-wallet">
-                <dt>Card top-up fee</dt>
-                <dd>{rates.topUp}%</dd>
-                <small>€10 → {topUpPreviewPLY(10)} PLY</small>
-              </div>
-              <div id="fee-earnings">
-                <dt>Cash-out threshold</dt>
-                <dd>€{rates.minimumCashOutEUR}</dd>
-                <small>{rates.cashOutPercent}% withdrawal fee</small>
+                <dt>Fan message rate</dt>
+                <dd className="scoreboard-num">{rates.athleteMessagePLY} PLY</dd>
+                <small>1 PLY = €{rates.plyEUR.toFixed(2)} · {rates.topUp}% top-up fee</small>
               </div>
             </dl>
             <div className={s.feeProgressCard}>
               <div>
-                <span>RECURRING MILESTONE PAYOUTS</span>
-                <b>€60 of €60 funded → released to wallet</b>
+                <span>MILESTONE PAYOUTS &amp; WITHDRAWALS</span>
+                <b>€{rates.minimumCashOutEUR} minimum cash-out · {rates.cashOutPercent}% withdrawal fee</b>
               </div>
               <div className={s.orangeBar} aria-hidden="true">
                 <span style={{ width: "100%" }} />
@@ -246,14 +185,14 @@ export default function GuidePage() {
             </div>
             <p className={s.feeNote}>
               Full attachment rates, VAT rules, referral commissions and a live payout calculator are on{" "}
-              <a href="/plans-and-fees#fees">Plans &amp; fees</a>.
+              <a href="/plans-and-fees#calculator">Plans &amp; fees</a>.
             </p>
           </div>
         </section>
 
         <section id="faq">
           <div className={s.sectionLead}>
-            <span className={s.eyebrow}>06 / THE DETAILS</span>
+            <span className={s.eyebrow}>05 / THE DETAILS</span>
             <h2 data-route-reveal="">
               Common <ScriptAccent>questions.</ScriptAccent>
             </h2>

@@ -129,6 +129,14 @@ export default function Partners() {
           </p>
         </div>
         <ClubScenes />
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem 1.75rem", alignItems: "center", marginTop: "1.75rem" }}>
+          <a className="button hot" href={signupUrl("club")}>
+            Post a vacancy on PLYAZ <span aria-hidden="true">↗</span>
+          </a>
+          <a className="text-link" href="#partnerships">
+            Multi-team or academy setup? Enquire below ↓
+          </a>
+        </div>
       </section>
 
       <section className="wrap club-plans" id="club-plans">
@@ -141,7 +149,7 @@ export default function Partners() {
             .map(plan => (
               <article key={plan.slug}>
                 <h3>{plan.name}</h3>
-                <strong>{formatPrice(plan.price)}</strong>
+                <strong className="scoreboard-num">{formatPrice(plan.price)}</strong>
                 <dl className="club-plan-facts">
                   <div>
                     <dt>Campaign cap</dt>
@@ -156,9 +164,14 @@ export default function Partners() {
                     <dd>{plan.credits ?? "No included credits"}</dd>
                   </div>
                 </dl>
-                <a className="text-link" href={`/plans-and-fees#plan-${plan.slug}`}>
-                  See {plan.name} details ↗
-                </a>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem 1.25rem", alignItems: "center", marginTop: "0.5rem" }}>
+                  <a className="text-link" href={signupUrl("club")}>
+                    Start {plan.name} ↗
+                  </a>
+                  <a className="text-link" href={`/plans-and-fees#plan-${plan.slug}`}>
+                    Full fee breakdown
+                  </a>
+                </div>
               </article>
             ))}
         </div>
@@ -185,7 +198,7 @@ export default function Partners() {
           <img src="/media/step-in-play.webp" alt="Two football teams playing on a local pitch" loading="lazy" />
         </div>
         <div>
-          <span className="eyebrow">ACADEMIES · EDUCATION · PLAYER CARE</span>
+          <span className="eyebrow">ACADEMIES / EDUCATION / PLAYER CARE</span>
           <h2 data-route-reveal="">
             Work with <ScriptAccent>PLYAZ.</ScriptAccent>
           </h2>

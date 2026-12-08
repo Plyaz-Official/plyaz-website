@@ -118,7 +118,7 @@ export default function PricingPage() {
                   id: `plan-${creatorPlan.slug}`,
                   name: creatorPlan.name,
                   price: formatPrice(creatorPlan.price),
-                  note: `${creatorPlan.trialDays}-day trial`,
+                  note: `${creatorPlan.trialDays}-day trial · Pays off above €${rates.creatorBreakEvenEUR}/mo`,
                 },
               ]}
               rows={[
@@ -151,7 +151,12 @@ export default function PricingPage() {
               label="Club"
               columns={[
                 { id: `plan-${clubStarter.slug}`, name: clubStarter.name, price: formatPrice(clubStarter.price) },
-                { id: `plan-${clubGrowth.slug}`, name: clubGrowth.name, price: formatPrice(clubGrowth.price) },
+                {
+                  id: `plan-${clubGrowth.slug}`,
+                  name: clubGrowth.name,
+                  price: formatPrice(clubGrowth.price),
+                  note: `Pays off above €${rates.clubGrowthBreakEvenEUR.toLocaleString("en-GB")}/mo`,
+                },
               ]}
               rows={[
                 {
