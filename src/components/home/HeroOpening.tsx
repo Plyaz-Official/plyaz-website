@@ -30,6 +30,9 @@ export function HeroOpening() {
       events.abort();
       overlay.hidden = true;
       stage.classList.remove("hero-opening-active");
+      if (scrollY <= 4 && !reduced.matches && document.visibilityState === "visible") {
+        stage.classList.add("hero-opening-complete");
+      }
     };
     const options = { signal: events.signal, passive: true };
     for (const name of ["pointerdown", "keydown", "wheel", "touchstart", "scroll", "pagehide"]) {

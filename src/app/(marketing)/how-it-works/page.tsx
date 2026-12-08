@@ -49,7 +49,7 @@ export default function GuidePage() {
       <section id="features" className={s.features}>
         <div className={s.sectionLead}><span className={s.eyebrow}>01 / THE JOURNEY</span><h2 data-route-reveal="">Features</h2></div>
         <div className={s.sectionCopy} data-route-reveal="group"><h3 id="product-example" tabIndex={-1}>From a clip to a conversation.</h3><p>See a match clip, a scout’s message and what happens when a campaign milestone is funded.</p></div>
-        <div className={s.productStage}>
+        <div className={s.productStage} data-route-reveal="frame">
           <div className={s.stageTop}><span>ONE FOOTBALL JOURNEY</span><span>PLYAZ / IN ACTION</span></div>
           <ol className={s.storyIndex} aria-label="Three product moments">
             <li><span>01</span><strong>Feed</strong></li>
@@ -59,7 +59,7 @@ export default function GuidePage() {
           <GuideScenes />
         </div>
         <div className={s.featureIndex}>{features.map((feature, index) => (
-          <article key={feature.title} className={s.featureItem}><span className={s.itemNumber}>0{index + 1}</span><div><h3>{feature.title}</h3><p>{feature.text}</p></div></article>
+          <article key={feature.title} className={s.featureItem} data-route-reveal=""><span className={s.itemNumber}>0{index + 1}</span><div><h3>{feature.title}</h3><p>{feature.text}</p></div></article>
         ))}</div>
       </section>
       <section id="roles">

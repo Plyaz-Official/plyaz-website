@@ -30,7 +30,7 @@ export function GuideScenes() {
   return <div className="guide-scenes" ref={host}>
     {Carousel ? <><Carousel slides={slides} loop={false} rotate={18} depth={0.2} gap={0.08} showNavigation showPagination navigationLabels={views}
       cardWidth="clamp(280px, 31vw, 360px)" label="Product examples" onSelect={setIndex}/>
-      <p className="guide-scene-caption" aria-live="polite">{descriptions[index]}</p></> :
+      <p key={index} className="guide-scene-caption" aria-live="polite">{descriptions[index]}</p></> :
       <><div ref={track} className="guide-track" aria-label="Product examples" tabIndex={0}
         onScroll={() => { const node = track.current; if (node) setSwipeIndex(Array.from(node.children).reduce((best, child, i) => Math.abs((child as HTMLElement).offsetLeft - node.scrollLeft) < Math.abs((node.children[best] as HTMLElement).offsetLeft - node.scrollLeft) ? i : best, 0)); }}>
         {samples.map((sample, i) => <div key={sample.label} data-active={i === swipeIndex ? "" : undefined}><ProductSample index={i} full/><p>{descriptions[i]}</p></div>)}

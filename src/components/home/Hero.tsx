@@ -5,6 +5,7 @@ export default function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-stage">
+        <div className="hero-atmosphere" aria-hidden="true" />
         <div className="hero-topline" aria-hidden="true">
           <span>PLYAZ / THE GAME CONTINUES</span>
           <span>FOOTBALL IS FOR EVERY ROLE</span>

@@ -32,7 +32,7 @@ export default function Partners() {
     </section>
     <section className="wrap club-showcase" aria-labelledby="club-options">
       <h2 id="club-options" data-route-reveal="">A week at the club.</h2>
-      <p className="club-showcase-intro">An example journey: post a vacancy, contact a player and fund the next away game.</p>
+      <p className="club-showcase-intro" data-route-reveal="">An example journey: post a vacancy, contact a player and fund the next away game.</p>
       <ClubScenes />
     </section>
     <section className="wrap club-plans" id="club-plans">

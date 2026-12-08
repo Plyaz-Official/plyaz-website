@@ -32,7 +32,7 @@
 .club-frame {position:relative;width:100%;aspect-ratio:1.95;overflow:hidden;background:var(--color-charcoal)}
 .scene-photo {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .guide-track-controls {display:flex;gap:.5rem}
-.guide-track-controls button {width:44px;height:44px;display:grid;place-content:center;border-radius:50%;background:var(--color-paper);color:var(--color-obsidian);border:1px solid var(--color-pebble)}
+.guide-track-controls button {width:48px;height:48px;display:grid;place-content:center;border-radius:50%;background:var(--color-paper);color:var(--color-obsidian);border:1px solid var(--color-pebble)}
 .club-caption {max-width:60ch}
 .club-caption p {margin:.5rem 0 .8rem}
 .club-action {display:inline-flex;align-items:center;min-height:44px}
@@ -98,7 +98,7 @@
   .lineup-mobile-picker .lineup-choices a{justify-content:center}
 }
 .example-select{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:1rem 0}
-.example-select button{min-height:44px;border:1px solid var(--color-pebble);border-radius:999px;padding:.55rem 1rem;font-weight:500;color:var(--ink);background:var(--paper)}
+.example-select button{min-height:50px;border:1px solid var(--color-pebble);border-radius:999px;padding:.65rem 1.25rem;font-size:.94rem;font-weight:500;color:var(--ink);background:var(--paper)}
 .example-select button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .guide-mobile-select{display:none}
 .club-choices{justify-content:flex-start;margin:0 0 var(--space-lg)}
@@ -109,6 +109,8 @@
 .club-demo .club-frame{aspect-ratio:1.55}
 @media(max-width:860px){.club-demo{grid-template-columns:1fr}}
 @media(max-width:767px){
+ .example-select button{min-height:44px;padding:.55rem .85rem;font-size:.83rem}
+ .guide-track-controls button{width:44px;height:44px}
  .guide-mobile-select{display:flex}
  .guide-track{position:relative;gap:12px;padding-inline-end:12%;scroll-snap-type:x mandatory}
  .guide-track>div{flex:0 0 90%;min-width:0}
@@ -129,3 +131,7 @@
 .club-static-scenes summary{font-weight:600}
 
 .story-intro i {padding-inline:.11em;margin-inline:-.11em;padding-bottom:.09em}
+@media (prefers-reduced-motion: no-preference) {
+  .guide-scene-caption,.club-scene-copy{animation:scene-copy-in 320ms var(--ease-expo) both}
+  @keyframes scene-copy-in{from{opacity:.35;translate:0 8px}to{opacity:1;translate:0 0}}
+}

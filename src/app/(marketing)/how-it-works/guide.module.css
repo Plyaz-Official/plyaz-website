@@ -9,7 +9,7 @@
 .introSpread h1{font-size:clamp(4rem,7.8vw,8rem)}
 .introActions{max-width:28rem;border-top:1px solid var(--ink);padding-top:.85rem}
 .introActions p{margin:0 0 .35rem}
-.introActions a{display:table}
+.introActions a{display:flex;align-items:center;min-height:44px;width:max-content;max-width:100%}
 .guide summary.rosterRow{display:grid;grid-template-columns:minmax(6.5rem,.7fr) minmax(0,2fr) auto}
 .guide .rosterRow small{margin:0;font-size:.94rem;font-weight:400;line-height:1.4;color:var(--color-graphite)}
 .roleInfo,.ratePreview{display:grid;gap:var(--space-md);margin-bottom:var(--space-lg)}
@@ -37,7 +37,7 @@
  .planRows .clubPlan summary .price{grid-row:2;grid-column:1;margin:0;font-size:1.25rem;font-weight:700}
  .planRows .clubPlan summary::after{grid-area:1/2/3;align-self:center}
 }
-.exampleLink{display:inline-block;margin-top:.7rem;text-decoration:underline;text-underline-offset:.24em;font-size:.9rem;font-weight:500}
+.exampleLink{display:inline-flex;align-items:center;min-height:44px;margin-top:.7rem;text-decoration:underline;text-underline-offset:.24em;font-size:1rem;font-weight:500}
 .sectionNav a[aria-current=location]{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:.28em}
 .guide h3[id]{scroll-margin-top:3.6rem}
 
@@ -112,4 +112,8 @@
   .rosterRow::after{grid-column:3;grid-row:1/span 2}
   .ratePreview{grid-template-columns:1fr}
   .ratePreview>div+div{border-left:0;border-top:1px solid var(--rule);padding-left:0}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guide details[open]>.body{animation:guide-detail-in 320ms var(--ease-expo) both}
+  @keyframes guide-detail-in{from{opacity:.4;translate:0 8px}to{opacity:1;translate:0 0}}
 }

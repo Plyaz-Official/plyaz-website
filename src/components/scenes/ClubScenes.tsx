@@ -50,7 +50,7 @@ export function ClubScenes() {
           {Strips ? <Strips slides={scenes} selected={index} /> :
             <div className="club-frame"><img className="scene-photo" src={scene.src} loading="lazy" alt={scene.alt} /></div>}
         </div>
-        <div aria-live="polite"><SceneDetails scene={scene} /></div>
+        <div key={index} className="club-scene-copy" aria-live="polite"><SceneDetails scene={scene} /></div>
       </div>
       <noscript>
         <style>{".club-choices{display:none!important}"}</style>

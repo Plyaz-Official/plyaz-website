@@ -104,10 +104,10 @@
   align-items: center;
   justify-content: center;
   gap: 0.75em;
-  min-height: 48px;
-  padding: 0 1.5rem;
+  min-height: 58px;
+  padding: 0 2rem;
   border-radius: 9999px;
-  font-size: 12px;
+  font-size: .94rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -409,6 +409,13 @@ a:hover .arrow.diag > span:first-child {
   min-height: max(34rem, calc(100svh - var(--masthead-h) - 2.5vw));
   overflow: hidden;
   border-radius: clamp(1rem, 1.8vw, 1.7rem);
+  background: #080808;
+}
+.hero-atmosphere {
+  position: absolute;
+  inset: -5%;
+  z-index: 0;
+  pointer-events: none;
   background:
     radial-gradient(circle at 78% 38%, rgba(255, 161, 50, .16), transparent 42%),
     radial-gradient(circle at 70% 45%, var(--color-charcoal), #101010 55%, var(--color-obsidian) 100%);
@@ -417,7 +424,7 @@ a:hover .arrow.diag > span:first-child {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 1;
   background: linear-gradient(115deg, rgba(0, 0, 0, .58), transparent 62%);
 }
 .hero-stage::after {
@@ -443,7 +450,7 @@ a:hover .arrow.diag > span:first-child {
 }
 .hero-layout {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: 19%;
   left: clamp(1.4rem, 4vw, 4rem);
   right: clamp(1.4rem, 4vw, 4rem);
@@ -467,7 +474,7 @@ a:hover .arrow.diag > span:first-child {
 }
 .hero-athlete {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   right: 1.5%;
   bottom: -21%;
   width: auto;
@@ -491,7 +498,7 @@ a:hover .arrow.diag > span:first-child {
   text-shadow: 0 1px 12px rgba(0, 0, 0, .72);
 }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.1rem }
-.hero-ctas .btn { min-height: 44px }
+.hero-ctas .btn { min-height: 58px }
 .hero .btn-outline:hover,.hero .btn-outline:focus-visible { background: var(--paper); color: var(--ink) }
 .hero-scroll-cue {
   position: absolute;
@@ -523,7 +530,17 @@ a:hover .arrow.diag > span:first-child {
 .hero-opening img { display:block; width:clamp(12rem, 29vw, 25rem); height:auto; animation: wordmark-appear 560ms var(--ease-expo) both }
 @keyframes wordmark-curtain { 0%, 42% { clip-path: inset(0) } 100% { clip-path: inset(0 0 100% 0) } }
 @keyframes wordmark-appear { 0% { transform: translateY(.4rem); opacity: 0 } 28%, 65% { transform: translateY(0); opacity: 1 } 100% { transform: translateY(-.7rem); opacity: 0 } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-opening-complete .hero-title-line { animation: hero-line-in 700ms var(--ease-expo) both }
+  .hero-opening-complete .hero-title-line:nth-child(2) { animation-delay: 90ms }
+  .hero-opening-complete .hero-athlete { animation: hero-athlete-in 680ms var(--ease-expo) both }
+  .hero-opening-complete .hero-offer { animation: hero-copy-in 580ms var(--ease-expo) 160ms both }
+  @keyframes hero-line-in { from { opacity: .6; clip-path: inset(0 0 100% 0); translate: 0 18px } to { opacity: 1; clip-path: inset(0); translate: 0 0 } }
+  @keyframes hero-athlete-in { from { opacity: .72; clip-path: inset(0 0 13% 0) } to { opacity: 1; clip-path: inset(0) } }
+  @keyframes hero-copy-in { from { opacity: 0; translate: 0 14px } to { opacity: 1; translate: 0 0 } }
+}
 @media (max-width: 699px) and (orientation: portrait) {
+  .btn { min-height: 48px; padding-inline: 1rem; font-size: .75rem }
   .hero { padding: .45rem }
   .hero-stage { min-height: max(30rem, calc(100svh - var(--masthead-h) - .9rem)); border-radius: 1rem }
   .hero-stage::after { inset: 43% 0 0; background: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, .88) 27%, transparent 100%) }
@@ -535,7 +552,7 @@ a:hover .arrow.diag > span:first-child {
   .hero-offer { left: 1.2rem; right: 1.2rem; bottom: 2rem; max-width: 23rem }
   .hero-lede { max-width: 30ch; font-size: clamp(.88rem, 3.6vw, 1rem); line-height: 1.4 }
   .hero-ctas { margin-top: .8rem }
-  .hero-ctas .btn { padding-inline: .85rem; font-size: .68rem }
+  .hero-ctas .btn { min-height: 48px; padding-inline: 1rem; font-size: .75rem }
   .hero-scroll-cue { display: none }
   .hero-opening img { width: min(60vw, 18rem) }
 }

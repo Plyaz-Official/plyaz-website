@@ -38,11 +38,11 @@ export function ComparisonTable({ label, columns, rows }: {
         {columns.map((column, index) => <button key={column.name} type="button" aria-pressed={selected === index}
           onClick={() => setSelected(index)}>{column.name}</button>)}
       </div>
-      <div className={s.mobilePlanDetails} aria-live="polite">
+      <div key={`details-${selected}`} className={s.mobilePlanDetails} aria-live="polite">
         <strong>{columns[selected].price}</strong>
         {columns[selected].note && <span>{columns[selected].note}</span>}
       </div>
-      <dl className={s.mobilePlanRows}>{rows.map(row => <div key={row.label}>
+      <dl key={`rows-${selected}`} className={s.mobilePlanRows}>{rows.map(row => <div key={row.label}>
         <dt>{row.label}</dt><dd>{row.values[selected]}</dd>
       </div>)}</dl>
     </div>

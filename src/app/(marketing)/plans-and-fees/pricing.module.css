@@ -30,7 +30,7 @@
 .groupIntro .eyebrow{color:var(--color-graphite);margin-bottom:clamp(1rem,2vw,2rem)}
 .groupIntro h3,.feeGroup h3{font-size:clamp(2rem,3.8vw,3.7rem);line-height:1.04;font-weight:700;letter-spacing:-.045em;margin:0}
 .groupIntro p,.feeGroup p{margin:1rem 0 0;color:var(--color-graphite);line-height:1.55;max-width:30ch}
-.groupIntro .textLink,.feeGroup .textLink{display:inline-block;margin-top:1rem;font-size:.9rem}
+.groupIntro .textLink,.feeGroup .textLink{display:inline-flex;align-items:center;min-height:44px;margin-top:1rem;font-size:1rem}
 .comparisonScroll{min-width:0;max-width:100%;overflow-x:auto;scrollbar-color:var(--color-stone) transparent}
 .comparisonScroll:focus-visible,.priceIndex a:focus-visible,.sectionHead a:focus-visible{outline:2px solid var(--color-obsidian);outline-offset:3px}
 .comparisonTable{width:100%;min-width:570px;border-collapse:collapse;table-layout:fixed}
@@ -93,4 +93,8 @@
   .messageRates dd{font-size:clamp(4rem,18vw,6rem)}
   .feeRows>div{grid-template-columns:1fr;gap:.3rem}
   .feeRows dd{text-align:left}
+}
+@media (max-width:650px) and (prefers-reduced-motion:no-preference){
+  .mobilePlanDetails,.mobilePlanRows{animation:plan-swap-in 320ms var(--ease-expo) both}
+  @keyframes plan-swap-in{from{opacity:.5;translate:0 7px}to{opacity:1;translate:0 0}}
 }

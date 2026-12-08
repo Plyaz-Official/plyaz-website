@@ -37,7 +37,7 @@ export default function PricingPage() {
           </div>
         </div>
       </div>
-      <nav className={s.priceIndex} aria-label="Plans at a glance">
+      <nav className={s.priceIndex} aria-label="Plans at a glance" data-route-reveal="group">
         <a href="#creator-plans"><span>01 / CREATORS</span><strong>Free <i>→</i> {formatPrice(creatorPlan.price)}</strong></a>
         <a href="#club-plans"><span>02 / CLUBS</span><strong>{formatPrice(clubStarter.price)} <i>→</i> {formatPrice(clubGrowth.price)}</strong></a>
         <a href="#professional-plans"><span>03 / AGENTS &amp; SCOUTS</span><strong>{formatPrice(agentPlan.price)}</strong></a>
@@ -88,7 +88,7 @@ export default function PricingPage() {
 
       <section id="fees" aria-labelledby="fees-title">
         <div className={s.sectionHead}><div><span className={s.eyebrow}>02 / THE TRANSACTIONS</span><h2 id="fees-title" data-route-reveal="">Transaction fees</h2></div></div>
-        <div className={s.ratePanel}>
+        <div className={s.ratePanel} data-route-reveal="frame">
           <div className={s.ratePanelTop}><span>FAN MESSAGES</span><span>IN-APP COSTS / PLY</span></div>
           <dl className={s.messageRates}>
             <div><dt>To an athlete or club</dt><dd>{rates.athleteMessagePLY} <span>PLY</span></dd></div>
@@ -97,7 +97,7 @@ export default function PricingPage() {
         </div>
         {fees.map(group => <section id={`fee-${group.slug}`} className={s.feeGroup} key={group.slug}>
           <div>
-            <h3>{group.title}</h3>
+            <h3 data-route-reveal="">{group.title}</h3>
             <p>{feeDescriptions[group.slug]}</p>
             {group.slug === "earnings" && <a className={s.textLink} href="/how-it-works#faq-receipts">Receipts and payment help ↗</a>}
           </div>
