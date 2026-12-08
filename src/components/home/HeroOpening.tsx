@@ -55,13 +55,17 @@ export function HeroOpening() {
 
     overlay.hidden = false;
     stage.classList.add("hero-opening-active");
-    timeout = window.setTimeout(dismiss, 700);
+    timeout = window.setTimeout(dismiss, 1600);
     return dismiss;
   }, []);
 
   return (
     <div className="hero-opening" aria-hidden="true" hidden ref={ref}>
-      <img src="/brand/plyaz-lockup-light.png" width={810} height={180} alt="" />
+      <div className="hero-opening-line" />
+      <div className="hero-opening-clock">
+        <b>00′</b>
+        <span>KICK-OFF</span>
+      </div>
     </div>
   );
 }

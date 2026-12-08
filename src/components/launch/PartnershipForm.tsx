@@ -47,7 +47,7 @@ export function PartnershipForm() {
   if (status === "done") {
     return (
       <div className="partner-form-done" role="status" aria-live="polite">
-        <span className="partner-form-tag">✓ PARTNERSHIP BRIEF RECEIVED · {reference}</span>
+        <span className="partner-form-tag">✓ PARTNERSHIP BRIEF RECEIVED / {reference}</span>
         <h3>We’ve logged your partnership note.</h3>
         <p>
           <strong>{organisationType}</strong> supporting <strong>{whoYouSupport}</strong>. Our partnerships team reviews cohort and club enquiries directly{email ? ` and will reply to ${email}` : ""}.

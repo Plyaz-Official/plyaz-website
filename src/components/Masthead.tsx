@@ -12,6 +12,8 @@ export function Masthead({ links }: { links: string[][] }) {
   const router = useRouter();
   const menu = useRef<HTMLDetailsElement>(null);
   const [fragment, setFragment] = useState("");
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     function sync() {
@@ -20,6 +22,34 @@ export function Masthead({ links }: { links: string[][] }) {
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
+  }, [path]);
+
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(() => {
+        raf = 0;
+        const y = window.scrollY;
+        const menuOpen = menu.current?.open ?? false;
+        setScrolled(y > 40);
+        if (menuOpen || y < 120) {
+          setHidden(false);
+        } else if (y > lastY + 8) {
+          setHidden(true);
+        } else if (y < lastY - 8) {
+          setHidden(false);
+        }
+        lastY = y;
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [path]);
 
   const hashRole = fragment.startsWith("#role-") ? fragment.slice(6) : "";
@@ -92,7 +122,7 @@ export function Masthead({ links }: { links: string[][] }) {
   ));
 
   return (
-    <header className="mast">
+    <header className={`mast${hidden ? " mast-hidden" : ""}${scrolled ? " mast-scrolled" : ""}`}>
       <div className="wrap mast-inner">
         <nav className="desktop-nav mast-primary" aria-label="Primary">
           {items.slice(0, 3)}
@@ -119,8 +149,18 @@ export function Masthead({ links }: { links: string[][] }) {
               if (event.target instanceof Element && event.target.closest("a") && menu.current) menu.current.open = false;
             }}
           >
-            {items}
-            <a href={urls.campaigns}>Back a player</a>
+            <span className="mobile-nav-clock" aria-hidden="true">00′ → 90′</span>
+            {links.map(([name, href], idx) => (
+              <a
+                href={href}
+                key={href}
+                aria-current={current === href ? "page" : undefined}
+              >
+                <span className="mobile-nav-num">{String(idx + 1).padStart(2, "0")}</span>
+                <span>{name}</span>
+              </a>
+            ))}
+            <a className="mobile-nav-cta" href={joinHref}>{joinLabel} ↗</a>
           </nav>
         </details>
       </div>

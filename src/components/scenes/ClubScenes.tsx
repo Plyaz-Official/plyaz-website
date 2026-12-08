@@ -196,7 +196,7 @@ function SceneDetails({
   return (
     <div className="club-caption">
       <span className="club-caption-day">
-        {scene.day} · {scene.label}
+        {scene.day} / {scene.label}
       </span>
       <h3>{heading}</h3>
       <p>{scene.copy}</p>
@@ -208,7 +208,7 @@ function SceneDetails({
       {scene.kind === "message" && (
         <div className="vacancy-card">
           <div className="vacancy-card-head">
-            <span>DIRECT INVITE · ATTACHED</span>
+            <span>DIRECT INVITE / ATTACHED</span>
             <b>THU 19:00</b>
           </div>
           <p className="club-card-quote">“Watched your Tuesday clip. Join first-team training Thursday on Pitch 2.”</p>
@@ -221,7 +221,7 @@ function SceneDetails({
       {scene.kind === "campaign" && (
         <div className="vacancy-card">
           <div className="vacancy-card-head">
-            <span>AWAY CUP COACH · MILESTONE 01</span>
+            <span>AWAY CUP COACH / MILESTONE 01</span>
             <b>€480 of €480</b>
           </div>
           <div className="sample-meter" aria-hidden="true">
@@ -295,7 +295,7 @@ export function ClubScenes() {
           {scenes.slice(1).map(slide => (
             <details key={slide.title}>
               <summary>
-                {slide.day} · {slide.title}
+                {slide.day} / {slide.title}
               </summary>
               <SceneDetails scene={slide} posIndex={0} onSelectPos={() => {}} />
             </details>

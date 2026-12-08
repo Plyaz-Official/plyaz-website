@@ -72,9 +72,12 @@ export function FinalFrame() {
   return (
     <footer className="site-end">
       <div className="wrap">
-        <a href="/" className="footer-lockup" aria-label="PLYAZ home">
-          <BrandLockup light />
-        </a>
+        <div className="footer-fulltime">
+          <span className="eyebrow footer-fulltime-tag">90′ / FULL-TIME</span>
+          <a className="button hot footer-join" href={urls.signup}>
+            Join PLYAZ <span aria-hidden="true">↗</span>
+          </a>
+        </div>
         <div className="footer-links">
           {linkGroups.map(({ heading, links }) => (
             <nav key={heading} aria-label={heading}>
@@ -97,6 +100,9 @@ export function FinalFrame() {
             <a href="/legal/cookie-policy">Cookies</a>
           </nav>
         </div>
+        <a href="/" className="footer-lockup footer-lockup-bleed" aria-label="PLYAZ home">
+          <BrandLockup light />
+        </a>
       </div>
     </footer>
   );

@@ -32,7 +32,7 @@ export default function Floodlight() {
             </p>
             <div className="flood-ctas">
               <a href={urls.campaigns} className="btn btn-accent" data-magnetic>
-                <span className="plus" aria-hidden="true">+</span>Browse campaigns<span className="plus" aria-hidden="true">+</span>
+                Browse campaigns <span aria-hidden="true">↗</span>
               </a>
               <a href={signupUrl()} className="btn btn-outline">Join PLYAZ</a>
             </div>

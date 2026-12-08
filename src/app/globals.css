@@ -5,6 +5,27 @@
   font-weight: 200 700;
   font-display: swap;
 }
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/BarlowCondensed-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/fonts/BarlowCondensed-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/JetBrainsMono-SemiBold.woff2") format("woff2");
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   --plyaz-gradient: linear-gradient(135deg, #ffa132 0%, #ff4d00 100%);
   --gradient-mkt: var(--plyaz-gradient);
@@ -14,11 +35,13 @@
   --rule: rgba(0, 0, 0, 0.1);
   --rule-on-dark: rgba(255, 255, 255, 0.18);
 
-  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --t-fast: 180ms;
-  --t-base: 320ms;
-  --t-slow: 800ms;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 200ms;
+  --t-base: 600ms;
+  --t-slow: 1000ms;
+  --stagger: 60ms;
 
   /* Content column runs from the 10% grid line to the 90% grid line */
   --wrap: 80vw;
@@ -35,8 +58,16 @@
 
 :root {
   --font-primary: "General Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "General Sans", ui-sans-serif, system-ui, sans-serif;
   --font-secondary: "Playfair Display", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* 5-step fluid type scale (1.333 ratio) */
+  --type-xs: clamp(0.6875rem, 0.66rem + 0.12vw, 0.75rem);
+  --type-sm: clamp(0.95rem, 0.91rem + 0.18vw, 1.05rem);
+  --type-md: clamp(1.266rem, 1.12rem + 0.55vw, 1.65rem);
+  --type-lg: clamp(2.25rem, 1.6rem + 2.8vw, 4.25rem);
+  --type-xl: clamp(3.2rem, 2.2rem + 5.2vw, 7.5rem);
 
   /* Raw palette (exposed as utilities and as :root variables) */
   --color-obsidian: #000000;
@@ -102,12 +133,18 @@ summary {
 a {
   color: inherit;
 }
+::selection {
+  background: var(--color-obsidian);
+  color: var(--color-flame-1);
+}
 a:focus-visible,
 button:focus-visible,
-summary:focus-visible {
-  outline: 2px solid var(--ink);
-  box-shadow: 0 0 0 2px var(--paper);
-  outline-offset: 4px;
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-flame-2);
+  outline-offset: 3px;
 }
 .skip {
   position: fixed;
@@ -659,3 +696,106 @@ html {scrollbar-color:var(--color-stone) transparent;caret-color:var(--color-fla
 @keyframes partner-proof-scroll{to{transform:translateX(-50%)}}
 @media(max-width:720px){.partner-proof-inner{grid-template-columns:1fr;gap:1rem}.partner-proof-track{animation-duration:25s}}
 @media(prefers-reduced-motion:reduce){.partner-proof-track{animation:none}.partner-proof-marquee{overflow-x:auto;mask-image:none}}
+
+/* Broadcast captions: monospace / tabular at 11-12px with +8% tracking */
+.eyebrow,
+.broadcast-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--type-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+/* Scoreboard numbers: condensed, tabular, large, with small-caps unit */
+.scoreboard-num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+.scoreboard-unit {
+  font-family: var(--font-mono);
+  font-size: 0.36em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-caps: all-small-caps;
+  vertical-align: baseline;
+  margin-left: 0.28em;
+  opacity: 0.72;
+}
+
+/* Masthead scroll reaction, full-screen mobile takeover, and 90' FULL-TIME footer */
+.mast {
+  transition: transform 280ms var(--ease-expo), background-color 200ms var(--ease-expo);
+}
+.mast.mast-hidden {
+  transform: translateY(-100%);
+}
+.mast.mast-scrolled {
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.mobile-nav-clock {
+  display: block;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--type-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-flame-2);
+  margin-bottom: 1.5rem;
+}
+.mobile-nav nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(2.1rem, 8vw, 3.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.mobile-nav-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--type-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-flame-2);
+}
+.mobile-nav-cta {
+  margin-top: 1.5rem;
+  border-bottom: 0 !important;
+  color: var(--color-flame-2);
+}
+.site-end {
+  overflow: hidden;
+  padding-bottom: 0;
+}
+.footer-fulltime {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+.footer-fulltime-tag {
+  color: var(--color-flame-1);
+}
+.footer-lockup-bleed {
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+  margin-bottom: -3.5%;
+  transform: translateY(10%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mast { transition: none; }
+  .footer-lockup-bleed { transform: none; margin-bottom: 0; }
+}

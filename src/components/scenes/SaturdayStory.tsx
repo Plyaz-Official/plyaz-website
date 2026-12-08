@@ -102,7 +102,7 @@ export function SaturdayStory() {
       {roleNav}
       <details className="lineup-mobile-picker">
         <summary>
-          Choose a role <span>{index + 1} / {lineup.length}</span>
+          Choose a role <span className="scoreboard-num" style={{ fontSize: "1.35em" }}>{index + 1} / {lineup.length}</span>
         </summary>
         {roleNav}
       </details>

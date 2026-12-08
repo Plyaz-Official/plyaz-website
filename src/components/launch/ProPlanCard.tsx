@@ -53,7 +53,7 @@ export function ProPlanCard() {
 
       <div className={s.proCardTop}>
         <div>
-          <span className={s.proBadge}>PRO TIER · {active.planName.toUpperCase()}</span>
+          <span className={s.proBadge}>PRO TIER / {active.planName.toUpperCase()}</span>
           <strong>{formatPrice(agentPlan.price)}</strong>
           <small>{agentPlan.credits} outgoing message credits every month</small>
         </div>

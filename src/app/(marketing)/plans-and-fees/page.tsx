@@ -87,7 +87,7 @@ export default function PricingPage() {
             <div>
               <span className={s.eyebrow}>01 / THE OPTIONS</span>
               <h2 id="plans-title" data-route-reveal="">
-                Compare plans
+                Compare <ScriptAccent>plans.</ScriptAccent>
               </h2>
             </div>
           </div>
@@ -184,7 +184,7 @@ export default function PricingPage() {
             <div>
               <span className={s.eyebrow}>02 / THE ESTIMATE</span>
               <h2 id="calculator-title" data-route-reveal="">
-                Fee &amp; payout calculator
+                Fee &amp; payout <ScriptAccent>calculator.</ScriptAccent>
               </h2>
             </div>
             <p className={s.calculatorIntro}>
@@ -199,7 +199,7 @@ export default function PricingPage() {
             <div>
               <span className={s.eyebrow}>03 / THE TRANSACTIONS</span>
               <h2 id="fees-title" data-route-reveal="">
-                Transaction fees
+                Transaction <ScriptAccent>fees.</ScriptAccent>
               </h2>
             </div>
           </div>

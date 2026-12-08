@@ -96,7 +96,9 @@ export default function GuidePage() {
         <section id="journey" className={s.journey}>
           <div className={s.sectionLead}>
             <span className={s.eyebrow}>01 / THE JOURNEY</span>
-            <h2 data-route-reveal="">Four steps into the game.</h2>
+            <h2 data-route-reveal="">
+              Four steps <ScriptAccent>into the game.</ScriptAccent>
+            </h2>
           </div>
           <p className={s.journeyIntro}>
             From opening an account to funding a real milestone, the whole flow connects in four steps.
@@ -115,7 +117,9 @@ export default function GuidePage() {
         <section id="features" className={s.features}>
           <div className={s.sectionLead}>
             <span className={s.eyebrow}>02 / IN ACTION</span>
-            <h2 data-route-reveal="">Features</h2>
+            <h2 data-route-reveal="">
+              Platform <ScriptAccent>features.</ScriptAccent>
+            </h2>
           </div>
           <div className={s.sectionCopy} data-route-reveal="group">
             <h3 id="product-example" tabIndex={-1}>
@@ -151,7 +155,9 @@ export default function GuidePage() {
         <section id="roles">
           <div className={s.sectionLead}>
             <span className={s.eyebrow}>03 / THE PEOPLE</span>
-            <h2 data-route-reveal="">Roles</h2>
+            <h2 data-route-reveal="">
+              Six <ScriptAccent>roles.</ScriptAccent>
+            </h2>
             <p>Choose the part you play in football.</p>
           </div>
           <GuideRoles />
@@ -160,7 +166,9 @@ export default function GuidePage() {
         <section id="plans">
           <div className={s.sectionLead}>
             <span className={s.eyebrow}>04 / THE OPTIONS</span>
-            <h2 data-route-reveal="">Plans</h2>
+            <h2 data-route-reveal="">
+              Launch <ScriptAccent>plans.</ScriptAccent>
+            </h2>
             <p>Grouped by Creators, Clubs and Pros — compare every tier on one table.</p>
             <a className={`${s.exampleLink} ${s.diagonalLink}`} href="/plans-and-fees#plans">
               See the full comparison <span aria-hidden="true">↗</span>
@@ -201,7 +209,9 @@ export default function GuidePage() {
         <section id="fees">
           <div className={s.sectionLead}>
             <span className={s.eyebrow}>05 / THE COST</span>
-            <h2 data-route-reveal="">Fees</h2>
+            <h2 data-route-reveal="">
+              Clear <ScriptAccent>fees.</ScriptAccent>
+            </h2>
             <p>Three headline numbers to know before you start.</p>
             <a className={`${s.exampleLink} ${s.diagonalLink}`} href="/plans-and-fees#fees">
               Open the fee calculator &amp; full table <span aria-hidden="true">↗</span>
@@ -244,7 +254,9 @@ export default function GuidePage() {
         <section id="faq">
           <div className={s.sectionLead}>
             <span className={s.eyebrow}>06 / THE DETAILS</span>
-            <h2 data-route-reveal="">FAQ</h2>
+            <h2 data-route-reveal="">
+              Common <ScriptAccent>questions.</ScriptAccent>
+            </h2>
             <p>Straight answers on PLY, refunds, under-18 safety and payouts.</p>
           </div>
           <div>

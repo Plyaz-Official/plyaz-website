@@ -116,7 +116,7 @@ export function GuideHeroStory() {
                       playsInline
                       preload="metadata"
                     />
-                    <span className="guide-clip-telemetry">1ST TOUCH · TURN</span>
+                    <span className="guide-clip-telemetry">1ST TOUCH / TURN</span>
                   </div>
                   <div className="guide-hero-card-foot">
                     <span>Match footage</span>

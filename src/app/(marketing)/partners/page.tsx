@@ -121,7 +121,7 @@ export default function Partners() {
           <div>
             <span className="eyebrow">MON → THU → SAT</span>
             <h2 id="club-options" data-route-reveal="">
-              A week at the club.
+              A week <ScriptAccent>at the club.</ScriptAccent>
             </h2>
           </div>
           <p className="club-showcase-intro" data-route-reveal="">
@@ -132,7 +132,9 @@ export default function Partners() {
       </section>
 
       <section className="wrap club-plans" id="club-plans">
-        <h2 data-route-reveal="">Club plans</h2>
+        <h2 data-route-reveal="">
+          Club <ScriptAccent>plans.</ScriptAccent>
+        </h2>
         <div>
           {plans
             .flatMap(plan => (plan.campaign ? [{ ...plan, campaign: plan.campaign }] : []))
@@ -163,7 +165,7 @@ export default function Partners() {
 
         <div className="club-plan-nudge" data-route-reveal="">
           <div className="club-plan-nudge-copy">
-            <span>UPGRADE BREAK-EVEN · €{rates.clubGrowthBreakEvenEUR.toLocaleString("en-GB")}/MONTH</span>
+            <span>UPGRADE BREAK-EVEN / €{rates.clubGrowthBreakEvenEUR.toLocaleString("en-GB")}/MONTH</span>
             <p>
               <strong>Club Growth (€59/month)</strong> cuts the campaign fee from 10% to 7.5% — paying for itself once your club raises{" "}
               <strong>€{rates.clubGrowthBreakEvenEUR.toLocaleString("en-GB")} in a month</strong>, with 16 monthly message credits included.

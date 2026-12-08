@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ScriptAccent } from "@/components/ScriptAccent";
 import { formatPrice, plans, rates, topUpPreviewPLY } from "@/data/launch";
 import s from "./launch.module.css";
 
@@ -45,7 +46,7 @@ export function Costs() {
         <div className={s.costsHead}>
           <div>
             <h2 id="home-costs-title" className={s.heading} data-route-reveal="">
-              What it costs
+              What it <ScriptAccent>costs.</ScriptAccent>
             </h2>
             <p className={s.costsSub}>Hover or tap a tile to preview the numbers behind each rate.</p>
           </div>
@@ -65,6 +66,17 @@ export function Costs() {
                 key={tile.href}
                 className={s.costTile}
                 data-flipped={isFlipped ? "true" : undefined}
+                onPointerMove={event => {
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  const x = (event.clientX - rect.left) / rect.width - 0.5;
+                  const y = (event.clientY - rect.top) / rect.height - 0.5;
+                  event.currentTarget.style.setProperty("--rx", `${(-y * 6).toFixed(2)}deg`);
+                  event.currentTarget.style.setProperty("--ry", `${(x * 7).toFixed(2)}deg`);
+                }}
+                onPointerLeave={event => {
+                  event.currentTarget.style.setProperty("--rx", "0deg");
+                  event.currentTarget.style.setProperty("--ry", "0deg");
+                }}
                 onClick={event => {
                   if ((event.target as Element).closest("a")) return;
                   setFlipped(prev => (prev === index ? null : index));
@@ -95,7 +107,7 @@ export function Costs() {
                   </div>
 
                   <div className={s.costFaceBack}>
-                    <span className={s.costBackLabel}>{tile.label} · {tile.value}</span>
+                    <span className={s.costBackLabel}>{tile.label} / {tile.value}</span>
                     <p>{tile.context}</p>
                     <div className={s.costMeter} aria-hidden="true">
                       <span style={{ width: `${tile.meterPct}%` }} />
