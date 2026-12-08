@@ -132,13 +132,13 @@ summary:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 52px;
-  padding: 12px 24px;
+  min-height: 48px;
+  padding: 11px 22px;
   border: 1px solid transparent;
   background: var(--ink);
   color: white;
   border-radius: 4px;
-  font-size: 1rem;
+  font-size: .94rem;
   font-weight: 600;
   line-height: 1.25;
 }
@@ -313,8 +313,8 @@ body {font-size:1rem;line-height:1.5}
 .mast .nav-join {background:transparent;color:var(--ink);border:1px solid var(--ink);font-weight:500;font-size:.875rem;min-height:44px;white-space:nowrap;transition:background var(--t-fast),color var(--t-fast)}
 .mast .nav-join:hover {background:var(--ink);color:var(--paper)}
 @media(min-width:961px){
-  .button{min-height:56px;padding:14px 30px;font-size:1rem}
-  .mast .nav-join{min-height:50px;padding-inline:1.35rem;font-size:.94rem}
+  .button{min-height:64px;padding:16px 36px;font-size:1.1rem}
+  .mast .nav-join{min-height:54px;padding-inline:1.55rem;font-size:1rem}
 }
 .mobile-nav {display:none}
 .page-curtain {position:fixed;inset:0;z-index:110;display:grid;place-items:center;overflow:hidden;pointer-events:none;background:var(--ink)}
@@ -324,9 +324,9 @@ body {font-size:1rem;line-height:1.5}
   .desktop-nav {display:none}
   .mast-logo {grid-area:1/2}
   .mast-actions {grid-area:1/3}
-  .mast .nav-join {min-height:48px;font-size:.8rem;padding-inline:.75rem}
+  .mast .nav-join {font-size:.75rem;padding-inline:.65rem}
   .mobile-nav {display:block;grid-area:1/1;justify-self:start}
-  .mobile-nav summary {list-style:none;display:grid;place-content:center;gap:6px;width:48px;height:48px}
+  .mobile-nav summary {list-style:none;display:grid;place-content:center;gap:6px;width:44px;height:44px}
   .mobile-nav summary::-webkit-details-marker {display:none}
   .mobile-nav summary i {display:block;height:1.5px;width:23px;background:var(--ink);transition:transform var(--t-base) var(--ease-expo)}
   .mobile-nav[open] summary i:first-child {transform:translateY(3.75px) rotate(45deg)}

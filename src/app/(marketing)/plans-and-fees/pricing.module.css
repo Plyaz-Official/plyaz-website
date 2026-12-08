@@ -78,7 +78,7 @@
   .comparisonScroll{display:none}
   .mobileComparison{display:block}
   .planSwitch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--color-obsidian);padding:3px;gap:3px}
-  .planSwitch button{min-height:50px;padding:.7rem .4rem;font-size:.9rem;font-weight:650;line-height:1.2;text-align:center}
+  .planSwitch button{min-height:44px;padding:.65rem .4rem;font-size:.83rem;font-weight:650;line-height:1.2;text-align:center}
   .planSwitch button[aria-pressed="true"]{background:var(--color-obsidian);color:var(--color-white)}
   .planSwitch button:focus-visible{outline:2px solid var(--color-flame-2);outline-offset:2px}
   .mobilePlanDetails{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap;padding:1.4rem 0;border-bottom:1px solid var(--rule)}

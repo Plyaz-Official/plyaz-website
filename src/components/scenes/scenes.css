@@ -109,8 +109,8 @@
 .club-demo .club-frame{aspect-ratio:1.55}
 @media(max-width:860px){.club-demo{grid-template-columns:1fr}}
 @media(max-width:767px){
- .example-select button{min-height:48px;padding:.6rem 1rem;font-size:.875rem}
- .guide-track-controls button{width:48px;height:48px}
+ .example-select button{min-height:44px;padding:.55rem .85rem;font-size:.83rem}
+ .guide-track-controls button{width:44px;height:44px}
  .guide-mobile-select{display:flex}
  .guide-track{position:relative;gap:12px;padding-inline-end:12%;scroll-snap-type:x mandatory}
  .guide-track>div{flex:0 0 90%;min-width:0}
