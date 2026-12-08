@@ -651,8 +651,8 @@ html {scrollbar-color:var(--color-stone) transparent;caret-color:var(--color-fla
 .club-opening h1 em{display:block;margin-top:.07em}
 .club-opening p{max-width:37ch;margin:var(--space-lg) 0}
 .club-opening-frame,.partner-still{overflow:hidden;background:var(--color-neutral-line)}
-.club-opening-frame img,.partner-still img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.partner-still img{aspect-ratio:16/11}
+.club-opening-frame img,.partner-still img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;filter:contrast(1.04) saturate(.94)}
+.partner-still img{aspect-ratio:4/3}
 .club-plan-facts{margin-block:var(--space-md)}
 .club-plan-facts>div{display:flex;justify-content:space-between;gap:var(--space-md);padding:.7rem 0;border-top:1px solid var(--rule)}
 .club-plan-facts dt{color:var(--color-graphite)}

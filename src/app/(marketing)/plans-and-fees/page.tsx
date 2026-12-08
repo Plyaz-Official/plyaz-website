@@ -96,16 +96,7 @@ export default function PricingPage() {
             <div className={s.groupIntro}>
               <span className={s.eyebrow}>01 / CREATORS</span>
               <h3>Creators</h3>
-              <p>Start free as an athlete or creator, then upgrade when monthly earnings pass the break-even point.</p>
-              <div className={s.breakEvenNote}>
-                <span>BREAK-EVEN AT €{rates.creatorBreakEvenEUR}/MONTH</span>
-                <p>
-                  Creator Premium (€29/month) cuts the platform cut from {rates.freeCreatorCut}% to {creatorPlan.creatorCut}%, so it pays for itself once you earn above <strong>€{rates.creatorBreakEvenEUR}/month</strong>.
-                </p>
-                <div className={s.orangeBar} aria-hidden="true">
-                  <span style={{ width: "82%" }} />
-                </div>
-              </div>
+              <p>Start free as an athlete or creator, then upgrade to Creator Premium (€29/mo, 3% cut) once earnings pass €{rates.creatorBreakEvenEUR}/month.</p>
               <a className={s.textLink} href={signupUrl("athlete")}>
                 Start as an athlete ↗
               </a>
@@ -133,16 +124,7 @@ export default function PricingPage() {
             <div className={s.groupIntro}>
               <span className={s.eyebrow}>02 / CLUBS</span>
               <h3>Clubs</h3>
-              <p>Compare campaign limits, milestone fees and monthly outreach credits.</p>
-              <div className={s.breakEvenNote}>
-                <span>BREAK-EVEN AT €{rates.clubGrowthBreakEvenEUR.toLocaleString("en-GB")}/MONTH</span>
-                <p>
-                  Club Growth (€59/month) cuts the campaign fee from 10% to 7.5%, paying for itself once a club raises <strong>€{rates.clubGrowthBreakEvenEUR.toLocaleString("en-GB")} in a month</strong>.
-                </p>
-                <div className={s.orangeBar} aria-hidden="true">
-                  <span style={{ width: "76%" }} />
-                </div>
-              </div>
+              <p>Compare campaign limits, milestone fees, and outreach credits — Club Growth (€59/mo) pays for itself above €{rates.clubGrowthBreakEvenEUR.toLocaleString("en-GB")}/month.</p>
               <a className={s.textLink} href="/partners#club-options">
                 See how clubs use PLYAZ ↗
               </a>
@@ -184,7 +166,7 @@ export default function PricingPage() {
           </div>
         </section>
 
-        <section id="calculator" aria-labelledby="calculator-title">
+        <section id="calculator" className={s.obsidianBand} aria-labelledby="calculator-title">
           <div className={s.sectionHead}>
             <div>
               <span className={s.eyebrow}>02 / THE ESTIMATE</span>

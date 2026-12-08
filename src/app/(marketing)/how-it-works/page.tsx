@@ -47,13 +47,6 @@ export default function GuidePage() {
             <h1 data-route-reveal="">
               How PLYAZ <ScriptAccent>works.</ScriptAccent>
             </h1>
-            <div className={s.plyCallout}>
-              <span className={s.plyPill}>PLY</span>
-              <p>
-                <strong>1 PLY = €{rates.plyEUR.toFixed(2)}</strong> — the in-app unit fans use for messages and tips.{" "}
-                <span>€10 top-up → {topUpPreviewPLY(10)} PLY after the {rates.topUp}% card fee.</span>
-              </p>
-            </div>
           </div>
           <div className={s.introActions} data-route-reveal="group">
             <p>Follow a player, find a club or fund the next game.</p>
@@ -96,7 +89,7 @@ export default function GuidePage() {
           </JourneyTrack>
         </section>
 
-        <section id="features" className={s.features}>
+        <section id="features" className={`${s.features} ${s.obsidianBand}`}>
           <div className={s.sectionLead}>
             <span className={s.eyebrow}>02 / IN ACTION</span>
             <h2 data-route-reveal="">
@@ -157,6 +150,13 @@ export default function GuidePage() {
             </a>
           </div>
           <div id="fees">
+            <div className={s.plyCallout}>
+              <span className={s.plyPill}>PLY</span>
+              <p>
+                <strong>1 PLY = €{rates.plyEUR.toFixed(2)}</strong> — the in-app unit fans use for messages and tips.{" "}
+                <span>€10 top-up → {topUpPreviewPLY(10)} PLY after the {rates.topUp}% card fee.</span>
+              </p>
+            </div>
             <dl className={s.ratePreview}>
               <div id="plan-creator-premium">
                 <dt>Creators &amp; Athletes</dt>

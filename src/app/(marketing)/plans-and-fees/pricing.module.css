@@ -34,11 +34,14 @@
 
 .content{padding-top:clamp(2.5rem,5vw,4.5rem);padding-bottom:var(--section-space)}
 .content>section{scroll-margin-top:calc(var(--masthead-h) + 5rem)}
-.content>section+section{margin-top:clamp(5rem,9vw,8.5rem)}
-.sectionHead{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1.5rem;border-bottom:1px solid var(--rule);padding-bottom:1.4rem}
-.sectionHead .eyebrow{margin-bottom:1.1rem}
+.content>section+section{margin-top:clamp(4rem,8vw,6rem)}
+.obsidianBand{position:relative;background:var(--color-obsidian);color:var(--color-white);box-shadow:0 0 0 100vmax var(--color-obsidian);clip-path:inset(0 -100vmax);padding-block:clamp(4rem,7vw,6rem);--ink:var(--color-white);--paper:var(--color-obsidian);--rule:rgba(255,255,255,.18);--color-graphite:rgba(255,255,255,.72);--color-charcoal:rgba(255,255,255,.86)}
+.obsidianBand .eyebrow{color:var(--color-flame-1)}
+.obsidianBand .calculatorIntro{color:rgba(255,255,255,.78)}
+.sectionHead{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1.5rem;border-bottom:1px solid var(--rule);padding-bottom:1.5rem}
+.sectionHead .eyebrow{margin-bottom:1rem}
 .sectionHead h2{font-size:clamp(2.8rem,5.8vw,5.6rem);font-weight:700;letter-spacing:-.05em;line-height:1;margin:0}
-.planGroup,.feeGroup{display:grid;grid-template-columns:minmax(13rem,.82fr) minmax(0,1.46fr);gap:clamp(2rem,5vw,5.5rem);padding-block:clamp(3rem,5vw,5rem);border-bottom:1px solid var(--rule);scroll-margin-top:calc(var(--masthead-h) + 5.2rem)}
+.planGroup,.feeGroup{display:grid;grid-template-columns:minmax(13rem,.82fr) minmax(0,1.46fr);gap:clamp(2rem,4vw,4rem);padding-block:clamp(3rem,5vw,4.5rem);border-bottom:1px solid var(--rule);scroll-margin-top:calc(var(--masthead-h) + 5.2rem)}
 .groupIntro .eyebrow{color:var(--color-graphite);margin-bottom:clamp(.8rem,1.8vw,1.5rem)}
 .groupIntro h3,.feeGroup h3{font-size:clamp(2rem,3.6vw,3.5rem);line-height:1.04;font-weight:700;letter-spacing:-.045em;margin:0}
 .groupIntro>p,.feeGroup p{margin:.9rem 0 0;color:var(--color-graphite);line-height:1.55;max-width:34ch}
