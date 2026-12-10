@@ -1,43 +1,62 @@
 import type { Metadata } from "next";
 import { ClosingFrame } from "@/components/FinalFrame";
-import { GuideIndex } from "@/components/launch/GuideIndex";
-import { GuideScenes } from "@/components/scenes/GuideScenes";
 import { DisclosureAnchor } from "@/components/launch/DisclosureAnchor";
-import { GuideHeroStory } from "@/components/launch/GuideHeroStory";
-import { GuideRoles } from "@/components/launch/GuideRoles";
-import { JourneyTrack } from "@/components/launch/JourneyTrack";
+import { GuideDock, GuideRoleDeck } from "@/components/launch/GuideRoleDeck";
 import { ScriptAccent } from "@/components/ScriptAccent";
-import {
-  availability,
-  faq,
-  features,
-  rates,
-  signupUrl,
-  topUpPreviewPLY,
-  urls,
-} from "@/data/launch";
+import { faq, plans, rates, signupUrl, urls } from "@/data/launch";
 import s from "./guide.module.css";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/how-it-works" },
   title: "How PLYAZ works",
-  description: "Explore six football roles, compare plans and see what it costs to message, fund a campaign or withdraw earnings on PLYAZ.",
+  description:
+    "Four connected steps, six football roles, and transparent milestone funding on PLYAZ.",
 };
 
-const sections = [
-  { id: "journey", label: "Journey" },
-  { id: "features", label: "Features" },
-  { id: "roles", label: "Roles" },
-  { id: "plans", label: "Plans & Fees" },
-  { id: "faq", label: "FAQ" },
-];
+const flowReel = [
+  {
+    num: "01",
+    badge: "ROLE SETUP",
+    title: "Pick your role",
+    text: "Sign up free in two minutes and land on a workspace built for your role.",
+    image: "/media/role-player.webp",
+    alt: "Football player preparing on the pitch",
+  },
+  {
+    num: "02",
+    badge: "VERIFIED CLIP",
+    title: "Share match footage",
+    text: "Post clips from real games so scouts and managers see your movement.",
+    image: "/media/step-verified.webp",
+    alt: "Footballer in match action",
+  },
+  {
+    num: "03",
+    badge: "TRIAL INVITE",
+    title: "Open direct talks",
+    text: "Attach clips and availability directly to recruiting clubs—no buried DMs.",
+    image: "/media/role-club.webp",
+    alt: "Coach talking with a player by the touchline",
+  },
+  {
+    num: "04",
+    badge: "WALLET FUNDED",
+    title: "Fund clear milestones",
+    text: "Supporters back trials, kit, or away travel in PLY straight to your wallet.",
+    image: "/media/step-backed.webp",
+    alt: "Football squad huddling together before kick-off",
+  },
+] as const;
 
-const faqGroups = [
-  { title: "PLY & payments", slugs: ["ply", "refunds", "staff", "receipts"] },
-  { title: "Safety & accounts", slugs: ["under-18", "sign-in", "privacy"] },
-];
+const coreFaqSlugs = ["ply", "refunds", "under-18", "staff", "receipts"] as const;
+const clubGrowth = plans.find(p => p.slug === "club-growth")!;
+const clubGrowthPrice = clubGrowth.price.kind === "monthly" ? clubGrowth.price.euros : 59;
 
 export default function GuidePage() {
+  const coreFaqs = faq.filter(item =>
+    (coreFaqSlugs as readonly string[]).includes(item.slug),
+  );
+
   return (
     <>
       <header className={s.intro}>
@@ -49,198 +68,128 @@ export default function GuidePage() {
             </h1>
           </div>
           <div className={s.introActions} data-route-reveal="group">
-            <p>Follow a player, find a club or fund the next game.</p>
-            <GuideHeroStory />
-            <div className={s.introLinks}>
-              <a className={`${s.exampleLink} ${s.downLink}`} href="#roles">
-                Find your role <span aria-hidden="true">↓</span>
+            <p>
+              Post match footage, get seen by clubs and scouts, and fund your season in clear milestones.
+            </p>
+            <div className={s.introCtaRow}>
+              <a className="button hot" href={signupUrl()}>
+                Join PLYAZ
               </a>
               <a className={`${s.exampleLink} ${s.diagonalLink}`} href="/plans-and-fees">
-                Compare plans and fees <span aria-hidden="true">↗</span>
+                Compare plans &amp; fees <span aria-hidden="true">↗</span>
               </a>
             </div>
+            <dl className={s.quickStats}>
+              <div>
+                <dt>Roles</dt>
+                <dd className="scoreboard-num">06</dd>
+              </div>
+              <div>
+                <dt>To start</dt>
+                <dd className="scoreboard-num">€0</dd>
+              </div>
+              <div>
+                <dt>Fan unit</dt>
+                <dd className="scoreboard-num">€{rates.plyEUR.toFixed(2)}</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </header>
 
-      <GuideIndex sections={sections} className={s.sectionNav} />
-
       <div className={`wrap ${s.guide}`}>
         <DisclosureAnchor />
 
-        <section id="journey" className={s.journey}>
-          <div className={s.sectionLead}>
-            <span className={s.eyebrow}>01 / THE JOURNEY</span>
-            <h2 data-route-reveal="">
-              Four steps <ScriptAccent>into the game.</ScriptAccent>
-            </h2>
+        <section id="journey" className={s.flowSection}>
+          <div className={s.flowHeader}>
+            <div>
+              <span className={s.eyebrow} style={{ color: "var(--color-flame-2)", marginBottom: "0.85rem" }}>
+                01 / THE FLOW
+              </span>
+              <h2 data-route-reveal="">
+                Four steps <ScriptAccent>into the game.</ScriptAccent>
+              </h2>
+            </div>
+            <p className={s.flowIntro}>
+              From your first match clip to a funded away trip or trial invite—four connected moments, zero bloat.
+            </p>
           </div>
-          <p className={s.journeyIntro}>
-            From opening an account to funding a real milestone, the whole flow connects in four steps.
-          </p>
-          <JourneyTrack className={s.journeyTrack}>
-            {features.map((feature, index) => (
-              <article key={feature.title} className={s.journeyStep}>
-                <span className={s.itemNumber}>0{index + 1}</span>
-                <h3>{feature.title}</h3>
-                <p>{feature.text}</p>
+
+          <div className={s.flowReel} data-route-reveal="group">
+            {flowReel.map(step => (
+              <article key={step.num} className={s.flowCard}>
+                <img src={step.image} alt={step.alt} loading="lazy" />
+                <div className={s.flowCardScrim} aria-hidden="true" />
+                <div className={s.flowCardTop}>
+                  <span className={s.flowCardNum}>{step.num}</span>
+                  <span className={s.flowCardPill}>{step.badge}</span>
+                </div>
+                <div className={s.flowCardBody}>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </div>
               </article>
             ))}
-          </JourneyTrack>
+          </div>
         </section>
 
-        <section id="features" className={`${s.features} ${s.obsidianBand}`}>
-          <div className={s.sectionLead}>
-            <span className={s.eyebrow}>02 / IN ACTION</span>
-            <h2 data-route-reveal="">
-              Platform <ScriptAccent>features.</ScriptAccent>
-            </h2>
-          </div>
-          <div className={s.sectionCopy} data-route-reveal="group">
-            <h3 id="product-example" tabIndex={-1}>
-              An introduction, then an away coach funded.
-            </h3>
-            <p>
-              Beyond individual trials, agents introduce players directly to clubs and squads fund matchday travel in clear milestones.
+        <section id="roles" className={`${s.rolesBand} ${s.obsidianBand}`}>
+          <div className={s.rolesBandHead}>
+            <div>
+              <span className={s.eyebrow}>02 / SIX ROLES · DRAG OR CLICK</span>
+              <h2 data-route-reveal="">
+                Pick your <ScriptAccent>position.</ScriptAccent>
+              </h2>
+            </div>
+            <p className={s.rolesBandCopy}>
+              Swipe or click any card to inspect what each role can do, how money moves, and where to start.
             </p>
           </div>
-          <div className={s.productStage} data-route-reveal="frame">
-            <div className={s.stageTop}>
-              <span>AGENT → CLUB → SQUAD WALLET</span>
-              <span>PLYAZ / IN ACTION</span>
-            </div>
-            <ol className={s.storyIndex} aria-label="Three product moments">
-              <li>
-                <span>01</span>
-                <strong>Feed</strong>
-              </li>
-              <li>
-                <span>02</span>
-                <strong>Messages</strong>
-              </li>
-              <li>
-                <span>03</span>
-                <strong>Wallet</strong>
-              </li>
-            </ol>
-            <GuideScenes />
-          </div>
-        </section>
-
-        <section id="roles">
-          <div className={s.sectionLead}>
-            <span className={s.eyebrow}>03 / THE PEOPLE</span>
-            <h2 data-route-reveal="">
-              Six <ScriptAccent>roles.</ScriptAccent>
-            </h2>
-            <p>Choose the part you play in football.</p>
-          </div>
-          <GuideRoles />
-        </section>
-
-        <section id="plans">
-          <div className={s.sectionLead}>
-            <span className={s.eyebrow}>04 / THE COST</span>
-            <h2 data-route-reveal="">
-              Plans &amp; <ScriptAccent>fees.</ScriptAccent>
-            </h2>
-            <p>Start free as an athlete, fan or ambassador — or compare every tier and calculate net payouts on the pricing page.</p>
-            <a className={`${s.exampleLink} ${s.diagonalLink}`} href="/plans-and-fees">
-              Open full plans &amp; fee calculator <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <div id="fees">
-            <div className={s.plyCallout}>
-              <span className={s.plyPill}>PLY</span>
-              <p>
-                <strong>1 PLY = €{rates.plyEUR.toFixed(2)}</strong> — the in-app unit fans use for messages and tips.{" "}
-                <span>€10 top-up → {topUpPreviewPLY(10)} PLY after the {rates.topUp}% card fee.</span>
-              </p>
-            </div>
-            <dl className={s.ratePreview}>
-              <div id="plan-creator-premium">
-                <dt>Creators &amp; Athletes</dt>
-                <dd className="scoreboard-num">€0 → €29</dd>
-                <small>Free (10% cut) or €29/mo (3% cut)</small>
-              </div>
-              <div id="plan-club-starter">
-                <dt>Clubs</dt>
-                <dd className="scoreboard-num">€25 → €59</dd>
-                <small>Starter (10% fee) or Growth (7.5% fee)</small>
-              </div>
-              <div id="fee-fan-messages">
-                <dt>Fan message rate</dt>
-                <dd className="scoreboard-num">{rates.athleteMessagePLY} PLY</dd>
-                <small>1 PLY = €{rates.plyEUR.toFixed(2)} · {rates.topUp}% top-up fee</small>
-              </div>
-            </dl>
-            <div className={s.feeProgressCard}>
-              <div>
-                <span>MILESTONE PAYOUTS &amp; WITHDRAWALS</span>
-                <b>€{rates.minimumCashOutEUR} minimum cash-out · {rates.cashOutPercent}% withdrawal fee</b>
-              </div>
-              <div className={s.orangeBar} aria-hidden="true">
-                <span style={{ width: "100%" }} />
-              </div>
-            </div>
-            <p className={s.feeNote}>
-              Full attachment rates, VAT rules, referral commissions and a live payout calculator are on{" "}
-              <a href="/plans-and-fees#calculator">Plans &amp; fees</a>.
-            </p>
+          <div className={s.rolesDeckWrap}>
+            <GuideRoleDeck />
           </div>
         </section>
 
         <section id="faq">
           <div className={s.sectionLead}>
-            <span className={s.eyebrow}>05 / THE DETAILS</span>
+            <span className={s.eyebrow}>03 / STRAIGHT ANSWERS</span>
             <h2 data-route-reveal="">
               Common <ScriptAccent>questions.</ScriptAccent>
             </h2>
-            <p>Straight answers on PLY, refunds, under-18 safety and payouts.</p>
+            <p>PLY, refunds, under-18 safeguarding, and payout protection.</p>
+            <div className={s.plansBridge}>
+              <span className={s.eyebrow}>PLANS &amp; PAYOUTS</span>
+              <strong>Free → €{clubGrowthPrice}/mo</strong>
+              <p>Athletes &amp; Club Starter are free. Estimate exact net payouts with the live calculator.</p>
+              <a className={`${s.exampleLink} ${s.diagonalLink}`} href="/plans-and-fees#calculator">
+                Open fee calculator <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
           <div>
-            {faqGroups.map(group => (
-              <div className={s.faqGroup} key={group.title}>
-                <h3>{group.title}</h3>
-                {faq
-                  .filter(item => group.slugs.includes(item.slug))
-                  .map(item => (
-                    <details id={`faq-${item.slug}`} key={item.slug}>
-                      <summary>{item.title}</summary>
-                      <div className={s.body}>
-                        <p>{item.text}</p>
-                      </div>
-                    </details>
-                  ))}
-              </div>
-            ))}
             <div className={s.faqGroup}>
-              <h3>Launch availability</h3>
-              <details id="launch-availability">
-                <summary>What is switched off at launch?</summary>
-                <div className={s.body}>
-                  {availability.map(item => (
-                    <p key={item.name}>
-                      {item.name}{" "}
-                      {item.status === "switched-off"
-                        ? "are built and switched off at launch."
-                        : "are unavailable at launch."}
-                    </p>
-                  ))}
-                </div>
-              </details>
+              {coreFaqs.map(item => (
+                <details id={`faq-${item.slug}`} key={item.slug}>
+                  <summary>{item.title}</summary>
+                  <div className={s.body}>
+                    <p>{item.text}</p>
+                  </div>
+                </details>
+              ))}
             </div>
             <p className={s.help}>
-              <a href={urls.supportEmail}>Contact PLYAZ support</a>
+              Still have a question? <a href={urls.supportEmail}>Contact PLYAZ support ↗</a>
             </p>
           </div>
         </section>
       </div>
 
+      <GuideDock />
+
       <ClosingFrame
         title="Find your place"
         accent="in football."
-        description="Choose your role on PLYAZ and land directly on your setup."
+        description="Choose your role on PLYAZ and land directly on your tailored setup."
         primary={{ label: "Join PLYAZ", href: signupUrl() }}
         secondary={{ label: "Compare plans & fees", href: "/plans-and-fees" }}
       />

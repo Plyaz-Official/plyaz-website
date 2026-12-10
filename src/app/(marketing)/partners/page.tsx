@@ -1,21 +1,27 @@
 import { ClubScenes } from "@/components/scenes/ClubScenes";
 import { ClosingFrame } from "@/components/FinalFrame";
-import { PartnershipForm } from "@/components/launch/PartnershipForm";
-import { PartnerArcShowcase } from "@/components/scenes/PartnerArcShowcase";
-import { formatPrice, plans, rates, signupUrl } from "@/data/launch";
+import { PartnersDock } from "@/components/launch/PartnersDock";
+import { formatPrice, plans, rates, signupUrl, urls } from "@/data/launch";
 import { ScriptAccent } from "@/components/ScriptAccent";
 
 export const metadata = {
   alternates: { canonical: "/partners" },
   title: "Clubs & partners",
-  description: "Support players after academy release, post squad vacancies with clear training details, and fund club milestones on PLYAZ.",
+  description:
+    "Post squad vacancies, invite players from verified match clips, fund away travel in milestones, and support released academy players.",
 };
 
 const partners = [
-  ["rise-logo", "RISE"],
-  ["arden-logo", "Arden University Enterprise Incubator"],
-  ["gs-loggo", "Grant Sports"],
-];
+  { file: "rise-logo", name: "RISE", role: "Player Aftercare" },
+  { file: "arden-logo", name: "Arden University", role: "Enterprise Incubator" },
+  { file: "gs-loggo", name: "Grant Sports", role: "Football Representation" },
+] as const;
+
+const partnerDeliverables = [
+  { label: "01 / CLIP ARCHIVE", text: "Released scholars keep verified match clips visible after leaving academy walls." },
+  { label: "02 / CLUB REACH", text: "Direct introductions to Step 3–6 managers and university programmes." },
+  { label: "03 / ZERO ADMIN", text: "Player-care teams direct scholars to PLYAZ with no extra operational overhead." },
+] as const;
 
 export default function Partners() {
   const clubSignup = signupUrl("club");
@@ -24,17 +30,14 @@ export default function Partners() {
     <>
       <section className="club-hero" aria-labelledby="club-hero-title">
         <div className="club-hero-stage">
-          <picture>
-            <source media="(max-width: 699px) and (orientation: portrait)" srcSet="/media/hero-tunnel-mobile.webp" />
-            <img
-              className="club-hero-photo"
-              src="/media/hero-tunnel.webp"
-              width={1672}
-              height={941}
-              alt="Floodlit stadium tunnel opening onto a football pitch"
-              fetchPriority="high"
-            />
-          </picture>
+          <img
+            className="club-hero-photo"
+            src="/media/partners-hero.jpg"
+            width={1600}
+            height={900}
+            alt="Floodlit football stadium technical area and wet turf at night"
+            fetchPriority="high"
+          />
           <div className="club-hero-scrim" aria-hidden="true" />
 
           <div className="club-hero-topline" aria-hidden="true">
@@ -48,14 +51,14 @@ export default function Partners() {
                 Run your club <ScriptAccent>on PLYAZ.</ScriptAccent>
               </h1>
               <p>
-                Publish position vacancies, invite players straight from their match footage and fund away travel in milestones.
+                Publish position vacancies, invite players straight from their match footage, and fund away travel in clear milestones.
               </p>
               <div className="actions">
                 <a className="button hot" href={clubSignup}>
-                  Start with Club Starter
+                  Start Club Starter (Free)
                 </a>
-                <a className="club-hero-link" href="#club-plans">
-                  Compare club plans <span aria-hidden="true">↓</span>
+                <a className="club-hero-link" href="#club-options">
+                  See how clubs use it <span aria-hidden="true">↓</span>
                 </a>
               </div>
             </div>
@@ -74,22 +77,107 @@ export default function Partners() {
 
       <section className="partner-proof" aria-label="PLYAZ partners">
         <div className="wrap partner-proof-inner">
-          <span className="partner-proof-label">BACKED BY THE FOOTBALL COMMUNITY</span>
-          <div className="partner-proof-marquee">
-            <div className="partner-proof-track">
-              {[false, true].map(copy => (
-                <div className="partner-proof-set" key={String(copy)} aria-hidden={copy || undefined}>
-                  {partners.map(([file, name]) => (
-                    <img key={file} src={`/media/${file}.webp`} alt={copy ? "" : name} width={160} height={54} loading="lazy" decoding="async" />
-                  ))}
+          <span className="eyebrow partner-proof-label">BACKED BY THE FOOTBALL COMMUNITY</span>
+          <div className="partner-bar-grid">
+            {partners.map(({ file, name, role }) => (
+              <div className="partner-bar-item" key={file}>
+                <img src={`/media/${file}.webp`} alt={name} width={140} height={48} loading="lazy" decoding="async" />
+                <div className="partner-bar-meta">
+                  <strong>{name}</strong>
+                  <span>{role}</span>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="wrap after-release-spread" aria-labelledby="after-release-title">
+      <section className="wrap club-showcase" aria-labelledby="club-options">
+        <div className="club-showcase-head">
+          <div>
+            <span className="eyebrow">01 / MON → THU → SAT</span>
+            <h2 id="club-options" data-route-reveal="">
+              A week <ScriptAccent>at the club.</ScriptAccent>
+            </h2>
+          </div>
+          <p className="club-showcase-intro" data-route-reveal="">
+            Click left or right on the frame—or tap any position on Monday’s tactics board—to see recruitment and milestone funding in action.
+          </p>
+        </div>
+        <ClubScenes />
+      </section>
+
+      <section className="club-plans-obsidian" id="club-plans">
+        <div className="wrap club-plans">
+          <span className="eyebrow" style={{ color: "var(--color-flame-1)", marginBottom: "0.75rem" }}>
+            02 / CLUB PRICING
+          </span>
+          <h2 data-route-reveal="">
+            Club <ScriptAccent>plans.</ScriptAccent>
+          </h2>
+          <div className="club-plans-grid">
+            {plans
+              .flatMap(plan => (plan.campaign ? [{ ...plan, campaign: plan.campaign }] : []))
+              .map(plan => (
+                <article key={plan.slug} className={plan.slug === "club-growth" ? "club-plan-growth" : undefined}>
+                  <div className="club-plan-head">
+                    <h3>{plan.name}</h3>
+                    {plan.slug === "club-growth" && <span className="club-plan-pill">BEST ABOVE €2,360/MO</span>}
+                  </div>
+                  <strong className="scoreboard-num">{formatPrice(plan.price)}</strong>
+                  <dl className="club-plan-facts">
+                    <div>
+                      <dt>Campaign cap</dt>
+                      <dd>€{plan.campaign.cap.toLocaleString("en-GB")}</dd>
+                    </div>
+                    <div>
+                      <dt>Campaign fee</dt>
+                      <dd>{plan.campaign.fee}%</dd>
+                    </div>
+                    <div>
+                      <dt>Monthly message credits</dt>
+                      <dd>{plan.credits ?? "No included credits"}</dd>
+                    </div>
+                  </dl>
+                  <div className="club-plans-actions">
+                    <a className={`button ${plan.slug === "club-growth" ? "hot" : "club-plan-outline"}`} href={signupUrl("club")}>
+                      Start {plan.name} ↗
+                    </a>
+                    <a className="text-link" href={`/plans-and-fees#plan-${plan.slug}`}>
+                      Full fee breakdown
+                    </a>
+                  </div>
+                </article>
+              ))}
+          </div>
+
+          <div className="club-plan-nudge" data-route-reveal="">
+            <div className="club-plan-nudge-copy">
+              <span>UPGRADE BREAK-EVEN / €{rates.clubGrowthBreakEvenEUR.toLocaleString("en-GB")}/MONTH</span>
+              <p>
+                <strong>Club Growth (€59/month)</strong> cuts the campaign fee from 10% to 7.5% — paying for itself once your club raises{" "}
+                <strong>€{rates.clubGrowthBreakEvenEUR.toLocaleString("en-GB")} in a month</strong>, with 16 monthly message credits included.
+              </p>
+              <div className="club-breakeven-scale" aria-label="Club Growth break-even at €2,360 per month">
+                <div className="club-breakeven-track">
+                  <span className="club-breakeven-fill" style={{ width: "50%" }} />
+                  <i className="club-breakeven-pin" aria-hidden="true" />
+                </div>
+                <div className="club-breakeven-labels">
+                  <span>€0 · Starter (Free)</span>
+                  <b>€{rates.clubGrowthBreakEvenEUR.toLocaleString("en-GB")}/mo · Break-even</b>
+                  <span>Growth (€59/mo) →</span>
+                </div>
+              </div>
+            </div>
+            <a className="button hot club-compare-btn" href="/plans-and-fees#calculator">
+              Estimate net payout ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap after-release-spread" id="after-release" aria-labelledby="after-release-title">
         <div className="after-release-portrait" data-route-reveal="frame">
           <img
             src="/media/after-release.webp"
@@ -101,123 +189,32 @@ export default function Partners() {
           />
         </div>
         <div className="after-release-editorial" data-route-reveal="group">
-          <span className="eyebrow">AFTER ACADEMY RELEASE</span>
+          <span className="eyebrow">03 / ACADEMIES · EDUCATION · PLAYER CARE</span>
           <h2 id="after-release-title">
             Released at 18. <ScriptAccent>Not finished.</ScriptAccent>
           </h2>
           <p>
-            Every season, thousands of scholars leave academy pathways with years of football ahead of them. Most lose visibility overnight — not ability.
+            Every season, thousands of scholars leave academy pathways and lose visibility overnight—not ability. PLYAZ keeps them in view for recruiting clubs and education partners.
           </p>
-          <p>
-            PLYAZ gives recruiting clubs, education providers and player-care teams one place to watch verified clips, open training invitations and back a player’s next move.
-          </p>
-          <a className="text-link" href="#partnerships">
-            Work with PLYAZ on player aftercare ↓
-          </a>
-        </div>
-      </section>
-
-      <section className="wrap club-showcase" aria-labelledby="club-options">
-        <div className="club-showcase-head">
-          <div>
-            <span className="eyebrow">MON → THU → SAT</span>
-            <h2 id="club-options" data-route-reveal="">
-              A week <ScriptAccent>at the club.</ScriptAccent>
-            </h2>
-          </div>
-          <p className="club-showcase-intro" data-route-reveal="">
-            Click any glowing position on Monday’s tactics board, then step through Thursday’s invite and Saturday’s away travel fund.
-          </p>
-        </div>
-        <ClubScenes />
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem 1.75rem", alignItems: "center", marginTop: "1.75rem" }}>
-          <a className="button hot" href={signupUrl("club")}>
-            Post a vacancy on PLYAZ <span aria-hidden="true">↗</span>
-          </a>
-          <a className="text-link" href="#partnerships">
-            Multi-team or academy setup? Enquire below ↓
-          </a>
-        </div>
-      </section>
-
-      <PartnerArcShowcase />
-
-      <section className="wrap club-plans" id="club-plans">
-        <h2 data-route-reveal="">
-          Club <ScriptAccent>plans.</ScriptAccent>
-        </h2>
-        <div>
-          {plans
-            .flatMap(plan => (plan.campaign ? [{ ...plan, campaign: plan.campaign }] : []))
-            .map(plan => (
-              <article key={plan.slug}>
-                <h3>{plan.name}</h3>
-                <strong className="scoreboard-num">{formatPrice(plan.price)}</strong>
-                <dl className="club-plan-facts">
-                  <div>
-                    <dt>Campaign cap</dt>
-                    <dd>€{plan.campaign.cap.toLocaleString("en-GB")}</dd>
-                  </div>
-                  <div>
-                    <dt>Campaign fee</dt>
-                    <dd>{plan.campaign.fee}%</dd>
-                  </div>
-                  <div>
-                    <dt>Monthly message credits</dt>
-                    <dd>{plan.credits ?? "No included credits"}</dd>
-                  </div>
-                </dl>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem 1.25rem", alignItems: "center", marginTop: "0.5rem" }}>
-                  <a className="text-link" href={signupUrl("club")}>
-                    Start {plan.name} ↗
-                  </a>
-                  <a className="text-link" href={`/plans-and-fees#plan-${plan.slug}`}>
-                    Full fee breakdown
-                  </a>
-                </div>
-              </article>
+          <dl className="partner-deliverables">
+            {partnerDeliverables.map(item => (
+              <div key={item.label}>
+                <dt>{item.label}</dt>
+                <dd>{item.text}</dd>
+              </div>
             ))}
-        </div>
-
-        <div className="club-plan-nudge" data-route-reveal="">
-          <div className="club-plan-nudge-copy">
-            <span>UPGRADE BREAK-EVEN / €{rates.clubGrowthBreakEvenEUR.toLocaleString("en-GB")}/MONTH</span>
-            <p>
-              <strong>Club Growth (€59/month)</strong> cuts the campaign fee from 10% to 7.5% — paying for itself once your club raises{" "}
-              <strong>€{rates.clubGrowthBreakEvenEUR.toLocaleString("en-GB")} in a month</strong>, with 16 monthly message credits included.
-            </p>
-            <div className="sample-meter" aria-hidden="true">
-              <span style={{ width: "78%" }} />
-            </div>
-          </div>
-          <a className="button secondary club-compare-btn" href="/plans-and-fees#club-plans">
-            Compare with Club Growth ↗
-          </a>
+          </dl>
         </div>
       </section>
 
-      <section className="wrap partnership" id="partnerships">
-        <div className="partner-still" data-route-reveal="frame">
-          <img src="/media/step-in-play.webp" alt="Two football teams playing on a local pitch" width={1200} height={900} loading="lazy" decoding="async" />
-        </div>
-        <div>
-          <span className="eyebrow">ACADEMIES / EDUCATION / PLAYER CARE</span>
-          <h2 data-route-reveal="">
-            Work with <ScriptAccent>PLYAZ.</ScriptAccent>
-          </h2>
-          <p>
-            Supporting players after release, running a university programme or leading a community trust? Share three quick details and our team will reply directly.
-          </p>
-          <PartnershipForm />
-        </div>
-      </section>
+      <PartnersDock />
 
       <ClosingFrame
         title="Bring your club"
         accent="on board."
-        description="Open a free Club Starter profile in minutes, or talk to us about an after-release partnership."
+        description="Open a free Club Starter profile in minutes, or email our team directly about an after-release partnership."
         primary={{ label: "Start with Club Starter", href: clubSignup }}
-        secondary={{ label: "Talk to partnerships", href: "#partnerships" }}
+        secondary={{ label: "Email partnerships", href: urls.partnerEmail }}
       />
     </>
   );

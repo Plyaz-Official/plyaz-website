@@ -121,6 +121,7 @@ function InteractiveVacancyCard({
       <div className="vacancy-card-grid">
         <svg
           className="vacancy-pitch"
+          data-cursor="SELECT"
           viewBox="0 0 156 112"
           role="group"
           aria-label="Interactive tactics pitch — select a position"
@@ -277,7 +278,17 @@ export function ClubScenes() {
       <div className="club-demo" id="club-example">
         <div className="club-scene-media" data-route-reveal="frame">
           {Strips ? (
-            <Strips slides={scenes} selected={index} />
+            <Strips
+              slides={scenes.map(item => ({
+                src: item.src,
+                alt: item.alt,
+                title: item.title,
+                chapter: `${item.day} / ${item.label}`,
+              }))}
+              selected={index}
+              onSelect={setIndex}
+              minimalOverlay
+            />
           ) : (
             <div className="club-frame">
               <img className="scene-photo" src={scene.src} loading="lazy" alt={scene.alt} />

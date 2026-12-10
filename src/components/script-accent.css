@@ -8,9 +8,9 @@
 }
 
 .script-accent-word {
-  display: block;
-  padding: 0.03em 0.14em 0.12em;
-  margin-inline: -0.14em;
+  display: inline-block;
+  padding: 0.04em 0.18em 0.14em 0.04em;
+  margin-inline: -0.04em;
   background-image: var(--gradient-mkt);
   -webkit-background-clip: text;
   background-clip: text;

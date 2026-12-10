@@ -1,15 +1,23 @@
 import { signupUrl } from "@/data/launch";
 import { ScriptAccent } from "@/components/ScriptAccent";
 import { HeroOpening } from "./HeroOpening";
+import { HeroFloodlightGlow } from "./HeroFloodlightGlow";
+import { HeroAmbientVideo } from "./HeroAmbientVideo";
 
 export default function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-stage">
-        <div className="hero-atmosphere" aria-hidden="true" />
+        <div className="hero-atmosphere" aria-hidden="true">
+          <HeroAmbientVideo />
+        </div>
+        <HeroFloodlightGlow />
         <div className="hero-topline" aria-hidden="true">
           <span>PLYAZ / THE GAME CONTINUES</span>
-          <span>FOOTBALL IS FOR EVERY ROLE</span>
+          <span className="hero-live-badge">
+            <i />
+            6 ROLES · 1 PYRAMID
+          </span>
         </div>
         <div className="hero-layout">
           <h1 id="hero-title" className="display hero-title">
@@ -39,6 +47,9 @@ export default function Hero() {
               Find your role <span aria-hidden="true">↓</span>
             </a>
           </div>
+        </div>
+        <div className="hero-scroll-cue" aria-hidden="true">
+          SCROLL TO KICK OFF <span>↓</span>
         </div>
       </div>
       <HeroOpening />

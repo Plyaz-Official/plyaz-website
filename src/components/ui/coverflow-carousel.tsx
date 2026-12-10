@@ -1,105 +1,90 @@
 "use client";
-// Adapted for Racha: token colours, an onSelect callback, translatable labels.
 
 import * as React from "react";
-import { Arrow } from "./scene-arrow";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-const cn = (...values: (string | undefined)[]) => values.filter(Boolean).join(" ");
-
-/* Self-contained styles: themed through the studio tokens, with fallbacks so it also works bare. */
-const CSS = `.cf-frame:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
-.cf-nav{position:absolute;top:50%;z-index:200;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--color-bg,#fff);color:var(--color-text,#101315);box-shadow:0 6px 20px rgb(0 0 0/.25);transform:translateY(-50%);transition:transform .25s cubic-bezier(.16,1,.3,1)}
-.cf-nav:hover{transform:translateY(-50%) scale(1.08)}`;
-
-const useIsoLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
+const useIsoLayoutEffect =
+  typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
 
 export interface CoverflowSlide {
-  content?: React.ReactNode;
   src: string;
   alt: string;
   title?: string;
   subtitle?: string;
+  badge?: string;
+  content?: React.ReactNode;
   meta?: { label: string; value: string }[];
+  cta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
 }
 
 export interface CoverflowCarouselProps {
   slides: CoverflowSlide[];
-  /** Degrees the first neighbour tilts. */
   rotate?: number;
-  /** How far the first neighbour recedes, as a fraction of card width. */
   depth?: number;
-  /** Viewer distance as a multiple of card width; smaller is a wider lens. */
   perspective?: number;
-  /** Exponent on distance. Below 1 the rake eases off as cards travel out. */
   falloff?: number;
-  /** Opacity lost per step from the centre. */
   fade?: number;
-  /** Any CSS length. Everything else is derived from it, so the rake scales. */
   cardWidth?: string;
-  /** Space between cards, as a fraction of card width. */
   gap?: number;
   loop?: boolean;
-  initialIndex?: number;
   showCaption?: boolean;
   showPagination?: boolean;
-  navigationLabels?: readonly string[];
   showNavigation?: boolean;
-  /** Names the carousel for assistive tech. */
+  navigationLabels?: readonly string[];
   label?: string;
-  prevLabel?: string;
-  nextLabel?: string;
-  goToLabel?: (index: number) => string;
-  /** Fires whenever the centred card changes. */
-  onSelect?: (index: number) => void;
   className?: string;
   cardClassName?: string;
+  selectedIndex?: number;
+  onChange?: (index: number) => void;
+  onSelect?: (index: number) => void;
 }
 
 export function CoverflowCarousel({
   slides,
-  rotate = 44,
-  depth = 0.6,
-  perspective = 3,
+  rotate = 42,
+  depth = 0.58,
+  perspective = 3.2,
   falloff = 0.56,
-  fade = 0.1,
-  cardWidth = "clamp(148px, 22vw, 260px)",
-  gap = 0.05,
+  fade = 0.14,
+  cardWidth = "clamp(190px, 24vw, 310px)",
+  gap = 0.06,
   loop = true,
-  initialIndex = 0,
-  showCaption = false,
-  showPagination = false,
-  navigationLabels,
-  showNavigation = false,
+  showCaption = true,
+  showPagination = true,
+  showNavigation = true,
   label = "Cover carousel",
-  prevLabel = "Previous slide",
-  nextLabel = "Next slide",
-  goToLabel = (i) => `Go to slide ${i + 1}`,
-  onSelect,
   className,
   cardClassName,
+  selectedIndex,
+  onChange,
+  onSelect,
 }: CoverflowCarouselProps) {
   const count = slides.length;
 
   const frameRef = React.useRef<HTMLDivElement>(null);
   const cardRefs = React.useRef<(HTMLDivElement | null)[]>([]);
-  /** Fractional card index at the centre. The single source of truth. */
-  const posRef = React.useRef(initialIndex);
-  /** Where the current settle is headed, so a keypress mid-flight is not swallowed. */
-  const targetRef = React.useRef(initialIndex);
+  const posRef = React.useRef(selectedIndex ?? 0);
+  const targetRef = React.useRef(selectedIndex ?? 0);
   const widthRef = React.useRef(0);
   const rafRef = React.useRef<number | null>(null);
-  const dragRef = React.useRef<{ id: number; x: number; pos: number; v: number; t: number; moved: boolean } | null>(null);
+  const dragRef = React.useRef<{
+    id: number;
+    x: number;
+    pos: number;
+    v: number;
+    t: number;
+    moved: boolean;
+  } | null>(null);
 
-  const [selected, setSelected] = React.useState(initialIndex);
-  const onSelectRef = React.useRef(onSelect);
-  onSelectRef.current = onSelect;
-  React.useEffect(() => {
-    onSelectRef.current?.(selected);
-  }, [selected]);
+  const [selected, setSelected] = React.useState(selectedIndex ?? 0);
 
-  const indexAt = React.useCallback((pos: number) => ((Math.round(pos) % count) + count) % count, [count]);
+  const indexAt = React.useCallback(
+    (pos: number) => ((Math.round(pos) % count) + count) % count,
+    [count],
+  );
 
-  // Paint straight to the DOM: sixty state updates a second would re-render every card.
   const paint = React.useCallback(() => {
     const width = widthRef.current;
     if (!width) return;
@@ -108,19 +93,21 @@ export function CoverflowCarousel({
 
     cardRefs.current.forEach((card, index) => {
       if (!card) return;
-      // Fold the distance the shorter way round the ring: the whole looping mechanism, no cloned nodes.
+
       let offset = index - pos;
       if (loop) {
         offset = ((offset % count) + count) % count;
         if (offset > count / 2) offset -= count;
       }
+
       const distance = Math.abs(offset);
       const ramp = Math.pow(distance, falloff);
-      // Capped short of edge-on so a far card never turns its back.
       const tilt = Math.min(rotate * ramp, 82) * Math.sign(offset);
+
       card.style.transform =
-        `translateX(calc(-50% + ${offset * pitch}px)) ` + `translateZ(${-depth * width * ramp}px) rotateY(${-tilt}deg)`;
-      // A card teleports across the ring at half a turn out, so it has to be gone by then.
+        `translateX(calc(-50% + ${offset * pitch}px)) ` +
+        `translateZ(${-depth * width * ramp}px) rotateY(${-tilt}deg)`;
+
       const edge = loop ? Math.min(1, Math.max(0, count / 2 - distance)) : 1;
       card.style.opacity = String(Math.max(0, 1 - fade * distance) * edge);
       card.style.zIndex = String(100 - Math.round(distance));
@@ -131,13 +118,11 @@ export function CoverflowCarousel({
     (target: number) => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
       targetRef.current = target;
-      setSelected(indexAt(target));
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        posRef.current = target;
-        paint();
-        rafRef.current = null;
-        return;
-      }
+      const nextIdx = indexAt(target);
+      setSelected(nextIdx);
+      onChange?.(nextIdx);
+      onSelect?.(nextIdx);
+
       const step = () => {
         const remaining = target - posRef.current;
         if (Math.abs(remaining) < 0.0004) {
@@ -146,54 +131,80 @@ export function CoverflowCarousel({
           rafRef.current = null;
           return;
         }
-        // Exponential ease-out, not a spring.
         posRef.current += remaining * 0.16;
         paint();
         rafRef.current = requestAnimationFrame(step);
       };
       rafRef.current = requestAnimationFrame(step);
     },
-    [indexAt, paint],
+    [indexAt, onChange, onSelect, paint],
   );
 
-  const clamp = React.useCallback((pos: number) => (loop ? pos : Math.max(0, Math.min(count - 1, pos))), [count, loop]);
+  const clamp = React.useCallback(
+    (pos: number) => (loop ? pos : Math.max(0, Math.min(count - 1, pos))),
+    [count, loop],
+  );
 
   const goTo = React.useCallback(
     (index: number) => {
-      const target = loop ? index + Math.round((targetRef.current - index) / count) * count : index;
+      const target = loop
+        ? index + Math.round((targetRef.current - index) / count) * count
+        : index;
       settle(clamp(target));
     },
     [clamp, count, loop, settle],
   );
 
-  const nudge = React.useCallback((by: number) => settle(clamp(Math.round(targetRef.current) + by)), [clamp, settle]);
+  const nudge = React.useCallback(
+    (by: number) => settle(clamp(Math.round(targetRef.current) + by)),
+    [clamp, settle],
+  );
+
+  React.useEffect(() => {
+    if (selectedIndex === undefined || selectedIndex === selected) return;
+    const target = loop
+      ? selectedIndex + Math.round((targetRef.current - selectedIndex) / count) * count
+      : selectedIndex;
+    settle(clamp(target));
+  }, [selectedIndex, selected, loop, count, clamp, settle]);
 
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (rafRef.current !== null) {
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     }
+    event.currentTarget.setPointerCapture(event.pointerId);
     targetRef.current = posRef.current;
-    dragRef.current = { id: event.pointerId, x: event.clientX, pos: posRef.current, v: 0, t: performance.now(), moved: false };
+    dragRef.current = {
+      id: event.pointerId,
+      x: event.clientX,
+      pos: posRef.current,
+      v: 0,
+      t: performance.now(),
+      moved: false,
+    };
   };
 
   const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     const drag = dragRef.current;
     if (!drag || drag.id !== event.pointerId) return;
+
     const pitch = widthRef.current * (1 + gap);
     if (!pitch) return;
-    if (!drag.moved && Math.abs(event.clientX - drag.x) > 4) {
-      drag.moved = true;
-      event.currentTarget.setPointerCapture(event.pointerId);
-    }
-    if (!drag.moved) return;
+
+    if (Math.abs(event.clientX - drag.x) > 5) drag.moved = true;
+
     const now = performance.now();
     const previous = posRef.current;
     posRef.current = clamp(drag.pos - (event.clientX - drag.x) / pitch);
     drag.v = ((posRef.current - previous) / Math.max(now - drag.t, 1)) * 1000;
     drag.t = now;
+
     const index = indexAt(posRef.current);
-    if (index !== selected) setSelected(index);
+    if (index !== selected) {
+      setSelected(index);
+      onChange?.(index);
+    }
     paint();
   };
 
@@ -201,28 +212,21 @@ export function CoverflowCarousel({
     const drag = dragRef.current;
     if (!drag || drag.id !== event.pointerId) return;
     dragRef.current = null;
-    if (!drag.moved) {
-      // A tap on a side card brings it to the centre.
-      const card = (event.target as Element).closest<HTMLElement>("[data-cf-index]");
-      if (card) goTo(Number(card.dataset.cfIndex));
-      else settle(clamp(Math.round(posRef.current)));
-      return;
-    }
-    // Let a flick carry, but never more than two cards.
     const carried = Math.max(-2, Math.min(2, drag.v * 0.18));
     settle(clamp(Math.round(posRef.current + carried)));
   };
 
-  // Card width drives pitch, depth and perspective, so it is the only thing worth measuring.
   useIsoLayoutEffect(() => {
     const frame = frameRef.current;
     if (!frame) return;
+
     const measure = () => {
       const card = cardRefs.current[0];
       if (!card) return;
       widthRef.current = card.offsetWidth;
       paint();
     };
+
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(frame);
@@ -246,17 +250,15 @@ export function CoverflowCarousel({
       aria-roledescription="carousel"
       aria-label={label}
     >
-      <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="relative">
         <div
           ref={frameRef}
           tabIndex={0}
-          data-cursor-drag=""
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
-          onKeyDown={(event) => {
+          onKeyDown={event => {
             if (event.key === "ArrowLeft") {
               event.preventDefault();
               nudge(-1);
@@ -265,29 +267,62 @@ export function CoverflowCarousel({
               nudge(1);
             }
           }}
-          // Vertical padding keeps the drop shadows clear of the overflow clip.
-          className="cf-frame cursor-grab overflow-hidden py-10 outline-none active:cursor-grabbing"
-          style={{ perspective: `calc(var(--cf-card) * ${perspective})`, touchAction: "pan-y" }}
+          className="cursor-grab overflow-hidden py-8 outline-none active:cursor-grabbing"
+          style={{
+            perspective: `calc(var(--cf-card) * ${perspective})`,
+            touchAction: "pan-y",
+          }}
         >
-          <div className="relative select-none" style={{ height: "var(--cf-card)", transformStyle: "preserve-3d" }}>
+          <div
+            className="relative select-none"
+            style={{
+              height: "var(--cf-card)",
+              transformStyle: "preserve-3d",
+            }}
+          >
             {slides.map((slide, index) => (
               <div
-                key={index}
-                data-cf-index={index}
-                ref={(node) => {
+                key={slide.title ?? index}
+                ref={node => {
                   cardRefs.current[index] = node;
                 }}
                 role="group"
                 aria-roledescription="slide"
-                aria-label={`${index + 1} / ${count}`}
-                aria-hidden={index !== selected}
+                aria-label={`${index + 1} of ${count}`}
+                onClick={() => {
+                  if (!dragRef.current?.moved && index !== selected) goTo(index);
+                }}
                 className={cn(
-                  "absolute left-1/2 top-0 aspect-square overflow-hidden bg-bg-3 shadow-xl will-change-transform",
+                  "absolute left-1/2 top-0 aspect-square overflow-hidden rounded-xl border border-white/15 bg-[#111] shadow-[0_26px_54px_rgba(0,0,0,0.65)] will-change-transform",
+                  index === selected && "border-[#ffa132]/65",
                   cardClassName,
                 )}
                 style={{ width: "var(--cf-card)" }}
               >
-                {slide.content ?? <img src={slide.src} alt={slide.alt} draggable={false} className="h-full w-full select-none object-cover" />}
+                <img
+                  src={slide.src}
+                  alt={slide.alt}
+                  draggable={false}
+                  className="h-full w-full select-none object-cover"
+                  style={{ filter: "contrast(1.05) saturate(0.92)" }}
+                />
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.18) 55%, rgba(0,0,0,0.82) 100%)",
+                  }}
+                />
+                {slide.badge && (
+                  <span className="pointer-events-none absolute left-3.5 top-3.5 rounded-full bg-black/70 px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.14em] text-[#ffa132] uppercase backdrop-blur-sm">
+                    {slide.badge}
+                  </span>
+                )}
+                {slide.title && (
+                  <span className="pointer-events-none absolute bottom-3.5 left-4 right-4 font-display text-2xl font-extrabold tracking-tight text-white uppercase">
+                    {slide.title}
+                  </span>
+                )}
               </div>
             ))}
           </div>
@@ -295,42 +330,97 @@ export function CoverflowCarousel({
 
         {showNavigation && (
           <>
-            <button type="button" aria-label={prevLabel} disabled={!loop && selected === 0} onClick={() => nudge(-1)} className="cf-nav left-3">
-              <Arrow direction="left" size={18} />
+            <button
+              type="button"
+              aria-label="Previous role"
+              onClick={() => nudge(-1)}
+              className="absolute left-2 top-1/2 z-[200] flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/75 text-white backdrop-blur transition hover:border-[#ffa132] hover:text-[#ffa132]"
+            >
+              <ChevronLeft className="h-5 w-5" />
             </button>
-            <button type="button" aria-label={nextLabel} disabled={!loop && selected === count - 1} onClick={() => nudge(1)} className="cf-nav right-3">
-              <Arrow size={18} />
+            <button
+              type="button"
+              aria-label="Next role"
+              onClick={() => nudge(1)}
+              className="absolute right-2 top-1/2 z-[200] flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/75 text-white backdrop-blur transition hover:border-[#ffa132] hover:text-[#ffa132]"
+            >
+              <ChevronRight className="h-5 w-5" />
             </button>
           </>
         )}
       </div>
 
+      {showPagination && (
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+          {slides.map((slide, index) => (
+            <button
+              key={slide.title ?? index}
+              type="button"
+              aria-label={`Select ${slide.title ?? `slide ${index + 1}`}`}
+              aria-current={index === selected ? "true" : undefined}
+              onClick={() => goTo(index)}
+              className={cn(
+                "rounded-full border px-3 py-1 font-mono text-[11px] font-semibold tracking-wider uppercase transition",
+                index === selected
+                  ? "border-[#ffa132] bg-[#ffa132] text-black"
+                  : "border-white/18 bg-transparent text-white/70 hover:border-white/40 hover:text-white",
+              )}
+            >
+              {slide.title ?? String(index + 1).padStart(2, "0")}
+            </button>
+          ))}
+        </div>
+      )}
+
       {showCaption && active?.title && (
-        <div key={selected} className="mt-2 flex flex-col items-center px-6 duration-300 animate-in fade-in" aria-live="polite">
-          <p className="text-[15px] font-semibold tracking-tight">{active.title}</p>
-          {active.subtitle && <p className="mt-1 text-[13px] opacity-70">{active.subtitle}</p>}
+        <div
+          key={selected}
+          className="mx-auto mt-7 max-w-2xl rounded-xl border border-white/12 bg-[#111111] p-6 text-left"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/12 pb-3.5">
+            <h3 className="m-0 text-2xl font-bold tracking-tight text-white">
+              {active.title}
+            </h3>
+            {active.subtitle && (
+              <p className="m-0 text-sm text-white/75">{active.subtitle}</p>
+            )}
+          </div>
+
           {active.meta && active.meta.length > 0 && (
-            <dl className="mt-10 w-full max-w-[230px] text-[12px]">
-              {active.meta.map((row) => (
-                <div key={row.label} className="flex justify-between py-[5px]">
-                  <dt className="opacity-70">{row.label}</dt>
-                  <dd className="font-medium">{row.value}</dd>
+            <dl className="m-0 mt-4 grid gap-3">
+              {active.meta.map(row => (
+                <div
+                  key={row.label}
+                  className="grid grid-cols-1 gap-1 border-b border-white/8 pb-3 last:border-b-0 last:pb-0 sm:grid-cols-[120px_1fr] sm:gap-4"
+                >
+                  <dt className="font-mono text-[11px] font-semibold tracking-[0.12em] text-[#ffa132] uppercase">
+                    {row.label}
+                  </dt>
+                  <dd className="m-0 text-sm leading-relaxed text-white/86">
+                    {row.value}
+                  </dd>
                 </div>
               ))}
             </dl>
           )}
-        </div>
-      )}
 
-      {showPagination && (
-        <div className={navigationLabels ? "example-select" : "mt-6 flex items-center justify-center gap-2"} aria-label="Product views">
-          {slides.map((_, index) => (
-            <button key={index} type="button" aria-label={navigationLabels?.[index] ?? goToLabel(index)}
-              aria-pressed={index === selected} onClick={() => goTo(index)}
-              className={navigationLabels ? undefined : cn("cf-dot", index === selected ? "opacity-100" : "opacity-30")}>
-              {navigationLabels?.[index]}
-            </button>
-          ))}
+          {(active.cta || active.secondaryCta) && (
+            <div className="mt-5 flex flex-wrap items-center gap-4 pt-1">
+              {active.cta && (
+                <a className="button hot" href={active.cta.href}>
+                  {active.cta.label} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {active.secondaryCta && (
+                <a
+                  className="text-sm font-semibold text-white/85 underline underline-offset-4 hover:text-[#ffa132]"
+                  href={active.secondaryCta.href}
+                >
+                  {active.secondaryCta.label}
+                </a>
+              )}
+            </div>
+          )}
         </div>
       )}
     </div>

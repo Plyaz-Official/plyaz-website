@@ -188,8 +188,9 @@
 
 .fee-calculator-result {
   position: relative;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--surface-elevated);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   padding: clamp(1.4rem, 2.8vw, 2.4rem);
   display: flex;
   flex-direction: column;
@@ -289,10 +290,11 @@
   content: "";
   position: absolute;
   top: -8px;
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: var(--paper);
+  background: var(--surface-obsidian);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .fee-ticket-stub::before {

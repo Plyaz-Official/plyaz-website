@@ -14,6 +14,7 @@ export function Masthead({ links }: { links: string[][] }) {
   const [fragment, setFragment] = useState("");
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     function sync() {
@@ -32,15 +33,22 @@ export function Masthead({ links }: { links: string[][] }) {
       raf = window.requestAnimationFrame(() => {
         raf = 0;
         const y = window.scrollY;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        setProgress(Math.min(1, Math.max(0, y / max)));
         const menuOpen = menu.current?.open ?? false;
         setScrolled(y > 40);
+        let nextHidden = false;
         if (menuOpen || y < 120) {
-          setHidden(false);
+          nextHidden = false;
         } else if (y > lastY + 8) {
-          setHidden(true);
+          nextHidden = true;
         } else if (y < lastY - 8) {
-          setHidden(false);
+          nextHidden = false;
+        } else {
+          nextHidden = document.documentElement.dataset.mastHidden === "true";
         }
+        setHidden(nextHidden);
+        document.documentElement.dataset.mastHidden = nextHidden ? "true" : "false";
         lastY = y;
       });
     };
@@ -49,6 +57,7 @@ export function Masthead({ links }: { links: string[][] }) {
     return () => {
       if (raf) window.cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
+      delete document.documentElement.dataset.mastHidden;
     };
   }, [path]);
 
@@ -114,7 +123,7 @@ export function Masthead({ links }: { links: string[][] }) {
       key={href}
       aria-current={current === href ? "page" : undefined}
       onPointerEnter={() => {
-        if (!href.includes("#") && href !== "/insights") router.prefetch(href);
+        if (!href.includes("#")) router.prefetch(href);
       }}
     >
       {name}
@@ -164,6 +173,11 @@ export function Masthead({ links }: { links: string[][] }) {
           </nav>
         </details>
       </div>
+      {path !== "/" && (
+        <div className="mast-progress" aria-hidden="true">
+          <span style={{ transform: `scaleX(${progress})` }} />
+        </div>
+      )}
     </header>
   );
 }

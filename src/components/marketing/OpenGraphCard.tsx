@@ -7,7 +7,17 @@ const barlowBold = fs.readFileSync(path.join(root, "public/fonts/BarlowCondensed
 const playfairItalic = fs.readFileSync(path.join(root, "public/fonts/PlayfairDisplay-BoldItalic.ttf"));
 const lockupBase64 = `data:image/png;base64,${fs.readFileSync(path.join(root, "public/brand/plyaz-lockup-light.png")).toString("base64")}`;
 
-export function OpenGraphCard({ eyebrow, title, accent }: { eyebrow: string; title: string; accent: string }) {
+export function OpenGraphCard({
+  eyebrow,
+  title,
+  accent,
+  subtitle,
+}: {
+  eyebrow: string;
+  title: string;
+  accent: string;
+  subtitle?: string;
+}) {
   return new ImageResponse(
     <div
       style={{
@@ -17,16 +27,28 @@ export function OpenGraphCard({ eyebrow, title, accent }: { eyebrow: string; tit
         justifyContent: "space-between",
         width: "100%",
         height: "100%",
-        padding: "56px 68px",
+        padding: "54px 68px",
         backgroundColor: "#050505",
         backgroundImage:
-          "radial-gradient(circle at 86% 36%, rgba(255, 161, 50, 0.32) 0%, rgba(255, 77, 0, 0.14) 30%, rgba(5, 5, 5, 0) 64%)",
+          "radial-gradient(circle at 86% 32%, rgba(255, 161, 50, 0.34) 0%, rgba(255, 77, 0, 0.14) 32%, rgba(5, 5, 5, 0) 64%)",
         color: "#ffffff",
         fontFamily: "BarlowCondensed, sans-serif",
       }}
     >
+      {/* Top flame accent hairline */}
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 5,
+          backgroundImage: "linear-gradient(90deg, #FFA132 0%, #FF4D00 100%)",
+        }}
+      />
+
       {/* Architectural grid lines */}
-      <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "space-between", padding: "0 120px", pointerEvents: "none" }}>
+      <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "space-between", padding: "0 120px" }}>
         <div style={{ width: 1, height: "100%", background: "rgba(255,255,255,0.06)" }} />
         <div style={{ width: 1, height: "100%", background: "rgba(255,255,255,0.06)" }} />
         <div style={{ width: 1, height: "100%", background: "rgba(255,255,255,0.06)" }} />
@@ -40,10 +62,10 @@ export function OpenGraphCard({ eyebrow, title, accent }: { eyebrow: string; tit
             display: "flex",
             alignItems: "center",
             gap: 10,
-            padding: "8px 16px",
+            padding: "8px 18px",
             borderRadius: 999,
             border: "1px solid rgba(255, 161, 50, 0.45)",
-            background: "rgba(255, 161, 50, 0.08)",
+            background: "rgba(255, 161, 50, 0.1)",
             fontSize: 15,
             fontWeight: 800,
             letterSpacing: 3,
@@ -55,7 +77,7 @@ export function OpenGraphCard({ eyebrow, title, accent }: { eyebrow: string; tit
       </div>
 
       {/* Hero display + contrasting Playfair italic */}
-      <div style={{ position: "relative", display: "flex", flexDirection: "column", marginTop: 12 }}>
+      <div style={{ position: "relative", display: "flex", flexDirection: "column", marginTop: 6 }}>
         <span
           style={{
             fontSize: 112,
@@ -82,6 +104,20 @@ export function OpenGraphCard({ eyebrow, title, accent }: { eyebrow: string; tit
         >
           {accent.toLowerCase()}
         </span>
+        {subtitle && (
+          <span
+            style={{
+              marginTop: 18,
+              fontSize: 22,
+              fontWeight: 700,
+              letterSpacing: 0.5,
+              color: "rgba(255, 255, 255, 0.74)",
+              maxWidth: 820,
+            }}
+          >
+            {subtitle}
+          </span>
+        )}
       </div>
 
       {/* Footer bar */}
@@ -97,7 +133,7 @@ export function OpenGraphCard({ eyebrow, title, accent }: { eyebrow: string; tit
           letterSpacing: 2.5,
         }}
       >
-        <span style={{ color: "rgba(255,255,255,0.78)" }}>THE JOURNEY IS STILL IN PLAY</span>
+        <span style={{ color: "rgba(255,255,255,0.78)" }}>PLAYERS · SCOUTS · CLUBS · FANS</span>
         <span style={{ color: "#FFA132", fontWeight: 800 }}>PLYAZ.NET ↗</span>
       </div>
     </div>,

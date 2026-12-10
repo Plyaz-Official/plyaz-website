@@ -4,13 +4,22 @@ import { BrandLockup } from "./BrandLockup";
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
-const destinations = new Set(["/", "/how-it-works", "/partners", "/plans-and-fees"]);
+const destinations = new Set(["/", "/how-it-works", "/partners", "/plans-and-fees", "/insights"]);
+
+const routeLabels: Record<string, string> = {
+  "/": "00 / KICK-OFF",
+  "/how-it-works": "01 / HOW IT WORKS",
+  "/partners": "02 / CLUBS & PARTNERS",
+  "/plans-and-fees": "03 / PLANS & FEES",
+  "/insights": "04 / INSIGHTS",
+};
 
 export function PageCurtain() {
   const router = useRouter();
   const path = usePathname();
   const curtain = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
   const onRoute = useRef<(path: string) => void>(() => {});
   const pending = useRef<{ path: string; timer: number } | null>(null);
 
@@ -61,6 +70,9 @@ export function PageCurtain() {
       event.preventDefault();
       if (leaving || pending.current) return;
       leaving = true;
+      if (labelRef.current) {
+        labelRef.current.textContent = routeLabels[destination.pathname] ?? "PLYAZ";
+      }
       overlay!.hidden = false;
       const ease = "cubic-bezier(.22, 1, .36, 1)";
       animations = [
@@ -129,8 +141,10 @@ export function PageCurtain() {
 
   return (
     <div className="page-curtain" ref={curtain} hidden aria-hidden="true">
+      <div className="curtain-edge" />
       <div className="curtain-mark" ref={mark}>
         <BrandLockup light />
+        <span className="curtain-route-label" ref={labelRef} />
       </div>
     </div>
   );

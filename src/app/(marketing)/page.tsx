@@ -21,10 +21,10 @@ export default function Home() {
       </div>
       <MatchClock />
       <Hero />
+      <MatchdayBridge />
       <SaturdayStory />
       <ProductWalkthrough />
       <Costs />
-      <MatchdayBridge />
       <Floodlight />
       <HomeMotion />
     </>

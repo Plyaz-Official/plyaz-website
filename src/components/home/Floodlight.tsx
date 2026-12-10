@@ -12,10 +12,22 @@ export default function Floodlight() {
       <div data-flood-spacer>
         <div className="flood-stage" data-flood-stage>
           <div className="flood-frame" data-flood-frame>
+            <video
+              className="flood-img flood-video"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="none"
+              poster="/media/closing-floodlights.webp"
+              aria-hidden="true"
+            >
+              <source src="/media/hero-ambient.mp4" type="video/mp4" />
+            </video>
             <img
               src="/media/closing-floodlights.webp"
               alt="A lone official stands at the corner flag of a floodlit pitch at night"
-              className="flood-img"
+              className="flood-img flood-still-fallback"
               data-flood-img
             />
             <div className="flood-shade" aria-hidden="true"></div>

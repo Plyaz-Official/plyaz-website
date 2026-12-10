@@ -1,0 +1,218 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(5rem, 9vw, 8.5rem) clamp(3rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(18rem, 0.85fr);
+  align-items: end;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(3.8rem, 8.4vw, 8.6rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: var(--tracking-display);
+}
+
+.heroAside {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.2rem;
+}
+
+.heroAside p {
+  margin: 0 0 1.4rem;
+  max-width: 38ch;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.46;
+  color: var(--color-charcoal);
+}
+
+.featured {
+  padding-block: clamp(3rem, 6vw, 5rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.leadCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4.5vw, 4.5rem);
+  text-decoration: none;
+}
+
+.leadImage {
+  overflow: hidden;
+  background: var(--surface-obsidian);
+  aspect-ratio: 16 / 10;
+}
+
+.leadImage img,
+.cardImage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.04) saturate(0.94);
+  transition: transform 640ms var(--ease-expo);
+}
+
+.leadCard:hover .leadImage img,
+.card:hover .cardImage img {
+  transform: scale(1.04);
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--type-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-stone);
+}
+
+.tag {
+  padding: 0.16rem 0.5rem;
+  background: var(--gradient-mkt);
+  color: var(--color-obsidian);
+}
+
+.leadCopy h2 {
+  margin: 1rem 0 0.9rem;
+  font-size: clamp(2rem, 3.6vw, 3.3rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+
+.leadCopy p {
+  margin: 0 0 1.4rem;
+  max-width: 46ch;
+  font-size: 1.05rem;
+  line-height: 1.54;
+  color: var(--color-graphite);
+}
+
+.readLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.92rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.26em;
+  color: var(--ink);
+}
+
+.readLink i {
+  font-style: normal;
+  color: var(--color-flame-2);
+  transition: transform 320ms var(--ease-expo);
+}
+
+.leadCard:hover .readLink i,
+.card:hover .readLink i {
+  transform: translate(3px, -3px);
+}
+
+.gridSection {
+  padding-block: clamp(3rem, 6vw, 5.5rem) var(--section-space);
+}
+
+.gridHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.allLink {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.25rem;
+}
+
+.cardImage {
+  overflow: hidden;
+  background: var(--surface-obsidian);
+  aspect-ratio: 16 / 10;
+  margin-bottom: 1.15rem;
+}
+
+.cardBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.cardBody h3 {
+  margin: 0.85rem 0 0.65rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.cardBody p {
+  margin: 0 0 1.25rem;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--color-graphite);
+}
+
+.cardBody .readLink {
+  margin-top: auto;
+}
+
+@media (max-width: 960px) {
+  .heroGrid,
+  .leadCard {
+    grid-template-columns: 1fr;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leadImage img,
+  .cardImage img,
+  .readLink i {
+    transition: none;
+  }
+}

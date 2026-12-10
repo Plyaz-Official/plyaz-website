@@ -5,34 +5,34 @@ import { ScriptAccent } from "@/components/ScriptAccent";
 
 const items: ArcItem[] = [
   {
-    image: "/media/role-player.webp",
-    title: "ATHLETE",
-    caption: "Share match footage so scouts and clubs see your movement.",
-    href: "/how-it-works#role-athlete",
-  },
-  {
     image: "/media/role-club.webp",
-    title: "CLUB",
-    caption: "Post squad vacancies and fund away travel or kit milestones.",
-    href: "/how-it-works#role-club",
-  },
-  {
-    image: "/media/step-in-play.webp",
-    title: "SCOUT",
-    caption: "Verify players on the touchline and send direct trial invites.",
-    href: "/how-it-works#role-scout",
+    title: "SQUAD VACANCIES",
+    caption: "Publish position-specific trial slots with training times and direct footage review.",
+    href: "#club-options",
   },
   {
     image: "/media/step-backed.webp",
-    title: "FAN",
-    caption: "Back a player or club milestone directly through PLY.",
-    href: "/how-it-works#role-fan",
+    title: "AWAY TRAVEL FUND",
+    caption: "Break coach travel, kit or pitch hire into transparent supporter milestones.",
+    href: "#club-plans",
   },
   {
     image: "/media/after-release.webp",
-    title: "AGENT",
-    caption: "Pitch released scholars and free agents directly to clubs.",
-    href: "/how-it-works#role-agent",
+    title: "ACADEMY AFTERCARE",
+    caption: "Give released scholars a verified clip archive and warm introductions to Step 3–6 clubs.",
+    href: "#partnerships",
+  },
+  {
+    image: "/media/step-in-play.webp",
+    title: "TRIAL INVITATIONS",
+    caption: "Move from watching a 60-second match clip to confirming Thursday night training.",
+    href: "#club-options",
+  },
+  {
+    image: "/media/role-player.webp",
+    title: "UNIVERSITY PATHWAYS",
+    caption: "Connect education programmes and community trusts with recruiting managers.",
+    href: "#partnerships",
   },
 ];
 
@@ -42,16 +42,16 @@ export function PartnerArcShowcase() {
       aria-labelledby="arc-gallery-title"
       style={{
         position: "relative",
-        background: "#050505",
+        background: "var(--surface-obsidian)",
         color: "#ffffff",
-        boxShadow: "0 0 0 100vmax #050505",
+        boxShadow: "0 0 0 100vmax var(--surface-obsidian)",
         clipPath: "inset(0 -100vmax)",
         paddingBlock: "clamp(4rem, 7vw, 6rem)",
       }}
     >
       <div className="wrap" style={{ marginBottom: "1.5rem" }}>
         <span className="eyebrow" style={{ color: "#FFA132", marginBottom: "0.75rem" }}>
-          THE PYRAMID / DRAG TO EXPLORE
+          CLUB &amp; PARTNER USE CASES / DRAG TO EXPLORE
         </span>
         <h2
           id="arc-gallery-title"
@@ -63,7 +63,7 @@ export function PartnerArcShowcase() {
             letterSpacing: "var(--tracking-display)",
           }}
         >
-          Every role <ScriptAccent>in play.</ScriptAccent>
+          Built for how clubs <ScriptAccent>actually run.</ScriptAccent>
         </h2>
       </div>
       <ArcGallery
@@ -95,7 +95,7 @@ export function PartnerArcShowcase() {
       >
         <div className="wrap relative z-[2] pt-6 pointer-events-none">
           <p style={{ margin: 0, fontFamily: "var(--font-mono)", fontSize: "var(--type-xs)", letterSpacing: "0.08em", color: "rgba(255,255,255,0.68)" }}>
-            SCROLL OR DRAG TO BROWSE · CLICK ANY ROLE TO OPEN GUIDE
+            SCROLL OR DRAG TO BROWSE · CLICK ANY USE CASE TO JUMP TO DETAILS
           </p>
         </div>
       </ArcGallery>

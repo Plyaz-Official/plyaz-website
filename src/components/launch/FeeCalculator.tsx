@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { plans, rates } from "@/data/launch";
+import { AnimatedNumber } from "@/components/ui/animated-number";
 import "./fee-calculator.css";
 
 const clubPlans = plans
@@ -209,7 +210,7 @@ export function FeeCalculator() {
       {mode === "club" ? (
         <div className="fee-calculator-result" data-detent={clubCleared ? "cleared" : undefined} aria-live="polite">
           <span>{includeCashOut ? "ESTIMATED BANK PAYOUT" : "ESTIMATED CLUB WALLET CREDIT"}</span>
-          <strong>{money.format(clubNet)}</strong>
+          <strong><AnimatedNumber value={clubNet} format={n => money.format(n)} /></strong>
           <div className="fee-meter" aria-hidden="true">
             <span style={{ width: `${clubBreakEvenPct}%` }} />
           </div>
@@ -248,11 +249,11 @@ export function FeeCalculator() {
           <div className="fee-compare-pair">
             <div>
               <small>Free plan ({rates.freeCreatorCut}% cut)</small>
-              <strong>{money.format(freeKeep)}</strong>
+              <strong><AnimatedNumber value={freeKeep} format={n => money.format(n)} /></strong>
             </div>
             <div>
               <small>Creator Premium ({premiumCut}% cut)</small>
-              <strong>{money.format(premKeepBeforeSub)}</strong>
+              <strong><AnimatedNumber value={premKeepBeforeSub} format={n => money.format(n)} /></strong>
               <em>{money.format(premNetAfterSub)} after €{creatorMonthly}/mo plan</em>
             </div>
           </div>
