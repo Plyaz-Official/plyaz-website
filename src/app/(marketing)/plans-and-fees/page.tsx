@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ClosingFrame } from "@/components/FinalFrame";
 import { fees, rates, signupUrl, topUpPreviewPLY, urls } from "@/data/launch";
-import { PricingDock, PricingExplorer } from "./PricingExplorer";
+import { PricingExplorer } from "./PricingExplorer";
 import { ScriptAccent } from "@/components/ScriptAccent";
 import s from "./pricing.module.css";
 
@@ -54,7 +54,7 @@ export default function PricingPage() {
         <section id="fees" aria-labelledby="fees-title">
           <div className={s.sectionHead}>
             <div>
-              <span className={s.eyebrow}>03 / EVERY FEE IN PLAIN SIGHT</span>
+              <span className={s.eyebrow}>03 / TRANSACTION FEES</span>
               <h2 id="fees-title" data-route-reveal="">
                 Transaction <ScriptAccent>fees.</ScriptAccent>
               </h2>
@@ -105,8 +105,6 @@ export default function PricingPage() {
           </div>
         </section>
       </div>
-
-      <PricingDock />
 
       <ClosingFrame
         title="Start with"

@@ -47,7 +47,7 @@ export function Costs() {
         <div className={s.costsHead}>
           <div>
             <span className="eyebrow" style={{ color: "var(--color-flame-2)", marginBottom: "0.75rem" }}>
-              TRANSPARENT RATES / ZERO HIDDEN TIERS
+              PLANS &amp; RATES
             </span>
             <h2 id="home-costs-title" className={s.heading} data-route-reveal="">
               What it <ScriptAccent>costs.</ScriptAccent>

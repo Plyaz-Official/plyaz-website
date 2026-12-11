@@ -27,7 +27,7 @@ export function VarNotFound() {
 
   return (
     <section ref={hostRef} className="missing var-missing">
-      <img src="/media/closing-floodlights.webp" alt="" />
+      <img src="/media/next-game-field.webp" alt="" />
 
       {/* Interactive VAR offside line */}
       <div
@@ -45,10 +45,9 @@ export function VarNotFound() {
       </span>
 
       <main className="wrap var-content">
-        <div className="var-status">
-          <i aria-hidden="true" />
-          <span>404 / FLAG UP · DECISION: NO ROUTE</span>
-        </div>
+        <span className="eyebrow" style={{ color: "var(--color-flame-1)", marginBottom: "1rem" }}>
+          404 / OFFSIDE · ROUTE NOT FOUND
+        </span>
         <h1>
           Offside. <ScriptAccent>Out of play.</ScriptAccent>
         </h1>

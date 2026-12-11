@@ -573,28 +573,6 @@ a:hover .arrow.diag > span:first-child {
   from { opacity: 0.55; transform: translate3d(0, 0, 0) scale(1); }
   to { opacity: 0.92; transform: translate3d(-1.5%, 1%, 0) scale(1.03); }
 }
-.hero-live-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.28rem 0.65rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(10, 10, 10, 0.52);
-  backdrop-filter: blur(8px);
-}
-.hero-live-badge i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-flame-1);
-  box-shadow: 0 0 0 3px rgba(255, 161, 50, 0.25);
-  animation: hero-dot-pulse 2.2s ease-in-out infinite;
-}
-@keyframes hero-dot-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.55; transform: scale(0.82); }
-}
 .hero-ambient-video {
   width: 100%;
   height: 100%;
@@ -620,9 +598,6 @@ a:hover .arrow.diag > span:first-child {
   .hero-floodlight-beam,
   .hero-beams {
     display: none;
-  }
-  .hero-live-badge i {
-    animation: none;
   }
 }
 .hero-stage::before {

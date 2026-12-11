@@ -14,10 +14,7 @@ export default function Hero() {
         <HeroFloodlightGlow />
         <div className="hero-topline" aria-hidden="true">
           <span>PLYAZ / THE GAME CONTINUES</span>
-          <span className="hero-live-badge">
-            <i />
-            6 ROLES · 1 PYRAMID
-          </span>
+          <span>FOOTBALL FOR EVERY ROLE</span>
         </div>
         <div className="hero-layout">
           <h1 id="hero-title" className="display hero-title">

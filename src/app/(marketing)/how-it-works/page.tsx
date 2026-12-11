@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ClosingFrame } from "@/components/FinalFrame";
 import { DisclosureAnchor } from "@/components/launch/DisclosureAnchor";
-import { GuideDock, GuideRoleDeck } from "@/components/launch/GuideRoleDeck";
+import { GuideRoleDeck } from "@/components/launch/GuideRoleDeck";
 import { ScriptAccent } from "@/components/ScriptAccent";
 import { faq, plans, rates, signupUrl, urls } from "@/data/launch";
 import s from "./guide.module.css";
@@ -19,15 +19,15 @@ const flowReel = [
     badge: "ROLE SETUP",
     title: "Pick your role",
     text: "Sign up free in two minutes and land on a workspace built for your role.",
-    image: "/media/role-player.webp",
-    alt: "Football player preparing on the pitch",
+    image: "/media/flow-boots.jpg",
+    alt: "Footballer lacing up leather boots on a changing room bench",
   },
   {
     num: "02",
     badge: "VERIFIED CLIP",
     title: "Share match footage",
     text: "Post clips from real games so scouts and managers see your movement.",
-    image: "/media/step-verified.webp",
+    image: "/media/flow-footage.jpg",
     alt: "Footballer in match action",
   },
   {
@@ -35,16 +35,16 @@ const flowReel = [
     badge: "TRIAL INVITE",
     title: "Open direct talks",
     text: "Attach clips and availability directly to recruiting clubs—no buried DMs.",
-    image: "/media/role-club.webp",
-    alt: "Coach talking with a player by the touchline",
+    image: "/media/hero-tunnel.webp",
+    alt: "Floodlit stadium tunnel opening onto a pitch",
   },
   {
     num: "04",
     badge: "WALLET FUNDED",
     title: "Fund clear milestones",
     text: "Supporters back trials, kit, or away travel in PLY straight to your wallet.",
-    image: "/media/step-backed.webp",
-    alt: "Football squad huddling together before kick-off",
+    image: "/media/hero-ambient-poster.jpg",
+    alt: "Floodlit football pitch at night with amber stadium lights",
   },
 ] as const;
 
@@ -183,8 +183,6 @@ export default function GuidePage() {
           </div>
         </section>
       </div>
-
-      <GuideDock />
 
       <ClosingFrame
         title="Find your place"

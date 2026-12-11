@@ -1097,7 +1097,7 @@ html {scrollbar-color:var(--color-stone) transparent;caret-color:var(--color-fla
 @media (max-width: 767px) {
   .site-end {
     padding-top: 2.5rem;
-    padding-bottom: 5.5rem;
+    padding-bottom: 2.5rem;
   }
   .footer-fulltime {
     gap: 0.65rem;

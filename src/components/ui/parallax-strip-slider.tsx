@@ -397,9 +397,7 @@ export function ParallaxStripSlider({
             </span>
           </div>
         ) : (
-          <span className="font-mono text-[10px] font-bold tracking-[0.14em] text-white/75 uppercase">
-            CLICK LEFT / RIGHT TO STEP
-          </span>
+          <span />
         )}
 
         {showCounter && (

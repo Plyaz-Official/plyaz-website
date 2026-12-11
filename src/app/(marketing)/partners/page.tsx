@@ -1,6 +1,5 @@
 import { ClubScenes } from "@/components/scenes/ClubScenes";
 import { ClosingFrame } from "@/components/FinalFrame";
-import { PartnersDock } from "@/components/launch/PartnersDock";
 import { formatPrice, plans, rates, signupUrl, urls } from "@/data/launch";
 import { ScriptAccent } from "@/components/ScriptAccent";
 
@@ -206,8 +205,6 @@ export default function Partners() {
           </dl>
         </div>
       </section>
-
-      <PartnersDock />
 
       <ClosingFrame
         title="Bring your club"

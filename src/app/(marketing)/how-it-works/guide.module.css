@@ -124,8 +124,6 @@
 
 /* The product loop sits beside the title; the full interactive example remains below. */
 .intro{position:relative;isolation:isolate}
-.intro::before{content:"";position:absolute;z-index:-2;inset:0 0 0 28%;background:linear-gradient(90deg,var(--paper) 0%,rgba(255,255,255,.84) 48%,rgba(255,255,255,.72) 100%),url('/media/closing-floodlights.webp') center 45%/cover no-repeat;opacity:.24;filter:contrast(1.08) saturate(.88);pointer-events:none}
-.intro::after{content:"";position:absolute;z-index:-1;inset:0;background-image:radial-gradient(rgba(0,0,0,.18) .65px,transparent .65px);background-size:4px 4px;opacity:.14;pointer-events:none}
 .introSpread{grid-template-columns:minmax(0,1.2fr) minmax(19.5rem,.88fr);align-items:center}
 .plyCallout{display:flex;align-items:baseline;gap:.75rem;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--rule)}
 .plyCallout p{margin:0!important;font-size:.9rem!important;line-height:1.48!important;color:var(--color-charcoal)}

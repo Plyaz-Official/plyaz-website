@@ -63,8 +63,8 @@ const scenes = [
   {
     day: "Mon",
     title: "Post a vacancy",
-    src: "/media/role-club.webp",
-    alt: "A coach with a player on the touchline",
+    src: "/media/club-mon.jpg",
+    alt: "Club preparation ahead of training",
     label: "Interactive squad vacancy",
     detail: "Left-back needed",
     copy: "Tap a glowing position on the tactics board to preview how clubs publish role, age band and training nights.",
@@ -73,8 +73,8 @@ const scenes = [
   {
     day: "Thu",
     title: "Contact a player",
-    src: "/media/role-player.webp",
-    alt: "Football boots ready for a match",
+    src: "/media/next-game-field.webp",
+    alt: "Evening football pitch ready for training",
     label: "Direct training invite",
     detail: "Can you train with us on Thursday?",
     copy: "Review the player’s clips and send a direct session invite with pitch location and arrival notes attached.",
