@@ -551,34 +551,34 @@ a:hover .arrow.diag > span:first-child {
 }
 .hero-atmosphere {
   position: absolute;
-  inset: -5%;
+  inset: -4%;
   z-index: 0;
   pointer-events: none;
-  transform: translate3d(calc(var(--px, 0) * -8px), calc(var(--py, 0) * -6px), 0);
   background:
     radial-gradient(circle at 78% 38%, rgba(255, 161, 50, .16), transparent 42%),
     radial-gradient(circle at 70% 45%, var(--color-charcoal), #101010 55%, var(--color-obsidian) 100%);
 }
 .hero-beams {
   position: absolute;
-  inset: -12%;
+  inset: -10%;
   z-index: 1;
   pointer-events: none;
   background:
-    conic-gradient(from 208deg at 88% -8%, transparent 0deg, rgba(255, 161, 50, 0.14) 11deg, transparent 24deg, rgba(255, 255, 255, 0.06) 33deg, transparent 48deg);
-  mix-blend-mode: screen;
+    conic-gradient(from 208deg at 88% -8%, transparent 0deg, rgba(255, 161, 50, 0.11) 11deg, transparent 24deg, rgba(255, 255, 255, 0.04) 33deg, transparent 48deg);
   animation: hero-beam-breath 14s ease-in-out infinite alternate;
 }
 @keyframes hero-beam-breath {
   from { opacity: 0.55; transform: translate3d(0, 0, 0) scale(1); }
-  to { opacity: 0.92; transform: translate3d(-1.5%, 1%, 0) scale(1.03); }
+  to { opacity: 0.9; transform: translate3d(-1.5%, 1%, 0) scale(1.03); }
 }
 .hero-ambient-video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.52;
-  filter: contrast(1.06) saturate(0.92);
+  opacity: 0.44;
+  transform: translateZ(0);
 }
 .hero-floodlight-beam {
   position: absolute;
@@ -586,12 +586,11 @@ a:hover .arrow.diag > span:first-child {
   z-index: 1;
   pointer-events: none;
   background: radial-gradient(
-    circle 36rem at var(--fx, 76%) var(--fy, 34%),
-    rgba(255, 161, 50, 0.22) 0%,
-    rgba(255, 77, 0, 0.08) 38%,
+    circle 34rem at var(--fx, 76%) var(--fy, 34%),
+    rgba(255, 161, 50, 0.18) 0%,
+    rgba(255, 77, 0, 0.06) 38%,
     transparent 70%
   );
-  mix-blend-mode: screen;
 }
 @media (max-width: 699px), (prefers-reduced-motion: reduce) {
   .hero-ambient-video,
@@ -634,16 +633,17 @@ a:hover .arrow.diag > span:first-child {
 .hero-layout {
   position: absolute;
   z-index: 2;
-  top: 17%;
+  top: clamp(4.25rem, 13.5svh, 8.5rem);
   left: clamp(1.4rem, 4vw, 4rem);
   right: clamp(1.4rem, 4vw, 4rem);
-  transform: translate3d(calc(var(--px, 0) * -4px), calc(var(--py, 0) * -3px), 0);
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(4.6rem, 13.8vw, 14.5rem);
+  font-size: clamp(3.6rem, min(12.2vw, 17.5svh), 13.5rem);
   font-weight: 800;
-  line-height: .86;
+  line-height: .88;
   letter-spacing: -.03em;
 }
 .hero-title-line { display: block; white-space: nowrap }
